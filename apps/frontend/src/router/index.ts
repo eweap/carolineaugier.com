@@ -48,6 +48,14 @@ export const router = createRouter({
           path: SHOPIFY_ROUTES.ProductDetails.path,
           name: SHOPIFY_ROUTES.ProductDetails.name,
           component: () => import("../views/products/ProductDetails.vue"),
+          props: true,
+        },
+
+        // Checkout
+        {
+          path: SHOPIFY_ROUTES.Cart.path,
+          name: SHOPIFY_ROUTES.Cart.name,
+          component: () => import("../views/cart/Cart.vue"),
         },
       ],
     },

@@ -13,6 +13,7 @@ fragment productFields on Product {
   variants(first: 12) {
     edges {
       node {
+        id
         title
         price {
           ...moneyV2Fields
@@ -35,5 +36,6 @@ query getProductsList {
 query getProductByHandle($handle: String) {
   product(handle: $handle) {
     ...productFields
+    descriptionHtml
   }
 }

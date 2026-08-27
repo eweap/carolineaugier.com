@@ -8,9 +8,11 @@
       "type:app"
     ]
   },
-  "devDependencies": {
+  "dependencies": {
     "@carolineaugier/api": "workspace:*",
+    "@carolineaugier/cart": "workspace:*",
     "@carolineaugier/common": "workspace:*",
+    "@carolineaugier/products": "workspace:*",
     "@carolineaugier/ui": "workspace:*"
   }
 }

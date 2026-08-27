@@ -25,11 +25,15 @@ a {
   @apply uppercase font-normal text-neutral-700 hover:text-black transition-colors duration-300;
 }
 
+a.router-link-exact-active {
+  @apply text-black;
+}
+
 /* After */
 a::after {
   content: "";
   @apply absolute -bottom-1 left-0;
-  @apply w-full h-0.5;
+  @apply w-full h-[1px];
   @apply bg-black;
   @apply opacity-0 duration-300;
 }

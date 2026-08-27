@@ -1,0 +1,14 @@
+@import "../../../../css/theme.css";
+
+/* nx-tailwind-sources:start */
+@source "../../../api/data-access";
+@source "../../../api/types";
+@source "../../../api/util";
+@source "../../../common";
+@source "../../../testing";
+@source "../../../ui";
+@source "../../data-access";
+@source "../../types";
+@source "../../ui";
+@source "../../util";
+/* nx-tailwind-sources:end */

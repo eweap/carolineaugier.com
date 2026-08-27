@@ -36,7 +36,13 @@
       "path": "../../libs/ui/tsconfig.lib.json"
     },
     {
+      "path": "../../libs/products/feature/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/common/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/cart/feature/tsconfig.lib.json"
     },
     {
       "path": "../../libs/api/feature/tsconfig.lib.json"

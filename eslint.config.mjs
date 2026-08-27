@@ -25,6 +25,7 @@ export default [
       "@nx/enforce-module-boundaries": [
         "error",
         {
+          enforceBuildableLibDependency: true,
           allow: ["^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$"],
           depConstraints: [
             {
@@ -73,14 +74,6 @@ export default [
     },
   },
   {
-    files: ["**/*.json"],
-    // Override or add rules here
-    rules: {},
-    languageOptions: {
-      parser: await import("jsonc-eslint-parser"),
-    },
-  },
-  {
     files: [
       "**/*.ts",
       "**/*.tsx",
@@ -93,6 +86,7 @@ export default [
       "**/*.vue",
     ],
     plugins: {
+      // Needed to edit @typescript-eslint/no-unused-vars
       "@typescript-eslint": tseslint.plugin,
     },
     // Override or add rules here

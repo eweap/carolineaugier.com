@@ -5,10 +5,27 @@
 @source "../../../libs/api/feature";
 @source "../../../libs/api/types";
 @source "../../../libs/api/util";
+@source "../../../libs/cart/data-access";
+@source "../../../libs/cart/feature";
+@source "../../../libs/cart/types";
+@source "../../../libs/cart/ui";
+@source "../../../libs/cart/util";
 @source "../../../libs/common";
+@source "../../../libs/products/data-access";
+@source "../../../libs/products/feature";
+@source "../../../libs/products/types";
+@source "../../../libs/products/ui";
+@source "../../../libs/products/util";
+@source "../../../libs/testing";
 @source "../../../libs/ui";
 /* nx-tailwind-sources:end */
 
-html {
+html,
+body {
   @apply h-full;
+}
+
+#root {
+  /* Keep the scrollbar gutter visible when moving from a scrollable page to a non-scrollable one. */
+  @apply h-full overflow-y-scroll;
 }

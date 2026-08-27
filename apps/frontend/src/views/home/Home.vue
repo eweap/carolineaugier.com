@@ -6,8 +6,8 @@ import { SHOPIFY_HANDLES } from "@carolineaugier/common";
 import {
   CACollectionFeatured,
   CACollectionsList,
-  CALazySection,
-} from "@carolineaugier/ui";
+} from "@carolineaugier/products";
+import { CALazySection } from "@carolineaugier/ui";
 
 const { data: collections, isLoading: isCollectionsLoading } = useQuery(
   collectionsQueries.getCollectionsList(),

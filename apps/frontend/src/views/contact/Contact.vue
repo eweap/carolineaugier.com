@@ -1,14 +1,26 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+import SendIcon from "~icons/material-symbols/send-outline";
 
 import { pagesQueries, useContact } from "@carolineaugier/api";
-import { SHOPIFY_HANDLES } from "@carolineaugier/common";
-import { CAButton, CAInput, CASkeleton } from "@carolineaugier/ui";
+import { SHOPIFY_HANDLES, getMediaImage } from "@carolineaugier/common";
+import {
+  CAButton,
+  CAHtml,
+  CAInput,
+  CASkeleton,
+  CATitle,
+} from "@carolineaugier/ui";
 
 const { data: page, isLoading } = useQuery(
   pagesQueries.getPageByHandle(SHOPIFY_HANDLES.pages.contact),
 );
 const { mutateAsync: sendMail } = useContact();
+
+const pageImage = computed(
+  () => getMediaImage(page.value?.image?.reference)?.image,
+);
 
 async function onSubmit() {
   try {
@@ -38,27 +50,25 @@ async function onSubmit() {
         class="space-y-4"
       >
         <section class="max-w-7xl mx-auto">
-          <h1 class="text-2xl uppercase font-semibold">
-            {{ page.title }}
-          </h1>
+          <CATitle>{{ page.title }}</CATitle>
         </section>
 
         <!-- Image -->
         <div class="group flex items-center h-96 overflow-hidden">
           <img
-            v-if="page.image?.reference?.image?.url"
+            v-if="pageImage?.url"
             class="transition-transform duration-700 group-hover:scale-105"
-            :src="page.image.reference.image.url"
-            :alt="page.image.reference.image.altText ?? page.title"
+            :src="pageImage.url"
+            :alt="pageImage.altText ?? page.title"
             loading="lazy"
           />
         </div>
 
         <section class="max-w-7xl mx-auto">
           <div class="space-y-8">
-            <div
-              class="space-y-2 text-justify"
-              v-html="page.body"
+            <CAHtml
+              class="text-justify"
+              :content="page.body"
             />
 
             <form
@@ -98,7 +108,9 @@ async function onSubmit() {
 
               <CAButton
                 type="submit"
-                class="col-span-2 h-16 text-xl uppercase"
+                size="lg"
+                :icon-start="SendIcon"
+                class="col-span-2"
                 @click="onSubmit"
                 >Send</CAButton
               >

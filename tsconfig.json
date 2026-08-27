@@ -16,9 +16,6 @@
       "path": "./libs/common"
     },
     {
-      "path": "./tools/workspace"
-    },
-    {
       "path": "./libs/api/util"
     },
     {
@@ -29,6 +26,39 @@
     },
     {
       "path": "./libs/api/feature"
+    },
+    {
+      "path": "./libs/testing"
+    },
+    {
+      "path": "./libs/cart/feature"
+    },
+    {
+      "path": "./libs/cart/data-access"
+    },
+    {
+      "path": "./libs/cart/ui"
+    },
+    {
+      "path": "./libs/cart/types"
+    },
+    {
+      "path": "./libs/cart/util"
+    },
+    {
+      "path": "./libs/products/feature"
+    },
+    {
+      "path": "./libs/products/data-access"
+    },
+    {
+      "path": "./libs/products/ui"
+    },
+    {
+      "path": "./libs/products/types"
+    },
+    {
+      "path": "./libs/products/util"
     }
   ]
 }

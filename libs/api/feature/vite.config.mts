@@ -1,10 +1,12 @@
+/// <reference types='vitest' />
+import { nxReadySignal } from "@nx/vite/plugins/nx-ready-signal.plugin";
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite";
 
 export default defineConfig(() => ({
-  root: __dirname,
+  root: import.meta.dirname,
   cacheDir: "../../../node_modules/.vite/libs/api/feature",
-  plugins: [vue()],
+  plugins: [vue(), nxReadySignal()],
   // Uncomment this if you are using workers.
   // worker: {
   //  plugins: [],
@@ -14,6 +16,7 @@ export default defineConfig(() => ({
     watch: false,
     globals: true,
     environment: "jsdom",
+    setupFiles: ["test-setup.ts"],
     include: ["src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
     reporters: ["default"],
     coverage: {

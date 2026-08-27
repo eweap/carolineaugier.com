@@ -1,4 +1,5 @@
 /// <reference types='vitest' />
+import { nxReadySignal } from "@nx/vite/plugins/nx-ready-signal.plugin";
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
 import Icons from "unplugin-icons/vite";
@@ -19,6 +20,7 @@ export default defineConfig(() => ({
   },
   plugins: [
     vue(),
+    nxReadySignal(),
     tailwindcss(),
     Icons({
       compiler: "vue3",
