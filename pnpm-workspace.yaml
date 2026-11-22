@@ -14,29 +14,3 @@ allowBuilds:
   vue-demi: false
   "@parcel/watcher": false
   unrs-resolver: false
-
-minimumReleaseAgeExclude:
-  - "@eweap/nx-workspace-tools@0.0.2-15"
-  - "@nx/cypress@24.0.1"
-  - "@nx/devkit@24.0.1"
-  - "@nx/eslint@24.0.1"
-  - "@nx/js@24.0.1"
-  - "@nx/nx-darwin-arm64@24.0.1"
-  - "@nx/nx-darwin-x64@24.0.1"
-  - "@nx/nx-freebsd-x64@24.0.1"
-  - "@nx/nx-linux-arm-gnueabihf@24.0.1"
-  - "@nx/nx-linux-arm64-gnu@24.0.1"
-  - "@nx/nx-linux-arm64-musl@24.0.1"
-  - "@nx/nx-linux-x64-gnu@24.0.1"
-  - "@nx/nx-linux-x64-musl@24.0.1"
-  - "@nx/nx-win32-arm64-msvc@24.0.1"
-  - "@nx/nx-win32-x64-msvc@24.0.1"
-  - "@nx/playwright@24.0.1"
-  - "@nx/storybook@24.0.1"
-  - "@nx/vite@24.0.1"
-  - "@nx/vitest@24.0.1"
-  - "@nx/vue@24.0.1"
-  - "@nx/web@24.0.1"
-  - "@nx/workspace@24.0.1"
-  - nx@24.0.1
-  - "@nx/eslint-plugin@24.0.1"
