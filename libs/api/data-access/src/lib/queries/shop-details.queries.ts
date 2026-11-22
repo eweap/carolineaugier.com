@@ -1,4 +1,5 @@
 import { print } from "graphql";
+import { queryOptions } from "@tanstack/vue-query";
 
 import { Operations } from "@carolineaugier/api-types";
 
@@ -8,18 +9,19 @@ import { client } from "../client";
 const shopDetailsQueryKey = ["SHOP_DETAILS"];
 
 export const shopDetailsQueries = {
-  getShopDetails: () => ({
-    queryKey: shopDetailsQueryKey,
-    queryFn: async () => {
-      const { data } = await client.request<Operations.GetShopDetailsQuery>(
-        print(GetShopDetailsDocument),
-      );
+  getShopDetails: () =>
+    queryOptions({
+      queryKey: shopDetailsQueryKey,
+      queryFn: async () => {
+        const { data } = await client.request<Operations.GetShopDetailsQuery>(
+          print(GetShopDetailsDocument),
+        );
 
-      if (!data?.shop) {
-        throw new Error("Fail to load shop details");
-      }
+        if (!data?.shop) {
+          throw new Error("Fail to load shop details");
+        }
 
-      return data.shop;
-    },
-  }),
+        return data.shop;
+      },
+    }),
 };

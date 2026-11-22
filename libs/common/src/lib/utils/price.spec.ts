@@ -15,6 +15,11 @@ describe("getPrice", () => {
   it("formats the amount with its currency code", () => {
     expect(getPrice(createPrice("12.50"))).toBe("12.50 CAD");
   });
+
+  it("always shows two decimal places", () => {
+    expect(getPrice(createPrice("12.5"))).toBe("12.50 CAD");
+    expect(getPrice(createPrice("12"))).toBe("12.00 CAD");
+  });
 });
 
 describe("getPriceRange", () => {

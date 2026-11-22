@@ -1,6 +1,29 @@
 fragment cartFields on Cart {
   id
   totalQuantity
+  cost {
+    totalAmount {
+      ...moneyV2Fields
+    }
+  }
+  lines(first: 100) {
+    nodes {
+      id
+      quantity
+      cost {
+        totalAmount {
+          ...moneyV2Fields
+        }
+      }
+      merchandise {
+        ... on ProductVariant {
+          product {
+            ...productFields
+          }
+        }
+      }
+    }
+  }
 }
 
 query getCart($id: ID!) {
@@ -23,6 +46,30 @@ mutation createCart($lines: [CartLineInput!]) {
 
 mutation addCartLines($cartId: ID!, $lines: [CartLineInput!]!) {
   cartLinesAdd(cartId: $cartId, lines: $lines) {
+    cart {
+      ...cartFields
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+
+mutation updateCartLines($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
+  cartLinesUpdate(cartId: $cartId, lines: $lines) {
+    cart {
+      ...cartFields
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+
+mutation removeCartLines($cartId: ID!, $lineIds: [ID!]!) {
+  cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
     cart {
       ...cartFields
     }

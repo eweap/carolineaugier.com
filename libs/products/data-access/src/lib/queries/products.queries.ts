@@ -1,4 +1,5 @@
 import { print } from "graphql";
+import { queryOptions } from "@tanstack/vue-query";
 
 import {
   GetProductByHandleDocument,
@@ -14,28 +15,31 @@ const productsQueryKey = {
 };
 
 export const productsQueries = {
-  getProductsList: () => ({
-    queryKey: productsQueryKey.list(),
-    queryFn: async () => {
-      const { data } = await client.request<Operations.GetProductsListQuery>(
-        print(GetProductsListDocument),
-      );
+  getProductsList: () =>
+    queryOptions({
+      queryKey: productsQueryKey.list(),
+      queryFn: async () => {
+        const { data } = await client.request<Operations.GetProductsListQuery>(
+          print(GetProductsListDocument),
+        );
 
-      return data?.products?.edges.map((edge) => edge.node) ?? [];
-    },
-  }),
+        return data?.products?.edges.map((edge) => edge.node) ?? [];
+      },
+    }),
 
-  getProductDetails: (handle: string) => ({
-    queryKey: productsQueryKey.details(handle),
-    queryFn: async () => {
-      const { data } = await client.request<Operations.GetProductByHandleQuery>(
-        print(GetProductByHandleDocument),
-        {
-          variables: { handle },
-        },
-      );
+  getProductDetails: (handle: string) =>
+    queryOptions({
+      queryKey: productsQueryKey.details(handle),
+      queryFn: async () => {
+        const { data } =
+          await client.request<Operations.GetProductByHandleQuery>(
+            print(GetProductByHandleDocument),
+            {
+              variables: { handle },
+            },
+          );
 
-      return data?.product;
-    },
-  }),
+        return data?.product;
+      },
+    }),
 };

@@ -1,23 +1,30 @@
 import { computed } from "vue";
 import { useStorage } from "@vueuse/core";
+import { useMutation, useQuery } from "@tanstack/vue-query";
 import { defineStore } from "pinia";
 
-import { useAddCartLines, useCreateCart } from "@carolineaugier/cart";
+import { cartMutations, cartQueries } from "@carolineaugier/cart";
 
 const CART_ID_STORAGE_KEY = "cartId";
 
+function isCartNotFoundError(error: unknown) {
+  return error instanceof Error && error.name === "CartNotFoundError";
+}
+
 export const useCartStore = defineStore("cart", () => {
   const cartId = useStorage<string | null>(CART_ID_STORAGE_KEY, null);
+  const { data: cart } = useQuery(cartQueries.getCart());
   const {
     mutateAsync: createCart,
     isPending: isCreateCartPending,
     error: createCartErrors,
-  } = useCreateCart();
+  } = useMutation(cartMutations.createCart());
   const {
     mutateAsync: addCartLines,
+    reset: resetAddCartLines,
     isPending: isAddCartLinesPending,
     error: addCartLinesErrors,
-  } = useAddCartLines();
+  } = useMutation(cartMutations.addCartLines());
 
   const isAddToCartPending = computed(
     () => isCreateCartPending.value || isAddCartLinesPending.value,
@@ -37,22 +44,34 @@ export const useCartStore = defineStore("cart", () => {
 
   async function addToCart(merchandiseId: string, quantity: number) {
     const lines = [{ merchandiseId, quantity }];
+    const currentCartId = cartId.value;
 
-    if (!cartId.value) {
-      const cart = await createCart({ lines });
+    if (currentCartId) {
+      try {
+        return await addCartLines({
+          cartId: currentCartId,
+          lines,
+        });
+      } catch (error) {
+        if (!isCartNotFoundError(error)) {
+          throw error;
+        }
 
-      setCartId(cart.id);
-
-      return cart;
+        resetAddCartLines();
+        clearCart();
+      }
     }
 
-    return addCartLines({
-      cartId: cartId.value,
-      lines,
-    });
+    const cart = await createCart({ lines });
+
+    setCartId(cart.id);
+
+    return cart;
   }
 
   return {
+    cart,
+
     cartId,
     setCartId,
     clearCart,

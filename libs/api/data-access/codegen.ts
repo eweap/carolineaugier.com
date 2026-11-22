@@ -49,6 +49,7 @@ const config: CodegenConfig = {
         scalars: {
           URL: "string",
           HTML: "string",
+          Decimal: "string",
         },
       },
     },

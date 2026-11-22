@@ -18,8 +18,9 @@
     ]
   },
   "dependencies": {
-    "@carolineaugier/api-types": "workspace:*",
+    "@carolineaugier/cart-types": "workspace:*",
     "@carolineaugier/common": "workspace:*",
+    "@carolineaugier/products-ui": "workspace:*",
     "@carolineaugier/ui": "workspace:*"
   },
   "devDependencies": {

@@ -3,6 +3,8 @@
 /* nx-tailwind-sources:start */
 @source "../../../api/types";
 @source "../../../common";
+@source "../../../products/ui";
 @source "../../../testing";
 @source "../../../ui";
+@source "../../types";
 /* nx-tailwind-sources:end */

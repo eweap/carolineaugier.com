@@ -5,6 +5,7 @@
 @source "../../../api/types";
 @source "../../../api/util";
 @source "../../../common";
+@source "../../../products/ui";
 @source "../../../testing";
 @source "../../../ui";
 @source "../../data-access";

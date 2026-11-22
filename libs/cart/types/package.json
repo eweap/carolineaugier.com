@@ -19,5 +19,7 @@
       "type:types"
     ]
   },
-  "dependencies": {}
+  "dependencies": {
+    "@carolineaugier/api-types": "workspace:*"
+  }
 }

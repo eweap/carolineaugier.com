@@ -22,6 +22,7 @@
     "@carolineaugier/cart-data-access": "workspace:*",
     "@carolineaugier/cart-ui": "workspace:*",
     "@carolineaugier/cart-types": "workspace:*",
-    "@carolineaugier/cart-util": "workspace:*"
+    "@carolineaugier/cart-util": "workspace:*",
+    "@carolineaugier/ui": "workspace:*"
   }
 }

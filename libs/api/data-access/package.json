@@ -24,7 +24,6 @@
   },
   "dependencies": {
     "@carolineaugier/api-types": "workspace:*",
-    "@carolineaugier/api-util": "workspace:*",
-    "@carolineaugier/common": "workspace:*"
+    "@carolineaugier/api-util": "workspace:*"
   }
 }

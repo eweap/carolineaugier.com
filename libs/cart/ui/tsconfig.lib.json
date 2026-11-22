@@ -45,10 +45,13 @@
       "path": "../../ui/tsconfig.lib.json"
     },
     {
-      "path": "../../testing/tsconfig.lib.json"
+      "path": "../../products/ui/tsconfig.lib.json"
     },
     {
-      "path": "../../api/types/tsconfig.lib.json"
+      "path": "../types/tsconfig.lib.json"
+    },
+    {
+      "path": "../../testing/tsconfig.lib.json"
     },
     {
       "path": "../../common/tsconfig.lib.json"

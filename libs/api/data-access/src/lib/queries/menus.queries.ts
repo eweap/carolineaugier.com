@@ -1,4 +1,5 @@
 import { print } from "graphql";
+import { queryOptions } from "@tanstack/vue-query";
 
 import { Operations } from "@carolineaugier/api-types";
 import { queryKeyFactory } from "@carolineaugier/api-util";
@@ -10,21 +11,22 @@ import { client } from "../client";
 const menusQueryKey = queryKeyFactory("MENU");
 
 export const menusQueries = {
-  getMenu: (handle: string) => ({
-    queryKey: menusQueryKey.details(handle),
-    queryFn: async () => {
-      const { data } = await client.request<Operations.GetMenuQuery>(
-        print(GetMenuDocument),
-        {
-          variables: { handle },
-        },
-      );
+  getMenu: (handle: string) =>
+    queryOptions({
+      queryKey: menusQueryKey.details(handle),
+      queryFn: async () => {
+        const { data } = await client.request<Operations.GetMenuQuery>(
+          print(GetMenuDocument),
+          {
+            variables: { handle },
+          },
+        );
 
-      if (!data?.menu) {
-        throw new Error(`Fail to load menu "${handle}"`);
-      }
+        if (!data?.menu) {
+          throw new Error(`Fail to load menu "${handle}"`);
+        }
 
-      return adaptMenu(data.menu);
-    },
-  }),
+        return adaptMenu(data.menu);
+      },
+    }),
 };

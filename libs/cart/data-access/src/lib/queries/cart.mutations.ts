@@ -1,98 +1,206 @@
-import { useMutation, useQueryClient } from "@tanstack/vue-query";
+import { useQueryClient } from "@tanstack/vue-query";
 import { print } from "graphql";
 
 import {
   AddCartLinesDocument,
   CreateCartDocument,
+  RemoveCartLinesDocument,
+  UpdateCartLinesDocument,
   client,
 } from "@carolineaugier/api-data-access";
-import { Cart, Operations } from "@carolineaugier/api-types";
+import { Operations } from "@carolineaugier/api-types";
 import { queryKeyFactory } from "@carolineaugier/api-util";
+import { Cart } from "@carolineaugier/cart-types";
 
 const cartQueryKey = queryKeyFactory("CART");
 
-type CartLineVariables = {
-  merchandiseId: string;
-  quantity: number;
+type CartMutationUserError = {
+  field: string[] | null;
+  message: string;
 };
 
-function getCartMutationErrorMessage(userErrors: Array<{ message: string }>) {
-  return userErrors.map(({ message }) => message).join(", ");
+class CartNotFoundError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "CartNotFoundError";
+  }
 }
 
-export function useCreateCart() {
-  const queryClient = useQueryClient();
+function getCartMutationError(userErrors: CartMutationUserError[]) {
+  const message = userErrors.map(({ message }) => message).join(", ");
 
-  return useMutation({
-    mutationFn: async ({
-      lines,
-    }: {
-      lines: CartLineVariables[];
-    }): Promise<Cart> => {
-      const { data } = await client.request<Operations.CreateCartMutation>(
-        print(CreateCartDocument),
-        {
-          variables: { lines },
-        },
-      );
+  if (userErrors.some(({ field }) => field?.includes("cartId"))) {
+    return new CartNotFoundError(message);
+  }
 
-      const payload = data?.cartCreate;
-
-      if (payload?.userErrors.length) {
-        throw new Error(getCartMutationErrorMessage(payload.userErrors));
-      }
-
-      if (!payload?.cart) {
-        throw new Error("Fail to create cart");
-      }
-
-      return payload.cart;
-    },
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: cartQueryKey.all,
-      });
-    },
-  });
+  return new Error(message);
 }
 
-export function useAddCartLines() {
-  const queryClient = useQueryClient();
+export const cartMutations = {
+  createCart: () => {
+    const queryClient = useQueryClient();
 
-  return useMutation({
-    mutationFn: async ({
-      cartId,
-      lines,
-    }: {
-      cartId: string;
-      lines: CartLineVariables[];
-    }): Promise<Cart> => {
-      const { data } = await client.request<Operations.AddCartLinesMutation>(
-        print(AddCartLinesDocument),
-        {
-          variables: {
-            cartId,
-            lines,
+    return {
+      mutationFn: async ({
+        lines,
+      }: {
+        lines: {
+          merchandiseId: string;
+          quantity: number;
+        }[];
+      }): Promise<Cart> => {
+        const { data } = await client.request<Operations.CreateCartMutation>(
+          print(CreateCartDocument),
+          {
+            variables: { lines },
           },
-        },
-      );
+        );
 
-      const payload = data?.cartLinesAdd;
+        const payload = data?.cartCreate;
 
-      if (payload?.userErrors.length) {
-        throw new Error(getCartMutationErrorMessage(payload.userErrors));
-      }
+        if (payload?.userErrors.length) {
+          throw getCartMutationError(payload.userErrors);
+        }
 
-      if (!payload?.cart) {
-        throw new Error("Fail to update cart");
-      }
+        if (!payload?.cart) {
+          throw new Error("Fail to create cart");
+        }
 
-      return payload.cart;
-    },
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: cartQueryKey.all,
-      });
-    },
-  });
-}
+        return payload.cart;
+      },
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({
+          queryKey: cartQueryKey.all,
+        });
+      },
+    };
+  },
+  addCartLines: () => {
+    const queryClient = useQueryClient();
+
+    return {
+      mutationFn: async ({
+        cartId,
+        lines,
+      }: {
+        cartId: string;
+        lines: {
+          merchandiseId: string;
+          quantity: number;
+        }[];
+      }): Promise<Cart> => {
+        const { data } = await client.request<Operations.AddCartLinesMutation>(
+          print(AddCartLinesDocument),
+          {
+            variables: {
+              cartId,
+              lines,
+            },
+          },
+        );
+
+        const payload = data?.cartLinesAdd;
+
+        if (payload?.userErrors.length) {
+          throw getCartMutationError(payload.userErrors);
+        }
+
+        if (!payload?.cart) {
+          throw new Error("Fail to update cart");
+        }
+
+        return payload.cart;
+      },
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({
+          queryKey: cartQueryKey.all,
+        });
+      },
+    };
+  },
+  updateCartLines: () => {
+    const queryClient = useQueryClient();
+
+    return {
+      mutationFn: async ({
+        cartId,
+        lines,
+      }: {
+        cartId: string;
+        lines: {
+          id: string;
+          quantity: number;
+        }[];
+      }): Promise<Cart> => {
+        const { data } =
+          await client.request<Operations.UpdateCartLinesMutation>(
+            print(UpdateCartLinesDocument),
+            {
+              variables: {
+                cartId,
+                lines,
+              },
+            },
+          );
+
+        const payload = data?.cartLinesUpdate;
+
+        if (payload?.userErrors.length) {
+          throw getCartMutationError(payload.userErrors);
+        }
+
+        if (!payload?.cart) {
+          throw new Error("Fail to update cart line");
+        }
+
+        return payload.cart;
+      },
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({
+          queryKey: cartQueryKey.all,
+        });
+      },
+    };
+  },
+  removeCartLines: () => {
+    const queryClient = useQueryClient();
+
+    return {
+      mutationFn: async ({
+        cartId,
+        lineIds,
+      }: {
+        cartId: string;
+        lineIds: string[];
+      }): Promise<Cart> => {
+        const { data } =
+          await client.request<Operations.RemoveCartLinesMutation>(
+            print(RemoveCartLinesDocument),
+            {
+              variables: {
+                cartId,
+                lineIds,
+              },
+            },
+          );
+
+        const payload = data?.cartLinesRemove;
+
+        if (payload?.userErrors.length) {
+          throw getCartMutationError(payload.userErrors);
+        }
+
+        if (!payload?.cart) {
+          throw new Error("Fail to remove cart line");
+        }
+
+        return payload.cart;
+      },
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({
+          queryKey: cartQueryKey.all,
+        });
+      },
+    };
+  },
+};

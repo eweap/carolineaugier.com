@@ -51,7 +51,7 @@ export const router = createRouter({
           props: true,
         },
 
-        // Checkout
+        // Cart
         {
           path: SHOPIFY_ROUTES.Cart.path,
           name: SHOPIFY_ROUTES.Cart.name,

@@ -6,6 +6,9 @@ importers:
   .:
     configDependencies: {}
     packageManagerDependencies:
+      '@pnpm/exe':
+        specifier: 12.15.0
+        version: 12.15.0
       pnpm:
         specifier: 12.15.0
         version: 12.15.0
@@ -89,6 +92,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@pnpm/exe@12.15.0':
+    resolution: {integrity: sha512-TB8j1Xzjl7KIuq+kWkPuEPNaQSECL+cFO+1BBhKmeDJo6zKNkgCAlm7gl8Dezz+sP5rnqDjDYKdISvC5j2lKwQ==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   pnpm@12.15.0:
     resolution: {integrity: sha512-s5UdbW/0qfE9x89WzSjSuOs328ycaOUuHhGRhz6p+CoBcoerULqtxczElPA2xnwOR+sTYIwvo29HcRth6hKOYQ==}
     engines: {node: '>=18'}
@@ -138,6 +146,23 @@ snapshots:
   '@pnpm/exe.win32-x64@12.15.0':
     optional: true
 
+  '@pnpm/exe@12.15.0':
+    optionalDependencies:
+      '@pnpm/exe.android-arm64': 12.15.0
+      '@pnpm/exe.android-x64': 12.15.0
+      '@pnpm/exe.darwin-arm64': 12.15.0
+      '@pnpm/exe.darwin-x64': 12.15.0
+      '@pnpm/exe.freebsd-x64': 12.15.0
+      '@pnpm/exe.linux-arm64': 12.15.0
+      '@pnpm/exe.linux-arm64-musl': 12.15.0
+      '@pnpm/exe.linux-ppc64': 12.15.0
+      '@pnpm/exe.linux-riscv64': 12.15.0
+      '@pnpm/exe.linux-s390x': 12.15.0
+      '@pnpm/exe.linux-x64': 12.15.0
+      '@pnpm/exe.linux-x64-musl': 12.15.0
+      '@pnpm/exe.win32-arm64': 12.15.0
+      '@pnpm/exe.win32-x64': 12.15.0
+
   pnpm@12.15.0:
     optionalDependencies:
       '@pnpm/exe.android-arm64': 12.15.0
@@ -170,8 +195,8 @@ importers:
         specifier: 1.0.10
         version: 1.0.10
       '@tanstack/vue-query':
-        specifier: 5.101.3
-        version: 5.101.3(vue@3.5.40(typescript@6.0.3))
+        specifier: 5.102.0
+        version: 5.102.0(vue@3.5.40(typescript@6.0.3))
       '@vee-validate/zod':
         specifier: 4.15.1
         version: 4.15.1(vue@3.5.40(typescript@6.0.3))(zod@4.4.3)
@@ -427,9 +452,6 @@ importers:
       '@carolineaugier/api-util':
         specifier: workspace:*
         version: link:../util
-      '@carolineaugier/common':
-        specifier: workspace:*
-        version: link:../../common
 
   libs/api/feature:
     dependencies:
@@ -458,6 +480,9 @@ importers:
       '@carolineaugier/api-util':
         specifier: workspace:*
         version: link:../../api/util
+      '@carolineaugier/cart-types':
+        specifier: workspace:*
+        version: link:../types
 
   libs/cart/feature:
     dependencies:
@@ -476,17 +501,27 @@ importers:
       '@carolineaugier/common':
         specifier: workspace:*
         version: link:../../common
+      '@carolineaugier/ui':
+        specifier: workspace:*
+        version: link:../../ui
 
-  libs/cart/types: {}
-
-  libs/cart/ui:
+  libs/cart/types:
     dependencies:
       '@carolineaugier/api-types':
         specifier: workspace:*
         version: link:../../api/types
+
+  libs/cart/ui:
+    dependencies:
+      '@carolineaugier/cart-types':
+        specifier: workspace:*
+        version: link:../types
       '@carolineaugier/common':
         specifier: workspace:*
         version: link:../../common
+      '@carolineaugier/products-ui':
+        specifier: workspace:*
+        version: link:../../products/ui
       '@carolineaugier/ui':
         specifier: workspace:*
         version: link:../../ui
@@ -3251,11 +3286,11 @@ packages:
     resolution: {integrity: sha512-Wo1iKt2b9OT7d+YGhvEPD3DXvPv2etTusIMhMUoG7fbhmxcXCtIjJDEygy91Y2JFlwGyjqiBPRozme7UD8hoqg==}
     engines: {node: '>=12'}
 
-  '@tanstack/query-core@5.101.3':
-    resolution: {integrity: sha512-pWLyu7AjFFVM5G+frjcL81kKEW9R8GCCPKnL3uaWbMwd2f3ZINFCuy+PtKkdz/+pKw/f/XMsFsYq/H+uJHM4GQ==}
+  '@tanstack/query-core@5.102.0':
+    resolution: {integrity: sha512-tvBzr11Q7StuMCEsIJdqX8TAWt6WZIzfw/yrSAjObZDerwTTPeCxeLXN2R8ZSn4ZxFpQV819Xn8QmoO+vtnDvw==}
 
-  '@tanstack/vue-query@5.101.3':
-    resolution: {integrity: sha512-sER8FpbP6nMpTWUCXsAhVZWDPlFqf2eIL++UNS37V159nZjpQwuRD+uR1/OIoZC7q0m8G7oyPQM6GCEZam4cYw==}
+  '@tanstack/vue-query@5.102.0':
+    resolution: {integrity: sha512-etqK2+b1pvilfdmcKl5Be+A5vHe8OY2dQoBx1VbhGqN8bMZ4g1+prP91cYr92Q+0KGbPf3F7lTeBhhPMZfpXUQ==}
     peerDependencies:
       '@vue/composition-api': ^1.1.2
       vue: ^2.6.0 || ^3.3.0
@@ -10445,12 +10480,12 @@ snapshots:
     dependencies:
       remove-accents: 0.5.0
 
-  '@tanstack/query-core@5.101.3': {}
+  '@tanstack/query-core@5.102.0': {}
 
-  '@tanstack/vue-query@5.101.3(vue@3.5.40(typescript@6.0.3))':
+  '@tanstack/vue-query@5.102.0(vue@3.5.40(typescript@6.0.3))':
     dependencies:
       '@tanstack/match-sorter-utils': 8.19.4
-      '@tanstack/query-core': 5.101.3
+      '@tanstack/query-core': 5.102.0
       '@vue/devtools-api': 6.6.4
       vue: 3.5.40(typescript@6.0.3)
       vue-demi: 0.14.10(vue@3.5.40(typescript@6.0.3))

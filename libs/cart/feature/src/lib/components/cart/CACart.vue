@@ -1,0 +1,103 @@
+<script setup lang="ts">
+import { useMutation } from "@tanstack/vue-query";
+import CheckoutIcon from "~icons/material-symbols/shopping-cart-checkout-outline";
+
+import { cartMutations } from "@carolineaugier/cart-data-access";
+import type { Cart } from "@carolineaugier/cart-types";
+import { CACartItem } from "@carolineaugier/cart-ui";
+import { getPrice } from "@carolineaugier/common";
+import { CAButton } from "@carolineaugier/ui";
+
+const props = defineProps<{
+  cart?: Cart | null;
+}>();
+
+const { mutateAsync: updateCartLines } = useMutation(
+  cartMutations.updateCartLines(),
+);
+const { mutateAsync: removeCartLines } = useMutation(
+  cartMutations.removeCartLines(),
+);
+
+async function onUpdateQuantity(lineId: string, quantity: number) {
+  if (!props.cart) {
+    return;
+  }
+
+  try {
+    await updateCartLines({
+      cartId: props.cart.id,
+      lines: [
+        {
+          id: lineId,
+          quantity,
+        },
+      ],
+    });
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function onRemove(lineId: string) {
+  if (!props.cart) {
+    return;
+  }
+
+  try {
+    await removeCartLines({
+      cartId: props.cart.id,
+      lineIds: [lineId],
+    });
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function onSubmit() {
+  try {
+    throw new Error("not implemented");
+  } catch (error) {
+    console.error(error);
+  }
+}
+</script>
+
+<template>
+  <form
+    v-if="cart"
+    class="space-y-4"
+    action="#"
+    @submit="onSubmit"
+  >
+    <div class="divide-y">
+      <div class="divide-y divide-dashed">
+        <CACartItem
+          v-for="cartItem in cart.lines.nodes ?? []"
+          :key="cartItem.id"
+          :item="cartItem"
+          @update-quantity="onUpdateQuantity"
+          @remove="onRemove"
+        />
+      </div>
+
+      <!-- Total -->
+      <div
+        class="flex items-center justify-between gap-4 py-8 text-2xl font-semibold"
+      >
+        <div>Total:</div>
+
+        <div>
+          {{ getPrice(cart.cost.totalAmount) }}
+        </div>
+      </div>
+    </div>
+
+    <CAButton
+      class="mx-auto"
+      size="lg"
+      :icon-start="CheckoutIcon"
+      >Paiement</CAButton
+    >
+  </form>
+</template>

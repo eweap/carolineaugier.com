@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
-import { PRODUCT } from "@carolineaugier/testing";
+import { CART_ITEM } from "@carolineaugier/testing";
 
 import CACartItem from "./CACartItem.vue";
 
@@ -8,7 +8,7 @@ const meta = {
   component: CACartItem,
   title: "CACartItem",
   args: {
-    product: PRODUCT,
+    item: CART_ITEM,
   },
 } satisfies Meta<typeof CACartItem>;
 export default meta;

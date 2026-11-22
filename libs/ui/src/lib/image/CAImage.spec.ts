@@ -7,4 +7,18 @@ describe("CAImage", () => {
     const wrapper = mount(CAImage, {});
     expect(wrapper.exists()).toBe(true);
   });
+
+  it("renders the image when a src is provided", () => {
+    const wrapper = mount(CAImage, { props: { src: "image.jpg" } });
+
+    expect(wrapper.find("img").exists()).toBe(true);
+    expect(wrapper.find("svg").exists()).toBe(false);
+  });
+
+  it("renders a fallback icon when no src is provided", () => {
+    const wrapper = mount(CAImage, {});
+
+    expect(wrapper.find("img").exists()).toBe(false);
+    expect(wrapper.find("svg").exists()).toBe(true);
+  });
 });

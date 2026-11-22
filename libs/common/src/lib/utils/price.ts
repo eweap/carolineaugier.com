@@ -1,7 +1,7 @@
 import { Price, PriceRange } from "@carolineaugier/api-types";
 
 export function getPrice(price: Price) {
-  return `${price.amount} ${price.currencyCode}`;
+  return `${Number(price.amount).toFixed(2)} ${price.currencyCode}`;
 }
 
 export function getPriceRange(priceRange: PriceRange) {
