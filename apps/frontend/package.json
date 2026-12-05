@@ -10,7 +10,10 @@
   },
   "dependencies": {
     "@carolineaugier/api": "workspace:*",
+    "@carolineaugier/auth": "workspace:*",
+    "@carolineaugier/auth-data-access": "workspace:*",
     "@carolineaugier/cart": "workspace:*",
+    "@carolineaugier/cart-data-access": "workspace:*",
     "@carolineaugier/common": "workspace:*",
     "@carolineaugier/products": "workspace:*",
     "@carolineaugier/ui": "workspace:*"

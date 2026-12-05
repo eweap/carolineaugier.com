@@ -59,6 +59,18 @@
     },
     {
       "path": "./libs/products/util"
+    },
+    {
+      "path": "./libs/auth/feature"
+    },
+    {
+      "path": "./libs/auth/data-access"
+    },
+    {
+      "path": "./libs/auth/util"
+    },
+    {
+      "path": "./libs/auth/types"
     }
   ]
 }

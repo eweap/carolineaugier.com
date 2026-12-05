@@ -5,6 +5,9 @@
 @source "../../../libs/api/feature";
 @source "../../../libs/api/types";
 @source "../../../libs/api/util";
+@source "../../../libs/auth/data-access";
+@source "../../../libs/auth/feature";
+@source "../../../libs/auth/util";
 @source "../../../libs/cart/data-access";
 @source "../../../libs/cart/feature";
 @source "../../../libs/cart/types";

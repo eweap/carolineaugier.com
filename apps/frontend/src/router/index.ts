@@ -1,5 +1,11 @@
 import { createRouter, createWebHistory } from "vue-router";
 
+import {
+  CAAuthAccountPage,
+  CAAuthCallbackPage,
+  CAAuthLoginPage,
+  useAuthStore,
+} from "@carolineaugier/auth";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
 
 import Layout from "../components/layout/Layout.vue";
@@ -28,6 +34,24 @@ export const router = createRouter({
           name: SHOPIFY_ROUTES.GenericPage.name,
           component: () => import("../components/page/Page.vue"),
           props: true,
+        },
+
+        // Auth
+        {
+          path: SHOPIFY_ROUTES.AuthLogin.path,
+          name: SHOPIFY_ROUTES.AuthLogin.name,
+          component: CAAuthLoginPage,
+        },
+        {
+          path: SHOPIFY_ROUTES.AuthCallback.path,
+          name: SHOPIFY_ROUTES.AuthCallback.name,
+          component: CAAuthCallbackPage,
+        },
+        {
+          path: SHOPIFY_ROUTES.AuthAccount.path,
+          name: SHOPIFY_ROUTES.AuthAccount.name,
+          component: CAAuthAccountPage,
+          meta: { requiresAuth: true },
         },
 
         // Collections
@@ -60,4 +84,27 @@ export const router = createRouter({
       ],
     },
   ],
+});
+
+router.beforeEach(async (to) => {
+  if (!to.meta.requiresAuth) {
+    return true;
+  }
+
+  const authStore = useAuthStore();
+
+  try {
+    const session = await authStore.ensureValidSession();
+
+    if (session === null) {
+      return {
+        name: SHOPIFY_ROUTES.AuthLogin.name,
+        query: { returnTo: to.fullPath },
+      };
+    }
+  } catch {
+    // Transient refresh error: the session is kept and the page displays the error.
+  }
+
+  return true;
 });

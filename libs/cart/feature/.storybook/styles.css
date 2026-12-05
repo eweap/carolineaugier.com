@@ -4,6 +4,9 @@
 @source "../../../api/data-access";
 @source "../../../api/types";
 @source "../../../api/util";
+@source "../../../auth/data-access";
+@source "../../../auth/feature";
+@source "../../../auth/util";
 @source "../../../common";
 @source "../../../products/ui";
 @source "../../../testing";

@@ -4,11 +4,9 @@ import { useQuery } from "@tanstack/vue-query";
 import { storeToRefs } from "pinia";
 
 import { pagesQueries } from "@carolineaugier/api";
-import { CACart } from "@carolineaugier/cart";
+import { CACart, useCartStore } from "@carolineaugier/cart";
 import { SHOPIFY_HANDLES, getMediaImage } from "@carolineaugier/common";
 import { CAHtml, CASkeleton, CATitle } from "@carolineaugier/ui";
-
-import { useCartStore } from "../../stores/cart.store";
 
 const { data: page, isLoading } = useQuery(
   pagesQueries.getPageByHandle(SHOPIFY_HANDLES.pages.cart),

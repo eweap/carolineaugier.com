@@ -13,6 +13,7 @@ export default defineConfig(() => ({
   server: {
     port: 4200,
     host: "localhost",
+    allowedHosts: ["overcook-salaried-routine.ngrok-free.dev"],
   },
   preview: {
     port: 4300,

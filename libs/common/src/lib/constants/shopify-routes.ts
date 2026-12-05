@@ -13,6 +13,20 @@ export const SHOPIFY_ROUTES = {
     path: "/pages/:handle",
   },
 
+  // Auth
+  AuthLogin: {
+    name: "auth-login",
+    path: "/connexion",
+  },
+  AuthCallback: {
+    name: "auth-callback",
+    path: "/auth/callback",
+  },
+  AuthAccount: {
+    name: "auth-account",
+    path: "/compte",
+  },
+
   // Collections
   CollectionDetails: {
     name: "collection-details",

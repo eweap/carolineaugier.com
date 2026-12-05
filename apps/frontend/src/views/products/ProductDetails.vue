@@ -3,7 +3,7 @@ import { computed, ref, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { storeToRefs } from "pinia";
 
-import { CAAddToCart } from "@carolineaugier/cart";
+import { CAAddToCart, useCartStore } from "@carolineaugier/cart";
 import { CAProductVariants, productsQueries } from "@carolineaugier/products";
 import {
   CAHtml,
@@ -12,8 +12,6 @@ import {
   CASkeleton,
   CATitle,
 } from "@carolineaugier/ui";
-
-import { useCartStore } from "../../stores/cart.store";
 
 const props = defineProps<{
   handle: string;

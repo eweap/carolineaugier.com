@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { type Component } from "vue";
+import { type Component, computed } from "vue";
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     variant?: "primary" | "outline" | "ghost";
     size?: "sm" | "md" | "lg";
@@ -15,6 +15,12 @@ withDefaults(
     iconEnd: undefined,
   },
 );
+
+const iconSizeClass = computed(() => ({
+  "size-5": props.size === "sm",
+  "size-6": props.size === "md",
+  "size-7": props.size === "lg",
+}));
 </script>
 
 <template>
@@ -27,18 +33,21 @@ withDefaults(
       'button--sm': size === 'sm',
       'button--md': size === 'md',
       'button--lg': size === 'lg',
+      'button--icon-only': !$slots.default && (iconStart || iconEnd),
     }"
   >
     <component
       :is="iconStart"
       v-if="iconStart"
+      :class="iconSizeClass"
     />
 
-    <span><slot /></span>
+    <span v-if="$slots.default"><slot /></span>
 
     <component
       :is="iconEnd"
       v-if="iconEnd"
+      :class="iconSizeClass"
     />
   </button>
 </template>
@@ -49,7 +58,7 @@ withDefaults(
 .button {
   @apply appearance-none outline-none;
   @apply flex items-center justify-center gap-2;
-  @apply uppercase font-semibold  focus-visible:underline;
+  @apply uppercase font-semibold  focus-visible:underline underline-offset-4;
   @apply cursor-pointer;
   @apply transition-colors duration-150;
 }
@@ -65,6 +74,16 @@ withDefaults(
 .button--lg {
   @apply py-4 px-8;
   @apply text-lg;
+}
+
+.button--icon-only.button--sm {
+  @apply px-0;
+}
+.button--icon-only.button--md {
+  @apply px-1;
+}
+.button--icon-only.button--lg {
+  @apply px-4;
 }
 
 .button--primary {

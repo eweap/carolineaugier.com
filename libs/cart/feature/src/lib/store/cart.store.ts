@@ -1,9 +1,10 @@
-import { computed } from "vue";
+import { computed, watch } from "vue";
 import { useStorage } from "@vueuse/core";
 import { useMutation, useQuery } from "@tanstack/vue-query";
 import { defineStore } from "pinia";
 
-import { cartMutations, cartQueries } from "@carolineaugier/cart";
+import { useAuthStore } from "@carolineaugier/auth";
+import { cartMutations, cartQueries } from "@carolineaugier/cart-data-access";
 
 const CART_ID_STORAGE_KEY = "cartId";
 
@@ -14,6 +15,39 @@ function isCartNotFoundError(error: unknown) {
 export const useCartStore = defineStore("cart", () => {
   const cartId = useStorage<string | null>(CART_ID_STORAGE_KEY, null);
   const { data: cart } = useQuery(cartQueries.getCart());
+  const authStore = useAuthStore();
+  const { mutateAsync: updateCartBuyerIdentity } = useMutation(
+    cartMutations.updateCartBuyerIdentity(),
+  );
+
+  // Attaches the logged-in customer to the cart, and detaches it on logout.
+  watch(
+    [() => authStore.session?.accessToken ?? null, cartId],
+    async (
+      [customerAccessToken, currentCartId],
+      [previousCustomerAccessToken],
+    ) => {
+      if (!currentCartId) {
+        return;
+      }
+
+      // Anonymous cart without a previous session: nothing to link.
+      if (!customerAccessToken && !previousCustomerAccessToken) {
+        return;
+      }
+
+      try {
+        await updateCartBuyerIdentity({
+          cartId: currentCartId,
+          customerAccessToken,
+        });
+      } catch (error) {
+        console.error("Liaison du panier impossible", error);
+      }
+    },
+    { immediate: true },
+  );
+
   const {
     mutateAsync: createCart,
     isPending: isCreateCartPending,

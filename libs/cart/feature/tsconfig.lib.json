@@ -2,7 +2,7 @@
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "types": ["vite/client"],
+    "types": ["vite/client", "unplugin-icons/types/vue"],
     "rootDir": "src",
     "jsx": "preserve",
     "jsxImportSource": "vue",
@@ -55,6 +55,9 @@
     },
     {
       "path": "../data-access/tsconfig.lib.json"
+    },
+    {
+      "path": "../../auth/feature/tsconfig.lib.json"
     },
     {
       "path": "../../common/tsconfig.lib.json"

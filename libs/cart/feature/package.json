@@ -18,6 +18,7 @@
     ]
   },
   "dependencies": {
+    "@carolineaugier/auth": "workspace:*",
     "@carolineaugier/common": "workspace:*",
     "@carolineaugier/cart-data-access": "workspace:*",
     "@carolineaugier/cart-ui": "workspace:*",

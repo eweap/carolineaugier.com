@@ -4,11 +4,10 @@ import { useQuery } from "@tanstack/vue-query";
 import { storeToRefs } from "pinia";
 
 import { menusQueries, shopDetailsQueries } from "@carolineaugier/api";
-import { CACartIcon, cartQueries } from "@carolineaugier/cart";
+import { CAAuthLoginButton } from "@carolineaugier/auth";
+import { CACartIcon, cartQueries, useCartStore } from "@carolineaugier/cart";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
 import { CAFooter, CATopbar } from "@carolineaugier/ui";
-
-import { useCartStore } from "../../stores/cart.store";
 
 const { data: mainMenu } = useQuery(menusQueries.getMenu("main-menu"));
 const { data: footerMenu } = useQuery(menusQueries.getMenu("footer"));
@@ -31,10 +30,14 @@ const { data: cart } = useQuery(
         :items="mainMenu?.items"
       >
         <template #actions>
-          <CACartIcon
-            :to="{ name: SHOPIFY_ROUTES.Cart.name }"
-            :total-quantity="cart?.totalQuantity"
-          />
+          <div class="flex items-center gap-8">
+            <CAAuthLoginButton />
+
+            <CACartIcon
+              :to="{ name: SHOPIFY_ROUTES.Cart.name }"
+              :total-quantity="cart?.totalQuantity"
+            />
+          </div>
         </template>
       </CATopbar>
 

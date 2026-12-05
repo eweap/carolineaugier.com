@@ -79,3 +79,18 @@ mutation removeCartLines($cartId: ID!, $lineIds: [ID!]!) {
     }
   }
 }
+
+mutation cartBuyerIdentityUpdate(
+  $cartId: ID!
+  $buyerIdentity: CartBuyerIdentityInput!
+) {
+  cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: $buyerIdentity) {
+    cart {
+      ...cartFields
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}

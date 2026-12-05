@@ -3,6 +3,7 @@ import { print } from "graphql";
 
 import {
   AddCartLinesDocument,
+  CartBuyerIdentityUpdateDocument,
   CreateCartDocument,
   RemoveCartLinesDocument,
   UpdateCartLinesDocument,
@@ -195,6 +196,46 @@ export const cartMutations = {
         }
 
         return payload.cart;
+      },
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({
+          queryKey: cartQueryKey.all,
+        });
+      },
+    };
+  },
+
+  updateCartBuyerIdentity: () => {
+    const queryClient = useQueryClient();
+
+    return {
+      mutationFn: async ({
+        cartId,
+        customerAccessToken,
+      }: {
+        cartId: string;
+        customerAccessToken: string | null; // Passing `null` as `customerAccessToken` detaches the customer from the cart
+      }): Promise<void> => {
+        const { data } =
+          await client.request<Operations.CartBuyerIdentityUpdateMutation>(
+            print(CartBuyerIdentityUpdateDocument),
+            {
+              variables: {
+                cartId,
+                buyerIdentity: { customerAccessToken },
+              },
+            },
+          );
+
+        const payload = data?.cartBuyerIdentityUpdate;
+
+        if (payload?.userErrors.length) {
+          throw getCartMutationError(payload.userErrors);
+        }
+
+        if (!payload?.cart) {
+          throw new Error("Fail to update cart buyer identity");
+        }
       },
       onSuccess: async () => {
         await queryClient.invalidateQueries({
