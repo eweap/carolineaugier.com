@@ -10,8 +10,10 @@ const meta = {
     setup() {
       return { args };
     },
-    template: `
-      <div style="height: 150vh; display: flex; flex-direction: column; justify-content: flex-end;">
+    template: /* html */ `
+      <div
+        style="height: 150vh; display: flex; flex-direction: column; justify-content: flex-end;"
+      >
         <CALazySection v-bind="args">
           <div class="p-4 bg-green-100 border border-green-500 text-green-700">
             I am visible now!

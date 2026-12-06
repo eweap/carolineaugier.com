@@ -35,11 +35,13 @@ function onSubmit() {
       for="quantity"
       class="col-span-2 uppercase font-medium text-sm cursor-pointer"
     >
-      <span>Quantity:</span>
+      <span>Quantité :</span>
     </label>
 
     <CAQuantityPicker
+      id="quantity"
       v-model="quantity"
+      size="lg"
       class="w-48"
     />
 
@@ -48,7 +50,7 @@ function onSubmit() {
       size="lg"
       :icon-start="CartIcon"
       :disabled="disabled || isPending"
-      >{{ isPending ? "Adding..." : "Add to cart" }}</CAButton
+      >{{ isPending ? "Ajout en cours..." : "Ajouter au panier" }}</CAButton
     >
   </form>
 </template>

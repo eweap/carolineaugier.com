@@ -10,7 +10,7 @@ const meta = {
     setup() {
       return { args };
     },
-    template: `
+    template: /* html */ `
       <CASticker v-bind="args">
         Sold Out
       </CASticker>

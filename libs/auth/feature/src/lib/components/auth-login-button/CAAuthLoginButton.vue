@@ -44,6 +44,7 @@ async function login() {
       >
 
       <CAButton
+        size="icon"
         :icon-start="UserIcon"
         @click="login"
       />

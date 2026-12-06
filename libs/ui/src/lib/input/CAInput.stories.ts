@@ -10,10 +10,10 @@ const meta = {
     setup() {
       return { args };
     },
-    template: `
-    <div class="flex items-center gap-4">
-      <CAInput v-bind="args" />
-    </div>
+    template: /* html */ `
+      <div class="flex items-center gap-4">
+        <CAInput v-bind="args" />
+      </div>
     `,
   }),
 } satisfies Meta<typeof CAInput>;

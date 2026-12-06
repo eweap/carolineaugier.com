@@ -1,4 +1,5 @@
 import { h } from "vue";
+import { withThemeByClassName } from "@storybook/addon-themes";
 import type { Preview } from "@storybook/vue3";
 import { vueRouter } from "storybook-vue3-router";
 
@@ -11,6 +12,11 @@ const preview: Preview = {
     layout: "centered",
   },
   decorators: [
+    withThemeByClassName({
+      themes: { light: "", dark: "dark" },
+      defaultTheme: "light",
+      parentSelector: "html",
+    }),
     vueRouter(
       Object.values(SHOPIFY_ROUTES).map((route) => ({
         path: route.path,

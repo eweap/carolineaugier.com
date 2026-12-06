@@ -10,6 +10,7 @@ import {
   CAHtml,
   CAInput,
   CASkeleton,
+  CATextarea,
   CATitle,
 } from "@carolineaugier/ui";
 
@@ -99,9 +100,8 @@ async function onSubmit() {
               />
 
               <!-- Comment -->
-              <CAInput
+              <CATextarea
                 class="col-span-2"
-                type="textarea"
                 name="comment"
                 placeholder="Comment"
               />

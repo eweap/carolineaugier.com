@@ -9,8 +9,8 @@ import {
   toCustomerSession,
 } from "@carolineaugier/auth-util";
 
-import { beginLogin, completeLogin } from "../oauth/oauth";
 import { queryCustomerAccount } from "../api/customer.api";
+import { beginLogin, completeLogin } from "../oauth/oauth";
 import {
   clearCustomerSession,
   loadCustomerSession,

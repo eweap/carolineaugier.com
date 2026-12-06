@@ -1,4 +1,4 @@
-import { CurrencyCode, type Cart } from "@carolineaugier/api-types";
+import { type Cart, CurrencyCode } from "@carolineaugier/api-types";
 
 import { createProductMock } from "./product";
 

@@ -4,6 +4,7 @@ import CartHoverIcon from "~icons/material-symbols/shopping-cart-checkout-outlin
 import CartIcon from "~icons/material-symbols/shopping-cart-outline";
 
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
+import { CABadge } from "@carolineaugier/ui";
 
 defineProps<{
   totalQuantity?: number;
@@ -26,10 +27,10 @@ const hover = ref(false);
       class="size-8"
     />
 
-    <span
+    <CABadge
       v-if="totalQuantity"
-      class="absolute -top-2 -right-2 size-5 flex items-center justify-center rounded-full border bg-white text-xs font-semibold"
-      >{{ totalQuantity }}</span
+      class="absolute -top-2 -right-2 size-5"
+      >{{ totalQuantity }}</CABadge
     >
   </RouterLink>
 </template>

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.@(mdx|stories.@(js|jsx|ts|tsx))"],
-  addons: [],
+  addons: ["@storybook/addon-themes"],
   framework: {
     name: getAbsolutePath("@storybook/vue3-vite"),
     options: {

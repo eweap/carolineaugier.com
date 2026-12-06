@@ -13,7 +13,7 @@ const meta = {
     setup() {
       return { args };
     },
-    template: `
+    template: /* html */ `
       <CALoadingSection v-bind="args">
         <div class="p-4 border border-dashed border-neutral-300">
           Content is loaded!

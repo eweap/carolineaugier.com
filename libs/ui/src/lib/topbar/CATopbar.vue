@@ -3,7 +3,7 @@ import { Cart, MenuItem } from "@carolineaugier/api-types";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
 
 import CANavLinks from "../nav-links/CANavLinks.vue";
-import CASkeleton from "../skeleton/CASkeleton.vue";
+import { Skeleton } from "../shadcn/skeleton";
 
 defineProps<{
   logo?: {
@@ -33,9 +33,9 @@ defineProps<{
           />
         </figure>
 
-        <CASkeleton
+        <Skeleton
           v-else
-          class="w-96 h-12"
+          class="max-w-full w-96 h-12"
         />
       </RouterLink>
     </div>
@@ -48,9 +48,9 @@ defineProps<{
         :items="items"
       />
 
-      <CASkeleton
+      <Skeleton
         v-else
-        class="w-96 h-8"
+        class="max-w-full w-96 h-8"
       />
     </div>
 

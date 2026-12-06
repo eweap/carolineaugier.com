@@ -1,5 +1,5 @@
-import { print } from "graphql";
 import { queryOptions } from "@tanstack/vue-query";
+import { print } from "graphql";
 
 import { Operations } from "@carolineaugier/api-types";
 import { queryKeyFactory } from "@carolineaugier/api-util";
@@ -17,9 +17,10 @@ export const collectionsQueries = {
     queryOptions({
       queryKey: collectionsQueryKey.list(),
       queryFn: async () => {
-        const { data } = await client.request<Operations.GetCollectionsListQuery>(
-          print(GetCollectionsListDocument),
-        );
+        const { data } =
+          await client.request<Operations.GetCollectionsListQuery>(
+            print(GetCollectionsListDocument),
+          );
 
         return data?.collections?.edges.map((edge) => edge.node) ?? [];
       },

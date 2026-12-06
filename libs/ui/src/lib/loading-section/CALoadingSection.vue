@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import CALoader from "../loader/CALoader.vue";
+import { Spinner } from "../shadcn/spinner";
 
 defineProps<{
   isLoading: boolean;
@@ -8,7 +8,10 @@ defineProps<{
 
 <template>
   <div class="flex items-center justify-center">
-    <CALoader v-if="isLoading" />
+    <Spinner
+      v-if="isLoading"
+      class="size-16 text-neutral-900"
+    />
 
     <slot v-else />
   </div>

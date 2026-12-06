@@ -71,15 +71,15 @@ function onRemove() {
       <CAButton
         type="button"
         variant="ghost"
-        size="sm"
-        aria-label="Remove item"
+        size="icon-sm"
+        aria-label="Supprimer l'article"
         :icon-start="DeleteIcon"
         @click="onRemove"
       />
     </div>
 
     <!-- Price -->
-    <div class="text-lg">
+    <div class="w-32 text-right text-lg">
       {{ getPrice(item.cost.totalAmount) }}
     </div>
   </div>

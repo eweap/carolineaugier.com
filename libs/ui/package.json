@@ -11,6 +11,9 @@
     },
     "./package.json": "./package.json"
   },
+  "imports": {
+    "#/*": "./src/*"
+  },
   "nx": {
     "name": "ui",
     "tags": [

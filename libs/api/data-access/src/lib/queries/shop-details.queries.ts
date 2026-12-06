@@ -1,5 +1,5 @@
-import { print } from "graphql";
 import { queryOptions } from "@tanstack/vue-query";
+import { print } from "graphql";
 
 import { Operations } from "@carolineaugier/api-types";
 

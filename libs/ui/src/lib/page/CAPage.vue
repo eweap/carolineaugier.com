@@ -2,7 +2,7 @@
 import { Page } from "@carolineaugier/api-types";
 
 import CAHtml from "../html/CAHtml.vue";
-import CASkeleton from "../skeleton/CASkeleton.vue";
+import { Skeleton } from "../shadcn/skeleton";
 import CATitle from "../title/CATitle.vue";
 
 defineProps<{
@@ -13,7 +13,7 @@ defineProps<{
 
 <template>
   <div class="max-w-7xl mx-auto">
-    <CASkeleton
+    <Skeleton
       v-if="isLoading"
       class="w-full h-64"
     />

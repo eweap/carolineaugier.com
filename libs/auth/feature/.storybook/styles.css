@@ -6,5 +6,6 @@
 @source "../../../testing";
 @source "../../../ui";
 @source "../../data-access";
+@source "../../types";
 @source "../../util";
 /* nx-tailwind-sources:end */

@@ -15,10 +15,10 @@ const meta = {
     setup() {
       return { args };
     },
-    template: `
-    <div class="w-full">
-      <CATopbar v-bind="args" />
-    </div>
+    template: /* html */ `
+      <div class="w-full">
+        <CATopbar v-bind="args" />
+      </div>
     `,
   }),
   args: {

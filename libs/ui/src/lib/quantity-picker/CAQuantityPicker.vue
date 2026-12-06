@@ -3,14 +3,44 @@ import { toTypedSchema } from "@vee-validate/zod";
 import { useField } from "vee-validate";
 import * as zod from "zod";
 
-import CAButton from "../button/CAButton.vue";
-import CAInput from "../input/CAInput.vue";
+import {
+  NumberField,
+  NumberFieldContent,
+  NumberFieldDecrement,
+  NumberFieldIncrement,
+  NumberFieldInput,
+} from "../shadcn/number-field";
 
-const props = defineProps<{
-  modelValue: number;
-}>();
+const props = withDefaults(
+  defineProps<{
+    modelValue: number;
+    id?: string;
+    size?: "sm" | "md" | "lg";
+    disabled?: boolean;
+    invalid?: boolean;
+  }>(),
+  {
+    id: undefined,
+    size: "md",
+    disabled: false,
+    invalid: false,
+  },
+);
 
-const { value, errorMessage, setValue } = useField(
+// Same heights for the input and the +/- buttons so they line up
+const heightClass = {
+  sm: "h-8",
+  md: "h-9",
+  lg: "h-10",
+} as const;
+
+const buttonSizeClass = {
+  sm: "size-8",
+  md: "size-9",
+  lg: "size-10",
+} as const;
+
+const { value, errorMessage } = useField(
   "quantity",
   toTypedSchema(zod.number("Invalid").min(1, { message: "Minimum is 1" })),
   {
@@ -18,62 +48,35 @@ const { value, errorMessage, setValue } = useField(
     syncVModel: true,
   },
 );
-
-function onDecrease() {
-  if (!value.value || value.value <= 1) {
-    setValue(1);
-  } else {
-    setValue(value.value - 1);
-  }
-}
-
-function onIncrease() {
-  if (!value.value) {
-    setValue(1);
-  } else {
-    setValue(value.value + 1);
-  }
-}
 </script>
 
 <template>
   <div>
-    <div class="h-full flex items-stretch justify-center">
-      <CAButton
-        type="button"
-        class="w-16 border-r-0!"
-        @click="onDecrease()"
-        >-</CAButton
-      >
+    <NumberField
+      v-model="value"
+      :min="1"
+      :disabled="disabled"
+    >
+      <NumberFieldContent>
+        <NumberFieldDecrement
+          aria-label="Diminuer la quantité"
+          :class="buttonSizeClass[size]"
+        />
 
-      <CAInput
-        id="quantity"
-        v-model="value"
-        name="quantity"
-        type="number"
-        :min="1"
-      />
+        <NumberFieldInput
+          :id="id"
+          name="quantity"
+          :aria-invalid="invalid || undefined"
+          :class="heightClass[size]"
+        />
 
-      <CAButton
-        type="button"
-        class="w-16 border-l-0!"
-        @click="onIncrease()"
-        >+</CAButton
-      >
-    </div>
+        <NumberFieldIncrement
+          aria-label="Augmenter la quantité"
+          :class="buttonSizeClass[size]"
+        />
+      </NumberFieldContent>
+    </NumberField>
 
     <div class="error-text">{{ errorMessage }}</div>
   </div>
 </template>
-
-<style scoped>
-:deep(input[type="number"]) {
-  @apply text-center;
-}
-
-:deep(input[type="number"]::-webkit-inner-spin-button),
-:deep(input[type="number"]::-webkit-outer-spin-button) {
-  -webkit-appearance: none;
-  margin: 0;
-}
-</style>

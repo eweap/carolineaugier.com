@@ -19,5 +19,11 @@ export default [
       "vue/multi-word-component-names": "off",
     },
   },
+  {
+    files: ["src/lib/shadcn/**/*.vue"],
+    rules: {
+      "vue/require-default-prop": "off",
+    },
+  },
   ...customRules,
 ];
