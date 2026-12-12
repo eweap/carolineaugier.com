@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { storeToRefs } from "pinia";
 
 import { CAAddToCart, useCartStore } from "@carolineaugier/cart";
-import { CAProductVariants, productsQueries } from "@carolineaugier/products";
 import {
-  CAHtml,
-  CAImage,
-  CALazySection,
-  CASkeleton,
-  CATitle,
-} from "@carolineaugier/ui";
+  CAProductGallery,
+  CAProductVariants,
+  productsQueries,
+  useProductVariants,
+} from "@carolineaugier/products";
+import { CAHtml, CALazySection, CASkeleton, CATitle } from "@carolineaugier/ui";
 
 const props = defineProps<{
   handle: string;
@@ -24,36 +22,8 @@ const { data: productDetails, isLoading } = useQuery(
 const cartStore = useCartStore();
 const { addToCartErrorMessage, isAddToCartPending } = storeToRefs(cartStore);
 
-const selectedVariantId = ref<string>();
-
-// Pre-select the first variant if exists
-watch(
-  () => productDetails.value?.variants.edges,
-  (variants) => {
-    const firstVariantId = variants?.[0]?.node.id;
-
-    if (!firstVariantId) {
-      selectedVariantId.value = undefined;
-      return;
-    }
-
-    if (
-      !selectedVariantId.value ||
-      !variants?.some((variant) => variant.node.id === selectedVariantId.value)
-    ) {
-      selectedVariantId.value = firstVariantId;
-    }
-  },
-  {
-    immediate: true,
-  },
-);
-
-const hasMultipleVariants = computed(() =>
-  productDetails.value
-    ? productDetails.value?.variants.edges.length > 1
-    : false,
-);
+const { selectedVariantId, hasMultipleVariants } =
+  useProductVariants(productDetails);
 
 async function onAddToCart(quantity: number) {
   if (!selectedVariantId.value) {
@@ -75,12 +45,7 @@ async function onAddToCart(quantity: number) {
       >
         <section class="max-w-7xl mx-auto">
           <div class="grid md:grid-cols-2 gap-8">
-            <CAImage
-              :src="productDetails.featuredImage?.url"
-              :alt-text="
-                productDetails.featuredImage?.altText ?? productDetails.title
-              "
-            />
+            <CAProductGallery :product="productDetails" />
 
             <!-- Informations -->
             <div class="space-y-8">

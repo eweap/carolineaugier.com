@@ -37,5 +37,13 @@ query getProductByHandle($handle: String) {
   product(handle: $handle) {
     ...productFields
     descriptionHtml
+    images(first: 10) {
+      edges {
+        node {
+          url
+          altText
+        }
+      }
+    }
   }
 }

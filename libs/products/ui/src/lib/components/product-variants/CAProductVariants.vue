@@ -1,42 +1,57 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { RouterLink } from "vue-router";
 
 import { Product } from "@carolineaugier/api-types";
-import { getPrice } from "@carolineaugier/common";
+import { SHOPIFY_ROUTES, getPrice } from "@carolineaugier/common";
 
 const props = defineProps<{
   product: Product;
+  // Render each variant as a link to its product page (e.g. in product cards)
+  asLink?: boolean;
 }>();
 
 const model = defineModel<string>();
 
-const selectedVariant = computed(() =>
-  model.value
-    ? props.product.variants.edges.find((e) => e.node.id === model.value)
-    : null,
-);
+const variantClass =
+  "size-6 rounded-full border border-transparent bg-neutral-200 hover:bg-neutral-400 cursor-pointer transition-colors duration-75";
+
+function getVariantLocation(variantId: string) {
+  return {
+    name: SHOPIFY_ROUTES.ProductDetails.name,
+    params: {
+      handle: props.product.handle,
+    },
+    // Numeric part of the Shopify GID, e.g. "49302602023171"
+    query: {
+      variant: variantId.split("/").pop(),
+    },
+  };
+}
 </script>
 
 <template>
-  <div class="space-y-4">
-    <div class="flex items-center justify-start gap-2">
+  <div class="flex items-center justify-start gap-2">
+    <template
+      v-for="variant in product.variants.edges"
+      :key="variant.node.id"
+    >
+      <RouterLink
+        v-if="asLink"
+        :class="['block', variantClass]"
+        :to="getVariantLocation(variant.node.id)"
+        :title="`${variant.node.title} - ${getPrice(variant.node.price)}`"
+      />
+
       <button
-        v-for="variant in product.variants.edges"
-        :key="variant.node.id"
+        v-else
         type="button"
-        class="size-6 rounded-full border border-transparent bg-neutral-200 hover:bg-neutral-400 cursor-pointer transition-colors duration-75"
-        :class="{
-          'border-black bg-neutral-600': model === variant.node.id,
-        }"
+        :class="[
+          variantClass,
+          { 'border-black bg-neutral-600': model === variant.node.id },
+        ]"
         :title="`${variant.node.title} - ${getPrice(variant.node.price)}`"
         @click="model = variant.node.id"
       />
-    </div>
-
-    <div class="space-x-2">
-      <span class="font-medium">Selected variant:</span>
-
-      <span>{{ selectedVariant?.node.title }}</span>
-    </div>
+    </template>
   </div>
 </template>

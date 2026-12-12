@@ -1,5 +1,12 @@
 export { Badge as CABadge } from "./lib/shadcn/badge";
 export { default as CAButton } from "./lib/button/CAButton.vue";
+export {
+  Carousel as CACarousel,
+  CarouselContent as CACarouselContent,
+  CarouselItem as CACarouselItem,
+  CarouselNext as CACarouselNext,
+  CarouselPrevious as CACarouselPrevious,
+} from "./lib/shadcn/carousel";
 export { default as CAFooter } from "./lib/footer/CAFooter.vue";
 export { default as CAHtml } from "./lib/html/CAHtml.vue";
 export { default as CAImage } from "./lib/image/CAImage.vue";
