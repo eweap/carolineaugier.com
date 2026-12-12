@@ -1,23 +1,41 @@
 import { useMutation } from "@tanstack/vue-query";
 
+export type ContactFormData = {
+  name: string;
+  email: string;
+  phone?: string;
+  body: string;
+};
+
+// Form endpoint of a third-party service (e.g. Formspree) that accepts JSON with CORS.
+export async function sendContactMessage(data: ContactFormData) {
+  const endpoint = import.meta.env.SHOPIFY_CONTACT_ENDPOINT;
+
+  if (!endpoint) {
+    throw new Error("SHOPIFY_CONTACT_ENDPOINT is not configured");
+  }
+
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({
+      name: data.name,
+      email: data.email,
+      phone: data.phone ?? "",
+      message: data.body,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Contact request failed with status ${response.status}`);
+  }
+}
+
 export function useContact() {
   return useMutation({
-    mutationFn: async (data: { name: string; email: string; body: string }) => {
-      const params = new URLSearchParams({
-        "contact[name]": data.name,
-        "contact[email]": data.email,
-        "contact[body]": data.body,
-        form_type: "contact",
-        utf8: "✓",
-      });
-
-      await fetch(`${import.meta.env.SHOPIFY_STORE_DOMAIN}/contact`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: params.toString(),
-      });
-    },
+    mutationFn: sendContactMessage,
   });
 }

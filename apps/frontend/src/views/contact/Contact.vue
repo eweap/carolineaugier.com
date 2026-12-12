@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
+import { toTypedSchema } from "@vee-validate/zod";
+import { useForm } from "vee-validate";
+import * as zod from "zod";
 import SendIcon from "~icons/material-symbols/send-outline";
 
 import { pagesQueries, useContact } from "@carolineaugier/api";
@@ -17,23 +20,39 @@ import {
 const { data: page, isLoading } = useQuery(
   pagesQueries.getPageByHandle(SHOPIFY_HANDLES.pages.contact),
 );
-const { mutateAsync: sendMail } = useContact();
+const { mutateAsync: sendMail, isPending, isSuccess, isError } = useContact();
 
 const pageImage = computed(
   () => getMediaImage(page.value?.image?.reference)?.image,
 );
 
-async function onSubmit() {
+const validationSchema = toTypedSchema(
+  zod.object({
+    name: zod.string().min(1, { message: "Le nom est requis" }),
+    email: zod.email({ message: "Adresse e-mail invalide" }),
+    phone: zod.string().optional(),
+    body: zod.string().min(1, { message: "Le message est requis" }),
+  }),
+);
+
+const { defineField, errors, handleSubmit, resetForm } = useForm({
+  validationSchema,
+  initialValues: { name: "", email: "", phone: "", body: "" },
+});
+
+const [name, nameAttrs] = defineField("name");
+const [email, emailAttrs] = defineField("email");
+const [phone, phoneAttrs] = defineField("phone");
+const [body, bodyAttrs] = defineField("body");
+
+const onSubmit = handleSubmit(async (values) => {
   try {
-    await sendMail({
-      name: "Name test",
-      email: "test@example.com",
-      body: "Body test",
-    });
+    await sendMail(values);
+    resetForm();
   } catch (error) {
     console.error(error);
   }
-}
+});
 </script>
 
 <template>
@@ -73,47 +92,112 @@ async function onSubmit() {
             />
 
             <form
-              action="#"
+              novalidate
               class="max-w-xl mx-auto grid grid-cols-2 gap-4"
               @submit="onSubmit"
             >
               <!-- Name -->
-              <CAInput
-                type="text"
-                name="name"
-                placeholder="Name"
-              />
+              <div class="space-y-1">
+                <CAInput
+                  v-model="name"
+                  v-bind="nameAttrs"
+                  type="text"
+                  name="name"
+                  placeholder="Nom"
+                  aria-label="Nom"
+                  autocomplete="name"
+                  :aria-invalid="!!errors.name"
+                />
+
+                <p
+                  v-if="errors.name"
+                  class="text-sm text-destructive"
+                  role="alert"
+                >
+                  {{ errors.name }}
+                </p>
+              </div>
 
               <!-- Phone -->
-              <CAInput
-                type="phone"
-                name="phone"
-                placeholder="Phone"
-              />
+              <div class="space-y-1">
+                <CAInput
+                  v-model="phone"
+                  v-bind="phoneAttrs"
+                  type="tel"
+                  name="phone"
+                  placeholder="Téléphone"
+                  aria-label="Téléphone"
+                  autocomplete="tel"
+                />
+              </div>
 
               <!-- Email -->
-              <CAInput
-                class="col-span-2"
-                type="email"
-                name="email"
-                placeholder="Email"
-              />
+              <div class="col-span-2 space-y-1">
+                <CAInput
+                  v-model="email"
+                  v-bind="emailAttrs"
+                  type="email"
+                  name="email"
+                  placeholder="E-mail"
+                  aria-label="E-mail"
+                  autocomplete="email"
+                  :aria-invalid="!!errors.email"
+                />
 
-              <!-- Comment -->
-              <CATextarea
-                class="col-span-2"
-                name="comment"
-                placeholder="Comment"
-              />
+                <p
+                  v-if="errors.email"
+                  class="text-sm text-destructive"
+                  role="alert"
+                >
+                  {{ errors.email }}
+                </p>
+              </div>
+
+              <!-- Message -->
+              <div class="col-span-2 space-y-1">
+                <CATextarea
+                  v-model="body"
+                  v-bind="bodyAttrs"
+                  name="body"
+                  placeholder="Message"
+                  aria-label="Message"
+                  :aria-invalid="!!errors.body"
+                />
+
+                <p
+                  v-if="errors.body"
+                  class="text-sm text-destructive"
+                  role="alert"
+                >
+                  {{ errors.body }}
+                </p>
+              </div>
 
               <CAButton
                 type="submit"
                 size="lg"
                 :icon-start="SendIcon"
+                :disabled="isPending"
                 class="col-span-2"
-                @click="onSubmit"
-                >Send</CAButton
               >
+                Envoyer
+              </CAButton>
+
+              <p
+                v-if="isSuccess"
+                class="col-span-2 text-center"
+                role="status"
+              >
+                Merci pour votre message, nous vous répondrons dès que possible.
+              </p>
+
+              <p
+                v-if="isError"
+                class="col-span-2 text-center text-destructive"
+                role="alert"
+              >
+                Une erreur est survenue lors de l'envoi. Veuillez réessayer.
+              </p>
             </form>
           </div>
         </section>

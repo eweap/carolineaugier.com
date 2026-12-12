@@ -81,6 +81,13 @@ export const router = createRouter({
           name: SHOPIFY_ROUTES.Cart.name,
           component: () => import("../views/cart/Cart.vue"),
         },
+
+        // Fallback: must stay last so that it only matches unknown paths
+        {
+          path: SHOPIFY_ROUTES.PageNotFound.path,
+          name: SHOPIFY_ROUTES.PageNotFound.name,
+          component: () => import("../views/page-not-found/PageNotFound.vue"),
+        },
       ],
     },
   ],

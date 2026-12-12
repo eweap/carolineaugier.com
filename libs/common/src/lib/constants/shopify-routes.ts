@@ -13,6 +13,12 @@ export const SHOPIFY_ROUTES = {
     path: "/pages/:handle",
   },
 
+  // Errors
+  PageNotFound: {
+    name: "page-not-found",
+    path: "/:pathMatch(.*)*",
+  },
+
   // Auth
   AuthLogin: {
     name: "auth-login",

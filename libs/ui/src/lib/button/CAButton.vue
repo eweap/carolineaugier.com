@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Component } from "vue";
+import type { PrimitiveProps } from "reka-ui";
 
 import { Button, type ButtonVariants } from "../shadcn/button";
 
@@ -8,6 +9,7 @@ defineProps<{
   size?: ButtonVariants["size"];
   iconStart?: Component;
   iconEnd?: Component;
+  as?: PrimitiveProps["as"];
 }>();
 
 // Icon size follows the button size; other sizes keep the shadcn default icon size
@@ -27,6 +29,7 @@ const iconSizeClass: Partial<
   <Button
     :variant="variant"
     :size="size"
+    :as="as"
   >
     <component
       :is="iconStart"
