@@ -5,6 +5,8 @@ import { defineStore } from "pinia";
 
 import { useAuthStore } from "@carolineaugier/auth";
 import { cartMutations, cartQueries } from "@carolineaugier/cart-data-access";
+import { getDisplayErrorMessage } from "@carolineaugier/common";
+import { useToast } from "@carolineaugier/ui";
 
 const CART_ID_STORAGE_KEY = "cartId";
 
@@ -16,6 +18,7 @@ export const useCartStore = defineStore("cart", () => {
   const cartId = useStorage<string | null>(CART_ID_STORAGE_KEY, null);
   const { data: cart } = useQuery(cartQueries.getCart());
   const authStore = useAuthStore();
+  const toast = useToast();
   const { mutateAsync: updateCartBuyerIdentity } = useMutation(
     cartMutations.updateCartBuyerIdentity(),
   );
@@ -43,6 +46,9 @@ export const useCartStore = defineStore("cart", () => {
         });
       } catch (error) {
         console.error("Liaison du panier impossible", error);
+        toast.warning("Le panier n'a pas pu être lié à votre compte.", {
+          id: "cart-link-error",
+        });
       }
     },
     { immediate: true },
@@ -64,9 +70,11 @@ export const useCartStore = defineStore("cart", () => {
     () => isCreateCartPending.value || isAddCartLinesPending.value,
   );
 
-  const addToCartErrorMessage = computed(
-    () => createCartErrors.value?.message ?? addCartLinesErrors.value?.message,
-  );
+  const addToCartErrorMessage = computed(() => {
+    const error = createCartErrors.value ?? addCartLinesErrors.value;
+
+    return error ? getDisplayErrorMessage(error) : undefined;
+  });
 
   function setCartId(nextCartId: string | null) {
     cartId.value = nextCartId;
@@ -80,27 +88,32 @@ export const useCartStore = defineStore("cart", () => {
     const lines = [{ merchandiseId, quantity }];
     const currentCartId = cartId.value;
 
-    if (currentCartId) {
-      try {
-        return await addCartLines({
-          cartId: currentCartId,
-          lines,
-        });
-      } catch (error) {
-        if (!isCartNotFoundError(error)) {
-          throw error;
+    // Errors are not rethrown: they are exposed through addToCartErrorMessage.
+    try {
+      if (currentCartId) {
+        try {
+          return await addCartLines({
+            cartId: currentCartId,
+            lines,
+          });
+        } catch (error) {
+          if (!isCartNotFoundError(error)) {
+            throw error;
+          }
+
+          resetAddCartLines();
+          clearCart();
         }
-
-        resetAddCartLines();
-        clearCart();
       }
+
+      const cart = await createCart({ lines });
+
+      setCartId(cart.id);
+
+      return cart;
+    } catch {
+      return undefined;
     }
-
-    const cart = await createCart({ lines });
-
-    setCartId(cart.id);
-
-    return cart;
   }
 
   return {

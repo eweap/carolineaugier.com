@@ -6,7 +6,7 @@ import { cartMutations } from "@carolineaugier/cart-data-access";
 import type { Cart } from "@carolineaugier/cart-types";
 import { CACartItem } from "@carolineaugier/cart-ui";
 import { getPrice } from "@carolineaugier/common";
-import { CAButton } from "@carolineaugier/ui";
+import { CAButton, useToast } from "@carolineaugier/ui";
 
 const props = defineProps<{
   cart?: Cart | null;
@@ -18,6 +18,7 @@ const { mutateAsync: updateCartLines } = useMutation(
 const { mutateAsync: removeCartLines } = useMutation(
   cartMutations.removeCartLines(),
 );
+const toast = useToast();
 
 async function onUpdateQuantity(lineId: string, quantity: number) {
   if (!props.cart) {
@@ -36,6 +37,9 @@ async function onUpdateQuantity(lineId: string, quantity: number) {
     });
   } catch (error) {
     console.error(error);
+    toast.error("Impossible de mettre à jour le panier", {
+      description: "Veuillez réessayer dans quelques instants.",
+    });
   }
 }
 
@@ -51,6 +55,9 @@ async function onRemove(lineId: string) {
     });
   } catch (error) {
     console.error(error);
+    toast.error("Impossible de retirer l'article du panier", {
+      description: "Veuillez réessayer dans quelques instants.",
+    });
   }
 }
 

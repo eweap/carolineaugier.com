@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 import { storeToRefs } from "pinia";
 
 import { menusQueries, shopDetailsQueries } from "@carolineaugier/api";
 import { CAAuthLoginButton } from "@carolineaugier/auth";
-import { CACartIcon, cartQueries, useCartStore } from "@carolineaugier/cart";
+import { CACartIcon, useCartStore } from "@carolineaugier/cart";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
 import { CAFooter, CATopbar } from "@carolineaugier/ui";
 
@@ -15,11 +14,7 @@ const { data: footerMenu } = useQuery(menusQueries.getMenu("footer"));
 const { data: shopDetails } = useQuery(shopDetailsQueries.getShopDetails());
 
 const cartStore = useCartStore();
-const { cartId } = storeToRefs(cartStore);
-
-const { data: cart } = useQuery(
-  computed(() => cartQueries.getCart(cartId.value)),
-);
+const { cart } = storeToRefs(cartStore);
 </script>
 
 <template>

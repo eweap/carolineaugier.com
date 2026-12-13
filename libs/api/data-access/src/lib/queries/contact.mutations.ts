@@ -36,6 +36,7 @@ export async function sendContactMessage(data: ContactFormData) {
 
 export function useContact() {
   return useMutation({
+    meta: { errorToast: false },
     mutationFn: sendContactMessage,
   });
 }

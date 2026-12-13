@@ -15,12 +15,14 @@ import {
   CASkeleton,
   CATextarea,
   CATitle,
+  useToast,
 } from "@carolineaugier/ui";
 
 const { data: page, isLoading } = useQuery(
   pagesQueries.getPageByHandle(SHOPIFY_HANDLES.pages.contact),
 );
 const { mutateAsync: sendMail, isPending, isSuccess, isError } = useContact();
+const toast = useToast();
 
 const pageImage = computed(
   () => getMediaImage(page.value?.image?.reference)?.image,
@@ -49,8 +51,14 @@ const onSubmit = handleSubmit(async (values) => {
   try {
     await sendMail(values);
     resetForm();
+    toast.success("Message envoyé", {
+      description: "Nous vous répondrons dans les plus brefs délais.",
+    });
   } catch (error) {
     console.error(error);
+    toast.error("Impossible d'envoyer le message", {
+      description: "Veuillez réessayer dans quelques instants.",
+    });
   }
 });
 </script>

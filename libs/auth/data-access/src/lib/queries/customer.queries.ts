@@ -30,6 +30,7 @@ export const customerQueries = {
   getProfile: (request: CustomerRequest) =>
     queryOptions({
       queryKey: customerQueryKeys.profile(),
+      meta: { errorToast: false },
       queryFn: async () => {
         const data = await request<{ customer: CustomerProfile }>(
           CUSTOMER_PROFILE_QUERY,
@@ -42,6 +43,7 @@ export const customerQueries = {
   getOrders: (request: CustomerRequest) =>
     queryOptions({
       queryKey: customerQueryKeys.orders(),
+      meta: { errorToast: false },
       queryFn: async () => {
         const data = await request<{
           customer: { orders: { nodes: CustomerOrder[] } };
@@ -54,6 +56,7 @@ export const customerQueries = {
   getAddresses: (request: CustomerRequest) =>
     queryOptions({
       queryKey: customerQueryKeys.addresses(),
+      meta: { errorToast: false },
       queryFn: async () => {
         const data = await request<{ customer: CustomerAddresses }>(
           CUSTOMER_ADDRESSES_QUERY,

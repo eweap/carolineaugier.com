@@ -42,6 +42,7 @@ export const cartMutations = {
     const queryClient = useQueryClient();
 
     return {
+      meta: { errorToast: false },
       mutationFn: async ({
         lines,
       }: {
@@ -80,6 +81,7 @@ export const cartMutations = {
     const queryClient = useQueryClient();
 
     return {
+      meta: { errorToast: false },
       mutationFn: async ({
         cartId,
         lines,
@@ -123,6 +125,7 @@ export const cartMutations = {
     const queryClient = useQueryClient();
 
     return {
+      meta: { errorToast: false },
       mutationFn: async ({
         cartId,
         lines,
@@ -167,6 +170,7 @@ export const cartMutations = {
     const queryClient = useQueryClient();
 
     return {
+      meta: { errorToast: false },
       mutationFn: async ({
         cartId,
         lineIds,
@@ -209,6 +213,7 @@ export const cartMutations = {
     const queryClient = useQueryClient();
 
     return {
+      meta: { errorToast: false },
       mutationFn: async ({
         cartId,
         customerAccessToken,
