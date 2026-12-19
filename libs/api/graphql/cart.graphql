@@ -1,5 +1,6 @@
 fragment cartFields on Cart {
   id
+  checkoutUrl
   totalQuantity
   cost {
     totalAmount {

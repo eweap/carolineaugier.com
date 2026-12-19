@@ -1,6 +1,6 @@
 import { nextTick } from "vue";
 import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useCartStore } from "./cart.store";
 
@@ -10,6 +10,8 @@ const { cartMocks, authState, mutationErrors } = await vi.hoisted(async () => {
   const createCart = vi.fn();
   const resetAddCartLines = vi.fn();
   const updateCartBuyerIdentity = vi.fn();
+  const fetchQuery = vi.fn();
+  const toastInfo = vi.fn();
   const toastWarning = vi.fn();
 
   return {
@@ -18,6 +20,8 @@ const { cartMocks, authState, mutationErrors } = await vi.hoisted(async () => {
       createCart,
       resetAddCartLines,
       updateCartBuyerIdentity,
+      fetchQuery,
+      toastInfo,
       toastWarning,
     },
     mutationErrors: {
@@ -41,6 +45,7 @@ vi.mock("@tanstack/vue-query", () => ({
     error: options.error ?? { value: null },
   }),
   useQuery: () => ({ data: { value: undefined } }),
+  useQueryClient: () => ({ fetchQuery: cartMocks.fetchQuery }),
 }));
 
 vi.mock("@carolineaugier/cart-data-access", () => ({
@@ -57,7 +62,9 @@ vi.mock("@carolineaugier/cart-data-access", () => ({
       mutationFn: cartMocks.updateCartBuyerIdentity,
     }),
   },
-  cartQueries: { getCart: () => ({}) },
+  cartQueries: {
+    getCart: (id?: string | null) => ({ queryKey: ["CART", id] }),
+  },
 }));
 
 vi.mock("@carolineaugier/auth", () => ({
@@ -65,7 +72,10 @@ vi.mock("@carolineaugier/auth", () => ({
 }));
 
 vi.mock("@carolineaugier/ui", () => ({
-  useToast: () => ({ warning: cartMocks.toastWarning }),
+  useToast: () => ({
+    info: cartMocks.toastInfo,
+    warning: cartMocks.toastWarning,
+  }),
 }));
 
 describe("useCartStore", () => {
@@ -174,6 +184,81 @@ describe("useCartStore", () => {
         "Le panier n'a pas pu être lié à votre compte.",
         { id: "cart-link-error" },
       );
+    });
+  });
+
+  describe("startCheckout", () => {
+    beforeEach(() => {
+      vi.stubGlobal("location", { assign: vi.fn() });
+    });
+
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it("redirects to the checkout URL of the reloaded stored cart", async () => {
+      localStorage.setItem("cartId", "cart-1");
+      cartMocks.fetchQuery.mockResolvedValueOnce({
+        id: "cart-1",
+        checkoutUrl: "https://shop.example/checkouts/cart-1",
+        totalQuantity: 2,
+      });
+      const store = useCartStore();
+
+      await store.startCheckout();
+
+      expect(cartMocks.fetchQuery).toHaveBeenCalledWith(
+        expect.objectContaining({ queryKey: ["CART", "cart-1"], staleTime: 0 }),
+      );
+      expect(window.location.assign).toHaveBeenCalledWith(
+        "https://shop.example/checkouts/cart-1",
+      );
+    });
+
+    it("does not redirect an empty cart and informs the customer", async () => {
+      localStorage.setItem("cartId", "cart-1");
+      cartMocks.fetchQuery.mockResolvedValueOnce({
+        id: "cart-1",
+        checkoutUrl: "https://shop.example/checkouts/cart-1",
+        totalQuantity: 0,
+      });
+      const store = useCartStore();
+
+      await store.startCheckout();
+
+      expect(window.location.assign).not.toHaveBeenCalled();
+      expect(cartMocks.toastInfo).toHaveBeenCalledWith(
+        "Votre panier est vide.",
+        {
+          id: "cart-empty",
+        },
+      );
+    });
+
+    it("forgets the stored cart when Shopify no longer finds it", async () => {
+      localStorage.setItem("cartId", "expired-cart");
+      cartMocks.fetchQuery.mockResolvedValueOnce(null);
+      const store = useCartStore();
+
+      await store.startCheckout();
+
+      expect(store.cartId).toBeNull();
+      expect(window.location.assign).not.toHaveBeenCalled();
+      expect(cartMocks.toastWarning).toHaveBeenCalledWith(
+        "Votre panier n'est plus disponible. Ajoutez de nouveau vos articles.",
+        { id: "cart-not-found" },
+      );
+    });
+
+    it("does not redirect and releases the pending state when the reload fails", async () => {
+      localStorage.setItem("cartId", "cart-1");
+      cartMocks.fetchQuery.mockRejectedValueOnce(new Error("Network error"));
+      const store = useCartStore();
+
+      await expect(store.startCheckout()).resolves.toBeUndefined();
+
+      expect(window.location.assign).not.toHaveBeenCalled();
+      expect(store.isCheckoutPending).toBe(false);
     });
   });
 });

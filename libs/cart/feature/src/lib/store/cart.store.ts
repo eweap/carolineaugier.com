@@ -1,6 +1,6 @@
-import { computed, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useStorage } from "@vueuse/core";
-import { useMutation, useQuery } from "@tanstack/vue-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import { defineStore } from "pinia";
 
 import { useAuthStore } from "@carolineaugier/auth";
@@ -15,10 +15,12 @@ function isCartNotFoundError(error: unknown) {
 }
 
 export const useCartStore = defineStore("cart", () => {
+  const queryClient = useQueryClient();
   const cartId = useStorage<string | null>(CART_ID_STORAGE_KEY, null);
   const { data: cart } = useQuery(cartQueries.getCart());
   const authStore = useAuthStore();
   const toast = useToast();
+  const isCheckoutPending = ref(false);
   const { mutateAsync: updateCartBuyerIdentity } = useMutation(
     cartMutations.updateCartBuyerIdentity(),
   );
@@ -116,6 +118,46 @@ export const useCartStore = defineStore("cart", () => {
     }
   }
 
+  async function startCheckout() {
+    const currentCartId = cartId.value;
+
+    if (!currentCartId || isCheckoutPending.value) {
+      return;
+    }
+
+    isCheckoutPending.value = true;
+
+    try {
+      // staleTime: 0 forces a request so the checkout URL and totals are current, even if the cart is cached.
+      const freshCart = await queryClient.fetchQuery({
+        ...cartQueries.getCart(currentCartId),
+        staleTime: 0,
+      });
+
+      if (!freshCart) {
+        clearCart();
+        toast.warning(
+          "Votre panier n'est plus disponible. Ajoutez de nouveau vos articles.",
+          { id: "cart-not-found" },
+        );
+
+        return;
+      }
+
+      if (freshCart.totalQuantity === 0) {
+        toast.info("Votre panier est vide.", { id: "cart-empty" });
+
+        return;
+      }
+
+      window.location.assign(freshCart.checkoutUrl);
+    } catch {
+      // The global query error handler already displays the error.
+    } finally {
+      isCheckoutPending.value = false;
+    }
+  }
+
   return {
     cart,
 
@@ -126,5 +168,8 @@ export const useCartStore = defineStore("cart", () => {
     addToCart,
     isAddToCartPending,
     addToCartErrorMessage,
+
+    startCheckout,
+    isCheckoutPending,
   };
 });

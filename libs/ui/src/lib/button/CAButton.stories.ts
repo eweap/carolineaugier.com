@@ -1,19 +1,52 @@
+import { computed } from "vue";
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import UserIcon from "~icons/material-symbols/person-outline";
 import SendIcon from "~icons/material-symbols/send-outline";
 
+import type { ButtonVariants } from "../shadcn/button";
 import CAButton from "./CAButton.vue";
 
+// iconStart / iconEnd are exposed as booleans in the controls
+interface StoryArgs {
+  variant?: ButtonVariants["variant"];
+  size?: ButtonVariants["size"];
+  isLoading?: boolean;
+  iconStart?: boolean;
+  iconEnd?: boolean;
+}
+
+function toButtonProps({ iconStart, iconEnd, ...args }: StoryArgs) {
+  return {
+    ...args,
+    iconStart: iconStart ? SendIcon : undefined,
+    iconEnd: iconEnd ? SendIcon : undefined,
+  };
+}
+
 const meta = {
-  component: CAButton,
+  component: CAButton as unknown as Meta<StoryArgs>["component"],
   title: "CAButton",
+  argTypes: {
+    isLoading: { control: "boolean" },
+    iconStart: { control: "boolean" },
+    iconEnd: { control: "boolean" },
+    variant: { table: { disable: true } },
+    size: { table: { disable: true } },
+  },
+  args: {
+    isLoading: false,
+    iconStart: false,
+    iconEnd: false,
+  },
   render: (args) => ({
     components: { CAButton },
     setup() {
       return {
-        args,
+        args: computed(() => toButtonProps(args)),
+        UserIcon,
         variants: ["default", "outline", "ghost"],
         sizes: ["sm", "default", "lg"],
+        iconSizes: ["icon-sm", "icon", "icon-lg"],
         states: [
           { label: "normal", attrs: {} },
           { label: "disabled", attrs: { disabled: true } },
@@ -44,12 +77,23 @@ const meta = {
               :variant="variant"
               >{{ variant }} {{ size }}</CAButton
             >
+            <!-- icon-only sizes: icon-sm, icon, icon-lg -->
+            <div class="flex items-center gap-4">
+              <CAButton
+                v-for="size in iconSizes"
+                :key="size"
+                v-bind="{ ...args, ...state.attrs }"
+                :size="size"
+                :variant="variant"
+                :icon-start="UserIcon"
+              />
+            </div>
           </div>
         </div>
       </div>
     `,
   }),
-} satisfies Meta<typeof CAButton>;
+} satisfies Meta<StoryArgs>;
 export default meta;
 
 type Story = StoryObj<typeof meta>;
@@ -57,53 +101,8 @@ type Story = StoryObj<typeof meta>;
 export const Default = {} satisfies Story;
 
 export const WithIcons = {
-  render: (args) => ({
-    components: { CAButton },
-    setup() {
-      return { args, SendIcon, UserIcon };
-    },
-    template: /* html */ `
-      <div class="flex items-start gap-8">
-        <!-- variant: default, outline, ghost -->
-        <div
-          v-for="variant in ['default', 'outline', 'ghost']"
-          :key="variant"
-          class="space-y-4"
-        >
-          <!-- sizes: sm, default, lg -->
-          <div
-            v-for="size in ['sm', 'default', 'lg']"
-            :key="size"
-            class="flex items-center gap-4"
-          >
-            <CAButton
-              v-bind="args"
-              :size="size"
-              :variant="variant"
-              :icon-start="SendIcon"
-              >{{ variant }} {{ size }}</CAButton
-            >
-            <CAButton
-              v-bind="args"
-              :size="size"
-              :variant="variant"
-              :icon-end="SendIcon"
-              >{{ variant }} {{ size }}</CAButton
-            >
-          </div>
-          <!-- icon-only sizes: icon-sm, icon, icon-lg -->
-          <div class="flex items-center gap-4">
-            <CAButton
-              v-for="size in ['icon-sm', 'icon', 'icon-lg']"
-              :key="size"
-              v-bind="args"
-              :size="size"
-              :variant="variant"
-              :icon-start="UserIcon"
-            />
-          </div>
-        </div>
-      </div>
-    `,
-  }),
+  args: {
+    iconStart: true,
+    iconEnd: false,
+  },
 } satisfies Story;

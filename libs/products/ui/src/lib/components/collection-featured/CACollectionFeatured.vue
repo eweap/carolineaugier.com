@@ -51,7 +51,5 @@ const products = computed(
         </figure>
       </RouterLink>
     </div>
-
-    <p v-else>No featured products</p>
   </template>
 </template>

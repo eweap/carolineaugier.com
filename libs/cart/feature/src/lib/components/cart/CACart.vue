@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import { useMutation } from "@tanstack/vue-query";
 import CheckoutIcon from "~icons/material-symbols/shopping-cart-checkout-outline";
 
@@ -7,6 +8,8 @@ import type { Cart } from "@carolineaugier/cart-types";
 import { CACartItem } from "@carolineaugier/cart-ui";
 import { getPrice } from "@carolineaugier/common";
 import { CAButton, useToast } from "@carolineaugier/ui";
+
+import { useCartStore } from "../../store/cart.store";
 
 const props = defineProps<{
   cart?: Cart | null;
@@ -19,6 +22,12 @@ const { mutateAsync: removeCartLines } = useMutation(
   cartMutations.removeCartLines(),
 );
 const toast = useToast();
+const cartStore = useCartStore();
+
+const isCartEmpty = computed(() => props.cart?.totalQuantity === 0);
+const checkoutLabel = computed(() =>
+  cartStore.isCheckoutPending ? "Préparation du paiement…" : "Paiement",
+);
 
 async function onUpdateQuantity(lineId: string, quantity: number) {
   if (!props.cart) {
@@ -62,11 +71,7 @@ async function onRemove(lineId: string) {
 }
 
 async function onSubmit() {
-  try {
-    throw new Error("not implemented");
-  } catch (error) {
-    console.error(error);
-  }
+  await cartStore.startCheckout();
 }
 </script>
 
@@ -75,7 +80,7 @@ async function onSubmit() {
     v-if="cart"
     class="space-y-4"
     action="#"
-    @submit="onSubmit"
+    @submit.prevent="onSubmit"
   >
     <div class="divide-y">
       <div class="divide-y divide-dashed">
@@ -100,11 +105,20 @@ async function onSubmit() {
       </div>
     </div>
 
+    <p
+      v-if="isCartEmpty"
+      class="text-center"
+    >
+      Votre panier est vide.
+    </p>
+
     <CAButton
       class="mx-auto"
       size="lg"
+      :disabled="isCartEmpty || cartStore.isCheckoutPending"
       :icon-start="CheckoutIcon"
-      >Paiement</CAButton
+      :is-loading="cartStore.isCheckoutPending"
+      >{{ checkoutLabel }}</CAButton
     >
   </form>
 </template>

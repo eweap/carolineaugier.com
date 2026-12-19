@@ -1,16 +1,30 @@
 <script setup lang="ts">
 import type { Component } from "vue";
+import { computed } from "vue";
 import type { PrimitiveProps } from "reka-ui";
 
 import { Button, type ButtonVariants } from "../shadcn/button";
+import { Spinner } from "../shadcn/spinner";
 
-defineProps<{
+const props = defineProps<{
   variant?: ButtonVariants["variant"];
   size?: ButtonVariants["size"];
   iconStart?: Component;
   iconEnd?: Component;
+  isLoading?: boolean;
   as?: PrimitiveProps["as"];
 }>();
+
+// The spinner replaces iconStart, or iconEnd when it is the only icon set
+const isSpinnerAtEnd = computed(
+  () => props.isLoading && !props.iconStart && !!props.iconEnd,
+);
+const startIcon = computed(() =>
+  props.isLoading && !isSpinnerAtEnd.value ? Spinner : props.iconStart,
+);
+const endIcon = computed(() =>
+  isSpinnerAtEnd.value ? Spinner : props.iconEnd,
+);
 
 // Icon size follows the button size; other sizes keep the shadcn default icon size
 const iconSizeClass: Partial<
@@ -32,16 +46,16 @@ const iconSizeClass: Partial<
     :as="as"
   >
     <component
-      :is="iconStart"
-      v-if="iconStart"
+      :is="startIcon"
+      v-if="startIcon"
       :class="iconSizeClass[size ?? 'default']"
     />
 
     <span v-if="$slots.default"><slot /></span>
 
     <component
-      :is="iconEnd"
-      v-if="iconEnd"
+      :is="endIcon"
+      v-if="endIcon"
       :class="iconSizeClass[size ?? 'default']"
     />
   </Button>
