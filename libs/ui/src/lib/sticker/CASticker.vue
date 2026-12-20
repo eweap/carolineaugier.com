@@ -8,7 +8,7 @@ defineProps<{
 
 <template>
   <div
-    class="flex items-center gap-2 bg-black px-4 py-2 text-white text-lg uppercase"
+    class="flex items-center gap-2 bg-primary-foreground px-4 py-2 text-lg uppercase"
   >
     <div class="leading-6"><slot /></div>
 

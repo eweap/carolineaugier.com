@@ -12,10 +12,10 @@ withDefaults(
 <template>
   <component
     :is="heading"
-    class="uppercase"
+    class="uppercase text-primary"
     :class="{
       'text-4xl font-light': heading === 'h1',
-      'text-xl font-normal text-neutral-700': heading === 'h2',
+      'text-xl font-normal': heading === 'h2',
       'text-md': heading === 'h3',
     }"
     ><slot

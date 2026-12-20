@@ -41,6 +41,7 @@ const products = computed(
       >
         <figure class="relative">
           <CAImage
+            class="aspect-square"
             :src="product.featuredImage?.url"
             :alt-text="product.featuredImage?.altText ?? product.title"
           />

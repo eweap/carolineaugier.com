@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
 import MoreIcon from "~icons/material-symbols/arrow-forward-ios";
+import CollectionIcon from "~icons/material-symbols/stack";
 
 import { Collection } from "@carolineaugier/api-types";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
-import { CAImage, CASkeleton, CASticker, CATitle } from "@carolineaugier/ui";
+import {
+  CAEmptyCard,
+  CAImage,
+  CASkeleton,
+  CASticker,
+  CATitle,
+} from "@carolineaugier/ui";
 
 defineProps<{
   isLoading: boolean;
@@ -52,7 +59,11 @@ defineProps<{
         </RouterLink>
       </div>
 
-      <p v-else>No collections</p>
+      <CAEmptyCard
+        v-else
+        :icon="CollectionIcon"
+        title="Aucune collection"
+      />
     </div>
   </div>
 </template>

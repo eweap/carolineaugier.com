@@ -7,25 +7,31 @@ withDefaults(
     src?: string;
     altText?: string;
     loading?: ImgHTMLAttributes["loading"];
+    animate?: boolean;
   }>(),
   {
     src: undefined,
     altText: undefined,
     loading: "lazy",
+    animate: true,
   },
 );
 </script>
 
 <template>
   <div
-    class="group flex items-center justify-center overflow-hidden"
+    class="flex items-center justify-center overflow-hidden"
     :class="{
+      group: animate,
       'w-full': !src,
     }"
   >
     <img
       v-if="src"
-      class="h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      class="size-full object-cover transition-transform duration-700"
+      :class="{
+        'group-hover:scale-105': animate,
+      }"
       :src="src"
       :alt="altText"
       :loading="loading"

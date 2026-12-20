@@ -30,7 +30,12 @@ function getVariantLocation(variantId: string) {
 </script>
 
 <template>
-  <div class="flex items-center justify-start gap-2">
+  <div
+    :class="[
+      'flex flex-wrap items-center gap-2',
+      asLink ? 'justify-center' : 'justify-start',
+    ]"
+  >
     <template
       v-for="variant in product.variants.edges"
       :key="variant.node.id"

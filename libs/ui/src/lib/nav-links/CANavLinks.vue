@@ -18,23 +18,23 @@ defineProps<{
 </template>
 
 <style scoped>
-@reference "tailwindcss";
+@reference "../../../../../css/theme";
 
 a {
   @apply relative outline-none;
-  @apply uppercase font-normal text-neutral-700 hover:text-black transition-colors duration-300;
+  @apply uppercase font-medium transition-colors duration-300;
 }
 
 a.router-link-exact-active {
-  @apply text-black;
+  @apply font-bold;
 }
 
 /* After */
 a::after {
   content: "";
   @apply absolute -bottom-1 left-0;
-  @apply w-full h-[1px];
-  @apply bg-black;
+  @apply w-full h-px;
+  @apply bg-primary;
   @apply opacity-0 duration-300;
 }
 

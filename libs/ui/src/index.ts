@@ -7,6 +7,15 @@ export {
   CarouselNext as CACarouselNext,
   CarouselPrevious as CACarouselPrevious,
 } from "./lib/shadcn/carousel";
+export {
+  Empty as CAEmpty,
+  EmptyContent as CAEmptyContent,
+  EmptyDescription as CAEmptyDescription,
+  EmptyHeader as CAEmptyHeader,
+  EmptyMedia as CAEmptyMedia,
+  EmptyTitle as CAEmptyTitle,
+} from "./lib/shadcn/empty";
+export { default as CAEmptyCard } from "./lib/empty-card/CAEmptyCard.vue";
 export { default as CAFooter } from "./lib/footer/CAFooter.vue";
 export { default as CAHtml } from "./lib/html/CAHtml.vue";
 export { default as CAImage } from "./lib/image/CAImage.vue";

@@ -41,9 +41,12 @@ watch(
 
 <template>
   <div class="select-none space-y-4">
+    <!-- Fixed ratio so the thumbnails don't move when the image changes -->
     <CAImage
+      class="aspect-3/4"
       :src="displayedImage?.url"
       :alt-text="displayedImage?.altText ?? product.title"
+      :animate="false"
     />
 
     <!-- Horizontal padding keeps the prev/next buttons beside the thumbnails -->
@@ -69,11 +72,10 @@ watch(
             :aria-label="`Afficher l'image ${index + 1}`"
             @click="selectedImage = image"
           >
-            <img
-              class="size-full object-cover"
+            <CAImage
+              class="size-full"
               :src="image.url"
-              :alt="image.altText ?? product.title"
-              loading="lazy"
+              :alt-text="image.altText ?? product.title"
             />
           </button>
         </CACarouselItem>

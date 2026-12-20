@@ -4,7 +4,12 @@ import { useQuery } from "@tanstack/vue-query";
 
 import { collectionsQueries } from "@carolineaugier/api";
 import { CAProductsList } from "@carolineaugier/products";
-import { CALazySection, CASkeleton, CATitle } from "@carolineaugier/ui";
+import {
+  CAImage,
+  CALazySection,
+  CASkeleton,
+  CATitle,
+} from "@carolineaugier/ui";
 
 const props = defineProps<{
   handle: string;
@@ -39,15 +44,15 @@ const products = computed(
         </section>
 
         <!-- Image -->
-        <div class="group flex items-center h-96 overflow-hidden">
-          <img
-            v-if="collectionDetails.image?.url"
-            class="transition-transform duration-700 group-hover:scale-105"
-            :src="collectionDetails.image?.url"
-            :alt="collectionDetails.image?.altText ?? collectionDetails.title"
-            loading="lazy"
-          />
-        </div>
+        <CAImage
+          v-if="collectionDetails.image?.url"
+          class="h-96"
+          :src="collectionDetails.image?.url"
+          :alt-text="
+            collectionDetails.image?.altText ?? collectionDetails.title
+          "
+          :animate="false"
+        />
 
         <!-- Products -->
         <section class="max-w-7xl mx-auto">
