@@ -1,7 +1,7 @@
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
 
-# General Guidelines for working with Nx
+## General Guidelines for working with Nx
 
 - For navigating/exploring the workspace, invoke the `nx-workspace` skill first - it has patterns for querying projects, targets, and dependencies
 - When running tasks (for example build, lint, test, e2e, etc.), always prefer running the task through `nx` (i.e. `nx run`, `nx run-many`, `nx affected`) instead of using the underlying tooling directly
@@ -20,5 +20,8 @@
 - DON'T USE for: basic generator syntax (`nx g @nx/react:app`), standard commands, things you already know
 - The `nx-generate` skill handles generator discovery internally - don't call nx_docs just to look up generator syntax
 
-
 <!-- nx configuration end-->
+
+# Documentation du projet
+
+- Migration WooCommerce → Shopify (produits, clients, avancement, conventions de travail) : lire [docs/migration/README.md](docs/migration/README.md) avant toute reprise, et mettre à jour les documents quand une décision change. Scripts : `tools/woocommerce-to-shopify/convert-products.ts` (produits), `convert-customers.ts` (clients) et `shared.ts` (code commun).
