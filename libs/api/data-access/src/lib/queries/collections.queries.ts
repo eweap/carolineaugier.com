@@ -1,3 +1,4 @@
+import { type MaybeRefOrGetter, computed, toValue } from "vue";
 import { queryOptions } from "@tanstack/vue-query";
 import { print } from "graphql";
 
@@ -26,15 +27,15 @@ export const collectionsQueries = {
       },
     }),
 
-  getCollectionDetails: (handle: string) =>
+  getCollectionDetails: (handle: MaybeRefOrGetter<string>) =>
     queryOptions({
-      queryKey: collectionsQueryKey.details(handle),
+      queryKey: computed(() => collectionsQueryKey.details(toValue(handle))),
       queryFn: async () => {
         const { data } =
           await client.request<Operations.GetCollectionByHandleQuery>(
             print(GetCollectionByHandleDocument),
             {
-              variables: { handle },
+              variables: { handle: toValue(handle) },
             },
           );
 

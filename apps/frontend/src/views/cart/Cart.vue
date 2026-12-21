@@ -34,22 +34,24 @@ const pageImage = computed(
         v-if="page"
         class="space-y-4"
       >
-        <section class="max-w-7xl mx-auto">
-          <CATitle>{{ page.title }}</CATitle>
-        </section>
+        <header class="space-y-4">
+          <section class="max-w-7xl mx-auto">
+            <CATitle>{{ page.title }}</CATitle>
+          </section>
 
-        <!-- Image -->
-        <div
-          v-if="pageImage?.url"
-          class="group flex items-center h-96 overflow-hidden"
-        >
-          <img
-            class="transition-transform duration-700 group-hover:scale-105"
-            :src="pageImage.url"
-            :alt="pageImage.altText ?? page.title"
-            loading="lazy"
-          />
-        </div>
+          <!-- Image -->
+          <div
+            v-if="pageImage?.url"
+            class="group flex items-center h-96 overflow-hidden"
+          >
+            <img
+              class="transition-transform duration-700 group-hover:scale-105"
+              :src="pageImage.url"
+              :alt="pageImage.altText ?? page.title"
+              loading="lazy"
+            />
+          </div>
+        </header>
 
         <section class="max-w-7xl mx-auto">
           <div class="space-y-8">

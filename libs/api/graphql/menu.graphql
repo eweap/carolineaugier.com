@@ -1,7 +1,14 @@
-fragment menuItemFields on MenuItem {
+fragment menuSubItemFields on MenuItem {
   type
   title
   url
+}
+
+fragment menuItemFields on MenuItem {
+  ...menuSubItemFields
+  items {
+    ...menuSubItemFields
+  }
 }
 
 fragment menuFields on Menu {

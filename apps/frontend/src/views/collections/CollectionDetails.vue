@@ -16,7 +16,7 @@ const props = defineProps<{
 }>();
 
 const { data: collectionDetails, isLoading } = useQuery(
-  collectionsQueries.getCollectionDetails(props.handle),
+  collectionsQueries.getCollectionDetails(() => props.handle),
 );
 
 const products = computed(
@@ -33,26 +33,28 @@ const products = computed(
         v-if="collectionDetails"
         class="space-y-4"
       >
-        <section class="max-w-7xl mx-auto">
-          <!-- Title -->
-          <CATitle>{{ collectionDetails.title }}</CATitle>
+        <header class="space-y-4">
+          <section class="max-w-7xl mx-auto">
+            <!-- Title -->
+            <CATitle>{{ collectionDetails.title }}</CATitle>
 
-          <!-- Description -->
-          <p v-if="collectionDetails.description">
-            {{ collectionDetails.description }}
-          </p>
-        </section>
+            <!-- Description -->
+            <p v-if="collectionDetails.description">
+              {{ collectionDetails.description }}
+            </p>
+          </section>
 
-        <!-- Image -->
-        <CAImage
-          v-if="collectionDetails.image?.url"
-          class="h-96"
-          :src="collectionDetails.image?.url"
-          :alt-text="
-            collectionDetails.image?.altText ?? collectionDetails.title
-          "
-          :animate="false"
-        />
+          <!-- Image -->
+          <CAImage
+            v-if="collectionDetails.image?.url"
+            class="h-96"
+            :src="collectionDetails.image?.url"
+            :alt-text="
+              collectionDetails.image?.altText ?? collectionDetails.title
+            "
+            :animate="false"
+          />
+        </header>
 
         <!-- Products -->
         <section class="max-w-7xl mx-auto">

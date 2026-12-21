@@ -1,3 +1,4 @@
+import { type MaybeRefOrGetter, computed, toValue } from "vue";
 import { infiniteQueryOptions, queryOptions } from "@tanstack/vue-query";
 import { print } from "graphql";
 
@@ -36,15 +37,15 @@ export const productsQueries = {
           : undefined,
     }),
 
-  getProductDetails: (handle: string) =>
+  getProductDetails: (handle: MaybeRefOrGetter<string>) =>
     queryOptions({
-      queryKey: productsQueryKey.details(handle),
+      queryKey: computed(() => productsQueryKey.details(toValue(handle))),
       queryFn: async () => {
         const { data } =
           await client.request<Operations.GetProductByHandleQuery>(
             print(GetProductByHandleDocument),
             {
-              variables: { handle },
+              variables: { handle: toValue(handle) },
             },
           );
 

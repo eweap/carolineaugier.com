@@ -13,9 +13,9 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div class="product-card group flex flex-col h-full gap-4">
+  <div class="group grid grid-rows-subgrid row-span-4 gap-y-4">
     <RouterLink
-      class="flex flex-col flex-1 gap-4"
+      class="grid grid-rows-subgrid row-span-3 gap-y-4"
       :to="{
         name: SHOPIFY_ROUTES.ProductDetails.name,
         params: {
@@ -31,7 +31,7 @@ const props = defineProps<{
         :alt-text="product.featuredImage?.altText ?? product.title"
       />
 
-      <div class="product-card__details flex flex-1 flex-col gap-4">
+      <div class="grid grid-rows-subgrid row-span-2 gap-y-4">
         <!-- Title -->
         <div class="uppercase font-light leading-tight hover:underline">
           {{ product.title }}

@@ -9,7 +9,7 @@ const props = defineProps<{
 }>();
 
 const { data: page, isLoading } = useQuery(
-  pagesQueries.getPageByHandle(props.handle),
+  pagesQueries.getPageByHandle(() => props.handle),
 );
 </script>
 

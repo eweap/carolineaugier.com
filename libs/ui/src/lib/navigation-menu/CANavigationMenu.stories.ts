@@ -2,15 +2,15 @@ import type { Meta, StoryObj } from "@storybook/vue3-vite";
 
 import { MENU } from "@carolineaugier/testing";
 
-import CANavLinks from "./CANavLinks.vue";
+import CANavigationMenu from "./CANavigationMenu.vue";
 
 const meta = {
-  component: CANavLinks,
-  title: "CANavLinks",
+  component: CANavigationMenu,
+  title: "CANavigationMenu",
   args: {
     items: MENU.items,
   },
-} satisfies Meta<typeof CANavLinks>;
+} satisfies Meta<typeof CANavigationMenu>;
 export default meta;
 
 type Story = StoryObj<typeof meta>;

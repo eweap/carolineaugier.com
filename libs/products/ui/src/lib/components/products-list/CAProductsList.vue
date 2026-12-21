@@ -35,15 +35,3 @@ defineProps<{
     </template>
   </div>
 </template>
-
-<style scoped>
-@reference 'tailwindcss';
-
-:deep(.product-card) {
-  @apply grid grid-rows-subgrid row-span-4;
-}
-
-:deep(.product-card__details) {
-  @apply grid grid-rows-subgrid row-span-3;
-}
-</style>

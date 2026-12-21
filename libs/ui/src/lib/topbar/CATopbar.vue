@@ -2,7 +2,7 @@
 import { Cart, MenuItem } from "@carolineaugier/api-types";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
 
-import CANavLinks from "../nav-links/CANavLinks.vue";
+import CANavigationMenu from "../navigation-menu/CANavigationMenu.vue";
 import { Skeleton } from "../shadcn/skeleton";
 
 defineProps<{
@@ -49,7 +49,7 @@ defineProps<{
 
     <!-- Menu  -->
     <div class="relative lg:-left-32 grow flex justify-center">
-      <CANavLinks
+      <CANavigationMenu
         v-if="items"
         class="text-lg"
         :items="items"

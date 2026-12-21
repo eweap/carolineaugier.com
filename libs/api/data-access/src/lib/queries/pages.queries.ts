@@ -1,3 +1,4 @@
+import { type MaybeRefOrGetter, computed, toValue } from "vue";
 import { queryOptions } from "@tanstack/vue-query";
 import { print } from "graphql";
 
@@ -10,14 +11,14 @@ import { client } from "../client";
 const pagesQueryKey = queryKeyFactory("pages");
 
 export const pagesQueries = {
-  getPageByHandle: (handle: string) =>
+  getPageByHandle: (handle: MaybeRefOrGetter<string>) =>
     queryOptions({
-      queryKey: pagesQueryKey.details(handle),
+      queryKey: computed(() => pagesQueryKey.details(toValue(handle))),
       queryFn: async () => {
         const { data } = await client.request<Operations.GetPageByHandleQuery>(
           print(GetPageByHandleDocument),
           {
-            variables: { handle },
+            variables: { handle: toValue(handle) },
           },
         );
 

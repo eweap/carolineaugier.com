@@ -22,7 +22,7 @@ const props = defineProps<{
 }>();
 
 const { data: productDetails, isLoading } = useQuery(
-  productsQueries.getProductDetails(props.handle),
+  productsQueries.getProductDetails(() => props.handle),
 );
 
 const cartStore = useCartStore();
@@ -50,7 +50,7 @@ async function onAddToCart(quantity: number) {
         class="space-y-4"
       >
         <section class="max-w-7xl mx-auto">
-          <div class="grid md:grid-cols-2 gap-8">
+          <div class="grid md:grid-cols-2 gap-16">
             <CAProductGallery
               :product="productDetails"
               :variant-image="selectedVariant?.image"
@@ -58,8 +58,10 @@ async function onAddToCart(quantity: number) {
 
             <!-- Informations -->
             <div class="space-y-8">
-              <!-- Title -->
-              <CATitle :prefix="false">{{ productDetails.title }}</CATitle>
+              <header>
+                <!-- Title -->
+                <CATitle :prefix="false">{{ productDetails.title }}</CATitle>
+              </header>
 
               <hr />
 

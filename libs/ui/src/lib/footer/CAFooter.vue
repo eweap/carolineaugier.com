@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { MenuItem } from "@carolineaugier/api-types";
 
-import CANavLinks from "../nav-links/CANavLinks.vue";
+import CANavigationMenu from "../navigation-menu/CANavigationMenu.vue";
 
 defineProps<{
   logo?: {
@@ -15,7 +15,7 @@ defineProps<{
 <template>
   <footer class="p-8 space-y-8">
     <div class="flex justify-center">
-      <CANavLinks
+      <CANavigationMenu
         class="text-xs"
         :items="items"
       />
