@@ -15,6 +15,13 @@ fragment productFields on Product {
       node {
         id
         title
+        image {
+          url
+          altText
+        }
+        color: metafield(namespace: "custom", key: "apercu") {
+          value
+        }
         price {
           ...moneyV2Fields
         }
@@ -23,12 +30,16 @@ fragment productFields on Product {
   }
 }
 
-query getProductsList {
-  products(first: 12) {
+query getProductsList($first: Int!, $after: String) {
+  products(first: $first, after: $after) {
     edges {
       node {
         ...productFields
       }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
     }
   }
 }

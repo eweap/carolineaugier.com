@@ -645,6 +645,9 @@ importers:
       '@carolineaugier/common':
         specifier: workspace:*
         version: link:../../common
+      '@carolineaugier/products-util':
+        specifier: workspace:*
+        version: link:../util
       '@carolineaugier/ui':
         specifier: workspace:*
         version: link:../../ui

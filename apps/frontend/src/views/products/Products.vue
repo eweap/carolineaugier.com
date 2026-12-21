@@ -1,11 +1,40 @@
 <script setup lang="ts">
-import { useQuery } from "@tanstack/vue-query";
+import { computed, ref, useTemplateRef, watch } from "vue";
+import { useIntersectionObserver } from "@vueuse/core";
+import { useInfiniteQuery } from "@tanstack/vue-query";
 
 import { CAProductsList, productsQueries } from "@carolineaugier/products";
-import { CALazySection, CATitle } from "@carolineaugier/ui";
+import { CALazySection, CALoader, CATitle } from "@carolineaugier/ui";
 
-const { data: products, isLoading } = useQuery(
-  productsQueries.getProductsList(),
+const PAGE_SIZE = 24;
+
+const { data, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } =
+  useInfiniteQuery(productsQueries.getProductsInfiniteList(PAGE_SIZE));
+
+const products = computed(() =>
+  data.value?.pages.flatMap((page) => page.products),
+);
+
+// Loads the next products when the sentinel below the list becomes visible
+const sentinel = useTemplateRef("sentinel");
+const isSentinelVisible = ref(false);
+
+useIntersectionObserver(
+  sentinel,
+  ([entry]) => {
+    isSentinelVisible.value = entry?.isIntersecting ?? false;
+  },
+  { rootMargin: "400px" },
+);
+
+// Also covers the case where the loaded products do not fill the screen
+watch(
+  [isSentinelVisible, hasNextPage, isFetchingNextPage],
+  ([visible, hasNext, fetching]) => {
+    if (visible && hasNext && !fetching) {
+      fetchNextPage();
+    }
+  },
 );
 </script>
 
@@ -13,7 +42,7 @@ const { data: products, isLoading } = useQuery(
   <CALazySection class="space-y-8">
     <section class="max-w-7xl mx-auto">
       <!-- Title -->
-      <CATitle>All products</CATitle>
+      <CATitle>Les produits</CATitle>
     </section>
 
     <!-- Products -->
@@ -22,6 +51,16 @@ const { data: products, isLoading } = useQuery(
         :is-loading="isLoading"
         :products="products"
       />
+
+      <div
+        ref="sentinel"
+        class="flex justify-center h-8"
+      >
+        <CALoader
+          v-if="isFetchingNextPage"
+          :size="8"
+        />
+      </div>
     </section>
   </CALazySection>
 </template>

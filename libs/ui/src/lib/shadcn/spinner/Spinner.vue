@@ -3,15 +3,23 @@ import type { HTMLAttributes } from "vue";
 import { cn } from "cn";
 import LoaderIcon from "~icons/lucide/loader-circle";
 
-const props = defineProps<{
-  class?: HTMLAttributes["class"];
-}>();
+const props = withDefaults(
+  defineProps<{
+    class?: HTMLAttributes["class"];
+    size?: number;
+  }>(),
+  { size: 4 },
+);
 </script>
 
 <template>
   <LoaderIcon
     role="status"
     aria-label="Chargement en cours"
-    :class="cn('size-4 animate-spin', props.class)"
+    :style="{
+      width: `calc(var(--spacing) * ${props.size})`,
+      height: `calc(var(--spacing) * ${props.size})`,
+    }"
+    :class="cn('animate-spin', props.class)"
   />
 </template>

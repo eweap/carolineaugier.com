@@ -25,6 +25,7 @@ export { default as CALazySection } from "./lib/lazy-section/CALazySection.vue";
 export { Spinner as CALoader } from "./lib/shadcn/spinner";
 export { default as CANavLinks } from "./lib/nav-links/CANavLinks.vue";
 export { default as CAPage } from "./lib/page/CAPage.vue";
+export { default as CAPagination } from "./lib/pagination/CAPagination.vue";
 export { default as CAQuantityPicker } from "./lib/quantity-picker/CAQuantityPicker.vue";
 export { Skeleton as CASkeleton } from "./lib/shadcn/skeleton";
 export * from "./lib/skeleton";

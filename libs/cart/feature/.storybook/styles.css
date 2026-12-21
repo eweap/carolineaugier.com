@@ -10,6 +10,7 @@
 @source "../../../auth/util";
 @source "../../../common";
 @source "../../../products/ui";
+@source "../../../products/util";
 @source "../../../testing";
 @source "../../../ui";
 @source "../../data-access";

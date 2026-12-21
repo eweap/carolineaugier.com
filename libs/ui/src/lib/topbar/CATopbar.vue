@@ -16,7 +16,9 @@ defineProps<{
 </script>
 
 <template>
-  <div class="p-8 grid grid-cols-[auto_1fr_auto] items-center gap-8">
+  <div
+    class="p-8 grid grid-cols-[auto_1fr_auto] items-center gap-8 text-primary"
+  >
     <!-- Logo -->
     <div class="shrink-0 z-10">
       <RouterLink
@@ -25,11 +27,16 @@ defineProps<{
         }"
       >
         <figure v-if="logo">
-          <img
-            class="w-64 mx-auto lg:mx-0"
-            :src="logo.url"
-            :alt="logo.altText ?? undefined"
-            :draggable="false"
+          <span
+            role="img"
+            :aria-label="logo.altText ?? undefined"
+            class="block h-12 aspect-4/1 mx-auto lg:mx-0 bg-primary"
+            :style="{
+              maskImage: `url(${logo.url})`,
+              maskRepeat: 'no-repeat',
+              maskSize: 'contain',
+              maskPosition: 'center',
+            }"
           />
         </figure>
 

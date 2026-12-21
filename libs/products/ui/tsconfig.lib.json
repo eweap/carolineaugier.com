@@ -52,6 +52,9 @@
     },
     {
       "path": "../../api/types/tsconfig.lib.json"
+    },
+    {
+      "path": "../util/tsconfig.lib.json"
     }
   ]
 }

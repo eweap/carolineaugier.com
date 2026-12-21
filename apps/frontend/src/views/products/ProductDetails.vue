@@ -22,7 +22,7 @@ const { data: productDetails, isLoading } = useQuery(
 const cartStore = useCartStore();
 const { addToCartErrorMessage, isAddToCartPending } = storeToRefs(cartStore);
 
-const { selectedVariantId, hasMultipleVariants } =
+const { selectedVariantId, selectedVariant, hasMultipleVariants } =
   useProductVariants(productDetails);
 
 async function onAddToCart(quantity: number) {
@@ -59,7 +59,13 @@ async function onAddToCart(quantity: number) {
                 v-if="hasMultipleVariants"
                 class="space-y-2"
               >
-                <CATitle heading="h2">Variants:</CATitle>
+                <CATitle heading="h2">
+                  <span>Variantes:</span>
+
+                  <span class="text-foreground">{{
+                    selectedVariant?.title
+                  }}</span>
+                </CATitle>
 
                 <CAProductVariants
                   v-model="selectedVariantId"

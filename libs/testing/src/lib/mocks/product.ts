@@ -26,6 +26,8 @@ export function createProductMock(name = "product") {
           node: {
             id: `gid://shopify/ProductVariant/${name}-1`,
             title: "First title",
+            image: null,
+            color: { value: "#c0392b" },
             price: {
               amount: "10.0",
               currencyCode: CurrencyCode.Eur,
@@ -36,6 +38,8 @@ export function createProductMock(name = "product") {
           node: {
             id: `gid://shopify/ProductVariant/${name}-2`,
             title: "Second title",
+            image: null,
+            color: { value: "#2980b9" },
             price: {
               amount: "5.0",
               currencyCode: CurrencyCode.Eur,

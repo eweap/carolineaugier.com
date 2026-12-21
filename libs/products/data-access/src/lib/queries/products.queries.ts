@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/vue-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/vue-query";
 import { print } from "graphql";
 
 import {
@@ -15,16 +15,25 @@ const productsQueryKey = {
 };
 
 export const productsQueries = {
-  getProductsList: () =>
-    queryOptions({
-      queryKey: productsQueryKey.list(),
-      queryFn: async () => {
+  getProductsInfiniteList: (pageSize: number) =>
+    infiniteQueryOptions({
+      queryKey: [...productsQueryKey.list(), "INFINITE", pageSize],
+      initialPageParam: undefined as string | undefined,
+      queryFn: async ({ pageParam }) => {
         const { data } = await client.request<Operations.GetProductsListQuery>(
           print(GetProductsListDocument),
+          { variables: { first: pageSize, after: pageParam } },
         );
 
-        return data?.products?.edges.map((edge) => edge.node) ?? [];
+        return {
+          products: data?.products?.edges.map((edge) => edge.node) ?? [],
+          pageInfo: data?.products?.pageInfo,
+        };
       },
+      getNextPageParam: (lastPage) =>
+        lastPage.pageInfo?.hasNextPage
+          ? lastPage.pageInfo.endCursor
+          : undefined,
     }),
 
   getProductDetails: (handle: string) =>

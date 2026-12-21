@@ -17,6 +17,13 @@ export function useProductVariants(product: Ref<Product | null | undefined>) {
     () => (product.value?.variants.edges.length ?? 0) > 1,
   );
 
+  const selectedVariant = computed(
+    () =>
+      product.value?.variants.edges.find(
+        (variant) => variant.node.id === selectedVariantId.value,
+      )?.node,
+  );
+
   watch(selectedVariantId, (variantId) => {
     const numericId = variantId?.split("/").pop();
 
@@ -61,5 +68,5 @@ export function useProductVariants(product: Ref<Product | null | undefined>) {
     },
   );
 
-  return { selectedVariantId, hasMultipleVariants };
+  return { selectedVariantId, selectedVariant, hasMultipleVariants };
 }
