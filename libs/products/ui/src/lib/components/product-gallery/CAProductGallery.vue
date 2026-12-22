@@ -2,6 +2,7 @@
 import { computed, ref, watch } from "vue";
 
 import type { Operations } from "@carolineaugier/api-types";
+import { getProductImageTransitionStyle } from "@carolineaugier/products-util";
 import {
   CACarousel,
   CACarouselContent,
@@ -58,9 +59,12 @@ watch(
     <!-- Fixed ratio so the thumbnails don't move when the image changes -->
     <CAImage
       class="aspect-3/4"
+      :style="getProductImageTransitionStyle(product.handle)"
       :src="displayedImage?.url"
       :alt-text="displayedImage?.altText ?? product.title"
       :animate="false"
+      :fade-in="false"
+      loading="eager"
     />
 
     <!-- Horizontal padding keeps the prev/next buttons beside the thumbnails -->

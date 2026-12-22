@@ -1,0 +1,14 @@
+/* Product thumbnail ↔ product page image morph, see view-transition.ts */
+
+/* The snapshots keep the image ratio while the group changes size (square thumbnail → 3/4 image) */
+::view-transition-old(.product-image),
+::view-transition-new(.product-image) {
+  height: 100%;
+  object-fit: cover;
+  overflow: clip;
+}
+
+::view-transition-group(.product-image) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}

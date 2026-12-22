@@ -3,6 +3,7 @@ import { RouterLink } from "vue-router";
 
 import { Product } from "@carolineaugier/api-types";
 import { SHOPIFY_ROUTES, getPriceRange } from "@carolineaugier/common";
+import { getProductImageTransitionStyle } from "@carolineaugier/products-util";
 import { CAImage } from "@carolineaugier/ui";
 
 import CAProductVariants from "../product-variants/CAProductVariants.vue";
@@ -27,6 +28,8 @@ const props = defineProps<{
       <!-- Image -->
       <CAImage
         class="aspect-square"
+        :style="getProductImageTransitionStyle(product.handle)"
+        :fade-in="false"
         :src="product.featuredImage?.url"
         :alt-text="product.featuredImage?.altText ?? product.title"
       />

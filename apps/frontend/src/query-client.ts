@@ -1,4 +1,4 @@
-import { MutationCache, QueryCache } from "@tanstack/vue-query";
+import { MutationCache, QueryCache, QueryClient } from "@tanstack/vue-query";
 
 import { getDisplayErrorMessage } from "@carolineaugier/common";
 import { useToast } from "@carolineaugier/ui";
@@ -29,3 +29,5 @@ export const queryClientConfig = {
       notifyError(error, mutation.meta),
   }),
 };
+
+export const queryClient = new QueryClient(queryClientConfig);

@@ -10,12 +10,14 @@ const props = withDefaults(
     altText?: string;
     loading?: ImgHTMLAttributes["loading"];
     animate?: boolean;
+    fadeIn?: boolean;
   }>(),
   {
     src: undefined,
     altText: undefined,
     loading: "lazy",
     animate: true,
+    fadeIn: true,
   },
 );
 
@@ -41,8 +43,10 @@ watch(
 
     <img
       v-if="src"
-      class="size-full object-cover transition-all duration-700"
+      class="size-full object-cover duration-700"
       :class="{
+        'transition-all': fadeIn,
+        'transition-transform': !fadeIn,
         'group-hover:scale-105': animate,
         'opacity-0': !loaded,
       }"

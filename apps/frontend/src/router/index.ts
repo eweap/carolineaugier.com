@@ -7,8 +7,11 @@ import {
   useAuthStore,
 } from "@carolineaugier/auth";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
+import { productsQueries } from "@carolineaugier/products";
 
 import Layout from "../components/layout/Layout.vue";
+import { queryClient } from "../query-client";
+import { setupProductViewTransition } from "./view-transition";
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -73,6 +76,17 @@ export const router = createRouter({
           name: SHOPIFY_ROUTES.ProductDetails.name,
           component: () => import("../views/products/ProductDetails.vue"),
           props: true,
+          // The product is loaded before the navigation ends so the page renders with its image
+          // already in the DOM, which the view transition needs to morph the thumbnail into it.
+          beforeEnter: async (to) => {
+            try {
+              await queryClient.ensureQueryData(
+                productsQueries.getProductDetails(String(to.params.handle)),
+              );
+            } catch {
+              // The page displays the error itself.
+            }
+          },
         },
 
         // Cart
@@ -115,3 +129,5 @@ router.beforeEach(async (to) => {
 
   return true;
 });
+
+setupProductViewTransition(router);
