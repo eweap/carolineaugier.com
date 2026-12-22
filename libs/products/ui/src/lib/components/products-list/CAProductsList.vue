@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import EmptyProductsIcon from "~icons/material-symbols/inventory-2-outline";
+
 import { Product } from "@carolineaugier/api-types";
-import { CASkeletonProduct } from "@carolineaugier/ui";
+import { CAEmptyCard, CASkeletonProduct } from "@carolineaugier/ui";
 
 import CAProductCard from "../product-card/CAProductCard.vue";
 
@@ -31,7 +33,13 @@ defineProps<{
         />
       </template>
 
-      <p v-else>No products</p>
+      <CAEmptyCard
+        v-else
+        class="col-span-full"
+        :icon="EmptyProductsIcon"
+        title="Aucun produit"
+        >Aucun produit à afficher pour le moment</CAEmptyCard
+      >
     </template>
   </div>
 </template>

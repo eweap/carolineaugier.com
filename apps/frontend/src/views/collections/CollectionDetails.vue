@@ -31,7 +31,7 @@ const products = computed(
     <div v-else>
       <div
         v-if="collectionDetails"
-        class="space-y-4"
+        class="space-y-8"
       >
         <header class="space-y-4">
           <section class="max-w-7xl mx-auto">

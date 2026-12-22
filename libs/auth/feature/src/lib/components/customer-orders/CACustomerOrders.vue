@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useQuery } from "@tanstack/vue-query";
 
+import EmptyOrdersIcon from "~icons/material-symbols/receipt-long-outline";
 import { customerQueries } from "@carolineaugier/auth-data-access";
-import { CASkeleton } from "@carolineaugier/ui";
+import { CAEmptyCard, CASkeleton } from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -42,7 +43,13 @@ function formatPrice(amount: string, currencyCode: string) {
       Impossible de charger les commandes.
     </p>
 
-    <p v-else-if="!orders?.length">Aucune commande pour le moment.</p>
+    <CAEmptyCard
+      v-else-if="!orders?.length"
+      :icon="EmptyOrdersIcon"
+      title="Aucune commande"
+    >
+      Aucune commande pour le moment.
+    </CAEmptyCard>
 
     <ul
       v-else

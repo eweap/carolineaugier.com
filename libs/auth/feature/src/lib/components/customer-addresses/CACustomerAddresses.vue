@@ -2,9 +2,10 @@
 import { computed } from "vue";
 import { useQuery } from "@tanstack/vue-query";
 
+import EmptyAddressesIcon from "~icons/material-symbols/location-off-outline";
 import { customerQueries } from "@carolineaugier/auth-data-access";
 import type { CustomerAddress } from "@carolineaugier/auth-types";
-import { CASkeleton } from "@carolineaugier/ui";
+import { CAEmptyCard, CASkeleton } from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -56,7 +57,13 @@ function formatLines(address: CustomerAddress) {
       Impossible de charger les adresses.
     </p>
 
-    <p v-else-if="!addresses.length">Aucune adresse enregistrée.</p>
+    <CAEmptyCard
+      v-else-if="!addresses.length"
+      :icon="EmptyAddressesIcon"
+      title="Aucune adresse"
+    >
+      Aucune adresse enregistrée.
+    </CAEmptyCard>
 
     <ul
       v-else
