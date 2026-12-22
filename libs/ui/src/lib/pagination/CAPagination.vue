@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import ChevronsLeftIcon from "~icons/lucide/chevrons-left";
-import ChevronsRightIcon from "~icons/lucide/chevrons-right";
+import ChevronsLeftIcon from "~icons/material-symbols/keyboard-double-arrow-left";
+import ChevronsRightIcon from "~icons/material-symbols/keyboard-double-arrow-right";
 
 import {
   Pagination,

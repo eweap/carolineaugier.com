@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
 import { reactiveOmit } from "@vueuse/core";
-import { ChevronDownIcon } from "@lucide/vue";
+import ChevronDownIcon from "~icons/material-symbols/expand-more";
 import { cn } from "cn";
 import type { NavigationMenuTriggerProps } from "reka-ui";
 import { NavigationMenuTrigger, useForwardProps } from "reka-ui";

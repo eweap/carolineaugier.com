@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
 import { cn } from "cn";
-import LoaderIcon from "~icons/lucide/loader-circle";
+import LoaderIcon from "~icons/material-symbols/progress-activity";
 
 const props = withDefaults(
   defineProps<{

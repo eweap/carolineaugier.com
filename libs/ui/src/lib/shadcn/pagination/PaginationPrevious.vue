@@ -4,7 +4,7 @@ import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { PaginationPrevProps } from "reka-ui";
 import { PaginationPrev, useForwardProps } from "reka-ui";
-import ChevronLeftIcon from "~icons/lucide/chevron-left";
+import ChevronLeftIcon from "~icons/material-symbols/chevron-left";
 
 import type { ButtonVariants } from "../button";
 import { buttonVariants } from "../button";

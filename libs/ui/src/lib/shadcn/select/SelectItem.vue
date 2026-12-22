@@ -9,7 +9,7 @@ import {
   SelectItemText,
   useForwardProps,
 } from "reka-ui";
-import CheckIcon from "~icons/lucide/check";
+import CheckIcon from "~icons/material-symbols/check";
 
 const props = defineProps<
   SelectItemProps & { class?: HTMLAttributes["class"] }

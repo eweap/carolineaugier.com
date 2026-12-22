@@ -4,7 +4,7 @@ import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { PaginationEllipsisProps } from "reka-ui";
 import { PaginationEllipsis } from "reka-ui";
-import MoreHorizontalIcon from "~icons/lucide/ellipsis";
+import MoreHorizontalIcon from "~icons/material-symbols/more-horiz";
 
 const props = defineProps<
   PaginationEllipsisProps & { class?: HTMLAttributes["class"] }

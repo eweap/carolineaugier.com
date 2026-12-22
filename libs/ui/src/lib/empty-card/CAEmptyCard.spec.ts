@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import FolderOpenIcon from "~icons/lucide/folder-open";
+import FolderOpenIcon from "~icons/material-symbols/folder-open-outline";
 
 import CAEmptyCard from "./CAEmptyCard.vue";
 

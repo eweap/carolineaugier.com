@@ -4,7 +4,7 @@ import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { SelectTriggerProps } from "reka-ui";
 import { SelectIcon, SelectTrigger, useForwardProps } from "reka-ui";
-import ChevronDownIcon from "~icons/lucide/chevron-down";
+import ChevronDownIcon from "~icons/material-symbols/expand-more";
 
 const props = withDefaults(
   defineProps<

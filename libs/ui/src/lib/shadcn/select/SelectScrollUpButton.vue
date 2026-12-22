@@ -4,7 +4,7 @@ import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { SelectScrollUpButtonProps } from "reka-ui";
 import { SelectScrollUpButton, useForwardProps } from "reka-ui";
-import ChevronUpIcon from "~icons/lucide/chevron-up";
+import ChevronUpIcon from "~icons/material-symbols/expand-less";
 
 const props = defineProps<
   SelectScrollUpButtonProps & { class?: HTMLAttributes["class"] }
