@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/vue-query";
 
 import EmptyOrdersIcon from "~icons/material-symbols/receipt-long-outline";
 import { customerQueries } from "@carolineaugier/auth-data-access";
-import { CAEmptyCard, CASkeleton } from "@carolineaugier/ui";
+import { CACard, CAEmptyCard, CASkeleton } from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -27,9 +27,7 @@ function formatPrice(amount: string, currencyCode: string) {
 </script>
 
 <template>
-  <section class="space-y-2">
-    <h2 class="text-xl font-semibold">Commandes</h2>
-
+  <CACard title="Commandes">
     <CASkeleton
       v-if="isPending"
       class="w-full h-20"
@@ -79,5 +77,5 @@ function formatPrice(amount: string, currencyCode: string) {
         >
       </li>
     </ul>
-  </section>
+  </CACard>
 </template>

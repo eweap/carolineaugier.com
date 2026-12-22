@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/vue-query";
 import EmptyAddressesIcon from "~icons/material-symbols/location-off-outline";
 import { customerQueries } from "@carolineaugier/auth-data-access";
 import type { CustomerAddress } from "@carolineaugier/auth-types";
-import { CAEmptyCard, CASkeleton } from "@carolineaugier/ui";
+import { CACard, CAEmptyCard, CASkeleton } from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -41,9 +41,7 @@ function formatLines(address: CustomerAddress) {
 </script>
 
 <template>
-  <section class="space-y-2">
-    <h2 class="text-xl font-semibold">Adresses</h2>
-
+  <CACard title="Adresses">
     <CASkeleton
       v-if="isPending"
       class="w-full h-20"
@@ -88,5 +86,5 @@ function formatLines(address: CustomerAddress) {
         </p>
       </li>
     </ul>
-  </section>
+  </CACard>
 </template>

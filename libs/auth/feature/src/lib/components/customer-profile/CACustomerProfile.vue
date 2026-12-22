@@ -2,7 +2,7 @@
 import { useQuery } from "@tanstack/vue-query";
 
 import { customerQueries } from "@carolineaugier/auth-data-access";
-import { CASkeleton } from "@carolineaugier/ui";
+import { CACard, CASkeleton } from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -15,9 +15,7 @@ const {
 </script>
 
 <template>
-  <section class="space-y-2">
-    <h2 class="text-xl font-semibold">Profil</h2>
-
+  <CACard title="Profil">
     <CASkeleton
       v-if="isPending"
       class="w-full h-20"
@@ -43,5 +41,5 @@ const {
 
       <dd>{{ profile.emailAddress?.emailAddress }}</dd>
     </dl>
-  </section>
+  </CACard>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useQueryClient } from "@tanstack/vue-query";
+import LogoutIcon from "~icons/material-symbols/logout";
 
 import { customerQueryKeys } from "@carolineaugier/auth-data-access";
 import { CAButton, CATitle } from "@carolineaugier/ui";
@@ -27,10 +28,10 @@ async function logout() {
       <CAButton
         variant="outline"
         size="sm"
+        :icon-start="LogoutIcon"
         @click="logout"
+        >Se déconnecter</CAButton
       >
-        Se déconnecter
-      </CAButton>
     </div>
 
     <CACustomerProfile />
