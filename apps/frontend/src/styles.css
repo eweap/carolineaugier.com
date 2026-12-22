@@ -24,12 +24,13 @@
 @source "../../../libs/ui";
 /* nx-tailwind-sources:end */
 
-html,
-body {
-  @apply h-full;
+html {
+  /* Keep the scrollbar gutter reserved when moving from a scrollable page to a non-scrollable one. */
+  scrollbar-gutter: stable;
 }
 
+html,
+body,
 #root {
-  /* Keep the scrollbar gutter visible when moving from a scrollable page to a non-scrollable one. */
-  @apply h-full overflow-y-scroll;
+  @apply h-full;
 }
