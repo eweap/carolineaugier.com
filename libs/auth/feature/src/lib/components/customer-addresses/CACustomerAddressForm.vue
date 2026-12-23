@@ -14,6 +14,7 @@ import type {
 } from "@carolineaugier/auth-types";
 import {
   CAButton,
+  CAFieldError,
   CAInput,
   CASelect,
   CASelectContent,
@@ -138,13 +139,7 @@ const onSubmit = handleSubmit((values) => {
         :aria-invalid="!!errors.address1"
       />
 
-      <p
-        v-if="errors.address1"
-        class="text-sm text-destructive"
-        role="alert"
-      >
-        {{ errors.address1 }}
-      </p>
+      <CAFieldError :message="errors.address1" />
     </div>
 
     <CAInput
@@ -168,13 +163,7 @@ const onSubmit = handleSubmit((values) => {
         :aria-invalid="!!errors.zip"
       />
 
-      <p
-        v-if="errors.zip"
-        class="text-sm text-destructive"
-        role="alert"
-      >
-        {{ errors.zip }}
-      </p>
+      <CAFieldError :message="errors.zip" />
     </div>
 
     <div class="space-y-1">
@@ -188,13 +177,7 @@ const onSubmit = handleSubmit((values) => {
         :aria-invalid="!!errors.city"
       />
 
-      <p
-        v-if="errors.city"
-        class="text-sm text-destructive"
-        role="alert"
-      >
-        {{ errors.city }}
-      </p>
+      <CAFieldError :message="errors.city" />
     </div>
 
     <div class="space-y-1">
@@ -223,13 +206,7 @@ const onSubmit = handleSubmit((values) => {
         </CASelectContent>
       </CASelect>
 
-      <p
-        v-if="errors.territoryCode"
-        class="text-sm text-destructive"
-        role="alert"
-      >
-        {{ errors.territoryCode }}
-      </p>
+      <CAFieldError :message="errors.territoryCode" />
     </div>
 
     <CAInput

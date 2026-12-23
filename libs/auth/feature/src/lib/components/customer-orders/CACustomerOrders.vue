@@ -3,7 +3,13 @@ import { useQuery } from "@tanstack/vue-query";
 import EmptyOrdersIcon from "~icons/material-symbols/receipt-long-outline";
 
 import { customerQueries } from "@carolineaugier/auth-data-access";
-import { CACard, CAEmptyCard, CASkeleton } from "@carolineaugier/ui";
+import {
+  CABadge,
+  CACard,
+  CAEmptyCard,
+  CAFieldError,
+  CASkeleton,
+} from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -33,13 +39,10 @@ function formatPrice(amount: string, currencyCode: string) {
       class="w-full h-20"
     />
 
-    <p
+    <CAFieldError
       v-else-if="isError"
-      class="text-red-600"
-      role="alert"
-    >
-      Impossible de charger les commandes.
-    </p>
+      message="Impossible de charger les commandes."
+    />
 
     <CAEmptyCard
       v-else-if="!orders?.length"
@@ -56,7 +59,7 @@ function formatPrice(amount: string, currencyCode: string) {
       <li
         v-for="order in orders"
         :key="order.id"
-        class="flex flex-wrap justify-between gap-2 py-3"
+        class="grid grid-cols-2 items-center gap-2 py-3 md:grid-cols-[5rem_8rem_8rem_1fr_5rem]"
       >
         <span class="font-medium">{{ order.name }}</span>
 
@@ -66,11 +69,15 @@ function formatPrice(amount: string, currencyCode: string) {
           formatPrice(order.totalPrice.amount, order.totalPrice.currencyCode)
         }}</span>
 
-        <span>{{ order.financialStatus }} / {{ order.fulfillmentStatus }}</span>
+        <span class="flex flex-wrap gap-1">
+          <CABadge variant="outline">{{ order.financialStatus }}</CABadge>
+
+          <CABadge variant="secondary">{{ order.fulfillmentStatus }}</CABadge>
+        </span>
 
         <a
           v-if="order.statusPageUrl"
-          class="underline underline-offset-4"
+          class="underline underline-offset-4 md:text-right"
           :href="order.statusPageUrl"
           rel="noopener"
           >Suivre</a

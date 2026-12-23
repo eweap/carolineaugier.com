@@ -2,7 +2,7 @@
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 
-import { CATitle } from "@carolineaugier/ui";
+import { CAFieldError, CATitle } from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -28,13 +28,10 @@ onMounted(async () => {
   <section class="max-w-7xl mx-auto space-y-4">
     <CATitle>Connexion</CATitle>
 
-    <p
+    <CAFieldError
       v-if="error"
-      class="text-red-600"
-      role="alert"
-    >
-      {{ error }}
-    </p>
+      :message="error"
+    />
 
     <p v-else>Redirection vers la page de connexion Shopify…</p>
   </section>

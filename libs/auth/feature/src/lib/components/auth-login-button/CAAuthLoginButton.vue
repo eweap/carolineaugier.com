@@ -5,7 +5,7 @@ import { useRoute } from "vue-router";
 import UserIcon from "~icons/material-symbols/person-outline";
 
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
-import { CAButton } from "@carolineaugier/ui";
+import { CAButton, CAFieldError } from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -28,7 +28,9 @@ async function login() {
 </script>
 
 <template>
-  <div class="flex items-center gap-3">
+  <div class="flex items-center gap-2">
+    <CAFieldError :message="error" />
+
     <RouterLink
       v-if="isAuthenticated"
       class="text-sm underline underline-offset-4"
@@ -44,17 +46,11 @@ async function login() {
       >
 
       <CAButton
-        size="icon"
+        variant="ghost"
         :icon-start="UserIcon"
         @click="login"
-      />
+        >Se connecter</CAButton
+      >
     </template>
-
-    <span
-      v-if="error"
-      class="text-sm text-red-600"
-      role="alert"
-      >{{ error }}</span
-    >
   </div>
 </template>

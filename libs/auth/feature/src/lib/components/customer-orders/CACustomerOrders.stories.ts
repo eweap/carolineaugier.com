@@ -12,7 +12,10 @@ import CACustomerOrders from "./CACustomerOrders.vue";
 const meta = {
   component: CACustomerOrders,
   title: "CACustomerOrders",
-  decorators: [withAuthStore],
+  decorators: [
+    withAuthStore,
+    () => ({ template: '<div class="w-5xl max-w-screen"><story /></div>' }),
+  ],
   parameters: {
     auth: { request: customerRequest(CUSTOMER) },
   },

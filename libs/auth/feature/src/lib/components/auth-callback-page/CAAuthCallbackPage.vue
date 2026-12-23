@@ -5,7 +5,7 @@ import { useRouter } from "vue-router";
 
 import { customerQueryKeys } from "@carolineaugier/auth-data-access";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
-import { CATitle } from "@carolineaugier/ui";
+import { CAFieldError, CATitle } from "@carolineaugier/ui";
 
 import { useAuthStore } from "../../store/auth.store";
 
@@ -33,12 +33,7 @@ onMounted(async () => {
     <CATitle>Connexion</CATitle>
 
     <template v-if="error">
-      <p
-        class="text-red-600"
-        role="alert"
-      >
-        {{ error }}
-      </p>
+      <CAFieldError :message="error" />
 
       <RouterLink
         class="text-sm underline underline-offset-4"

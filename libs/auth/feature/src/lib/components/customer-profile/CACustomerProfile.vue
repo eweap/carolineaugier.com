@@ -15,6 +15,7 @@ import {
 import {
   CAButton,
   CACard,
+  CAFieldError,
   CAInput,
   CASkeleton,
   useToast,
@@ -83,13 +84,10 @@ const onSubmit = handleSubmit(async (values) => {
       class="w-full h-20"
     />
 
-    <p
+    <CAFieldError
       v-else-if="isError"
-      class="text-red-600"
-      role="alert"
-    >
-      Impossible de charger le profil.
-    </p>
+      message="Impossible de charger le profil."
+    />
 
     <form
       v-else-if="profile && isEditing"
@@ -108,13 +106,7 @@ const onSubmit = handleSubmit(async (values) => {
           :aria-invalid="!!errors.firstName"
         />
 
-        <p
-          v-if="errors.firstName"
-          class="text-sm text-destructive"
-          role="alert"
-        >
-          {{ errors.firstName }}
-        </p>
+        <CAFieldError :message="errors.firstName" />
       </div>
 
       <div class="space-y-1">
@@ -128,13 +120,7 @@ const onSubmit = handleSubmit(async (values) => {
           :aria-invalid="!!errors.lastName"
         />
 
-        <p
-          v-if="errors.lastName"
-          class="text-sm text-destructive"
-          role="alert"
-        >
-          {{ errors.lastName }}
-        </p>
+        <CAFieldError :message="errors.lastName" />
       </div>
 
       <div class="col-span-2 flex gap-2">
