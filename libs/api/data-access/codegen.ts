@@ -50,6 +50,7 @@ const config: CodegenConfig = {
           URL: "string",
           HTML: "string",
           Decimal: "string",
+          DateTime: "string",
         },
       },
     },

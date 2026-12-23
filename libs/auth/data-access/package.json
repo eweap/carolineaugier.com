@@ -17,7 +17,10 @@
     "name": "auth-data-access",
     "tags": [
       "type:data-access"
-    ]
+    ],
+    "targets": {
+      "codegen": {}
+    }
   },
   "dependencies": {
     "@carolineaugier/auth-types": "workspace:*",

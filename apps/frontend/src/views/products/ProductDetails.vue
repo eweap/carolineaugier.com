@@ -9,13 +9,9 @@ import {
   productsQueries,
   useProductVariants,
 } from "@carolineaugier/products";
-import {
-  CAHtml,
-  CALazySection,
-  CASkeleton,
-  CASticker,
-  CATitle,
-} from "@carolineaugier/ui";
+import { CAHtml, CALazySection, CASticker, CATitle } from "@carolineaugier/ui";
+
+import ProductDetailsSkeleton from "./ProductDetailsSkeleton.vue";
 
 const props = defineProps<{
   handle: string;
@@ -42,9 +38,9 @@ async function onAddToCart(quantity: number) {
 
 <template>
   <CALazySection>
-    <CASkeleton v-if="isLoading" />
+    <ProductDetailsSkeleton v-if="isLoading" />
 
-    <div v-else>
+    <template v-else>
       <div
         v-if="productDetails"
         class="space-y-4"
@@ -115,6 +111,6 @@ async function onAddToCart(quantity: number) {
           </div>
         </section>
       </div>
-    </div>
+    </template>
   </CALazySection>
 </template>

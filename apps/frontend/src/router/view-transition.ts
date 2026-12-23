@@ -17,9 +17,14 @@ async function waitForImage(name: string) {
   const start = performance.now();
 
   while (performance.now() - start < IMAGE_WAIT_TIMEOUT_MS) {
-    const img = document
-      .querySelector(`[style*="${name}"]`)
-      ?.querySelector("img");
+    const target = document.querySelector(`[style*="${name}"]`);
+
+    // No morph target (page still showing a skeleton): don't keep the screen frozen.
+    if (!target) {
+      return;
+    }
+
+    const img = target.querySelector("img");
 
     if (img?.complete && !img.classList.contains("opacity-0")) {
       return;

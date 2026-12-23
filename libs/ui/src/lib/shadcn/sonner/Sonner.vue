@@ -4,11 +4,11 @@ import type { ToasterProps } from "vue-sonner";
 import { Toaster as Sonner } from "vue-sonner";
 import "vue-sonner/style.css";
 import CircleCheckIcon from "~icons/material-symbols/check-circle-outline";
+import XIcon from "~icons/material-symbols/close";
+import OctagonXIcon from "~icons/material-symbols/error-outline";
 import InfoIcon from "~icons/material-symbols/info-outline";
 import Loader2Icon from "~icons/material-symbols/progress-activity";
-import OctagonXIcon from "~icons/material-symbols/error-outline";
 import TriangleAlertIcon from "~icons/material-symbols/warning-outline";
-import XIcon from "~icons/material-symbols/close";
 
 const props = withDefaults(defineProps<ToasterProps>(), {
   position: "bottom-center",

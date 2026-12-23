@@ -1,16 +1,13 @@
 import { queryOptions } from "@tanstack/vue-query";
+import { print } from "graphql";
 
-import type {
-  CustomerAddresses,
-  CustomerOrder,
-  CustomerProfile,
-} from "@carolineaugier/auth-types";
+import { Operations } from "@carolineaugier/auth-types";
 
 import {
-  CUSTOMER_ADDRESSES_QUERY,
-  CUSTOMER_ORDERS_QUERY,
-  CUSTOMER_PROFILE_QUERY,
-} from "./customer.operations";
+  CustomerAddressesDocument,
+  CustomerOrdersDocument,
+  CustomerProfileDocument,
+} from "../api";
 
 export type CustomerRequest = <T>(
   query: string,
@@ -32,8 +29,8 @@ export const customerQueries = {
       queryKey: customerQueryKeys.profile(),
       meta: { errorToast: false },
       queryFn: async () => {
-        const data = await request<{ customer: CustomerProfile }>(
-          CUSTOMER_PROFILE_QUERY,
+        const data = await request<Operations.CustomerProfileQuery>(
+          print(CustomerProfileDocument),
         );
 
         return data.customer;
@@ -45,9 +42,12 @@ export const customerQueries = {
       queryKey: customerQueryKeys.orders(),
       meta: { errorToast: false },
       queryFn: async () => {
-        const data = await request<{
-          customer: { orders: { nodes: CustomerOrder[] } };
-        }>(CUSTOMER_ORDERS_QUERY, { first: CUSTOMER_ORDERS_PAGE_SIZE });
+        const data = await request<Operations.CustomerOrdersQuery>(
+          print(CustomerOrdersDocument),
+          {
+            first: CUSTOMER_ORDERS_PAGE_SIZE,
+          } satisfies Operations.CustomerOrdersQueryVariables,
+        );
 
         return data.customer.orders.nodes;
       },
@@ -58,8 +58,8 @@ export const customerQueries = {
       queryKey: customerQueryKeys.addresses(),
       meta: { errorToast: false },
       queryFn: async () => {
-        const data = await request<{ customer: CustomerAddresses }>(
-          CUSTOMER_ADDRESSES_QUERY,
+        const data = await request<Operations.CustomerAddressesQuery>(
+          print(CustomerAddressesDocument),
         );
 
         return data.customer;

@@ -71,6 +71,7 @@ export const CUSTOMER: CustomerData = {
     province: null,
     zip: "69003",
     country: "France",
+    territoryCode: "FR",
     phoneNumber: null,
   },
   addresses: {
@@ -86,6 +87,7 @@ export const CUSTOMER: CustomerData = {
         province: null,
         zip: "75001",
         country: "France",
+        territoryCode: "FR",
         phoneNumber: null,
       },
       {
@@ -99,6 +101,7 @@ export const CUSTOMER: CustomerData = {
         province: null,
         zip: "69003",
         country: "France",
+        territoryCode: "FR",
         phoneNumber: null,
       },
     ],

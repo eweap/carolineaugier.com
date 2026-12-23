@@ -25,7 +25,9 @@ const { mutateAsync: removeCartLines } = useMutation(
 const toast = useToast();
 const cartStore = useCartStore();
 
-const isCartEmpty = computed(() => props.cart?.totalQuantity === 0);
+const isCartEmpty = computed(
+  () => !props.cart || props.cart.totalQuantity === 0,
+);
 const checkoutLabel = computed(() =>
   cartStore.isCheckoutPending ? "Préparation du paiement…" : "Paiement",
 );
@@ -78,7 +80,6 @@ async function onSubmit() {
 
 <template>
   <form
-    v-if="cart"
     class="space-y-4"
     action="#"
     @submit.prevent="onSubmit"
@@ -96,7 +97,7 @@ async function onSubmit() {
         class="divide-y divide-dashed"
       >
         <CACartItem
-          v-for="cartItem in cart.lines.nodes ?? []"
+          v-for="cartItem in cart?.lines.nodes ?? []"
           :key="cartItem.id"
           :item="cartItem"
           @update-quantity="onUpdateQuantity"
@@ -106,6 +107,7 @@ async function onSubmit() {
 
       <!-- Total -->
       <div
+        v-if="cart"
         class="flex items-center justify-between gap-4 py-8 text-2xl font-semibold"
       >
         <div>Total:</div>

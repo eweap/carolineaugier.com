@@ -1,0 +1,119 @@
+query CustomerProfile {
+  customer {
+    id
+    firstName
+    lastName
+    displayName
+    emailAddress {
+      emailAddress
+    }
+  }
+}
+
+query CustomerOrders($first: Int!) {
+  customer {
+    orders(first: $first, sortKey: PROCESSED_AT, reverse: true) {
+      nodes {
+        id
+        name
+        number
+        processedAt
+        financialStatus
+        fulfillmentStatus
+        totalPrice {
+          amount
+          currencyCode
+        }
+        statusPageUrl
+      }
+    }
+  }
+}
+
+fragment customerAddressFields on CustomerAddress {
+  id
+  firstName
+  lastName
+  company
+  address1
+  address2
+  city
+  province
+  zip
+  country
+  territoryCode
+  phoneNumber
+}
+
+query CustomerAddresses {
+  customer {
+    defaultAddress {
+      ...customerAddressFields
+    }
+    addresses(first: 20) {
+      nodes {
+        ...customerAddressFields
+      }
+    }
+  }
+}
+
+mutation CustomerUpdate($input: CustomerUpdateInput!) {
+  customerUpdate(input: $input) {
+    customer {
+      id
+      firstName
+      lastName
+      displayName
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+
+mutation CustomerAddressCreate(
+  $address: CustomerAddressInput!
+  $defaultAddress: Boolean
+) {
+  customerAddressCreate(address: $address, defaultAddress: $defaultAddress) {
+    customerAddress {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+
+mutation CustomerAddressUpdate(
+  $addressId: ID!
+  $address: CustomerAddressInput
+  $defaultAddress: Boolean
+) {
+  customerAddressUpdate(
+    addressId: $addressId
+    address: $address
+    defaultAddress: $defaultAddress
+  ) {
+    customerAddress {
+      id
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+
+mutation CustomerAddressDelete($addressId: ID!) {
+  customerAddressDelete(addressId: $addressId) {
+    deletedAddressId
+    userErrors {
+      field
+      message
+    }
+  }
+}

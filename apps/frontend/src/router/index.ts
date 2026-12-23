@@ -13,6 +13,8 @@ import Layout from "../components/layout/Layout.vue";
 import { queryClient } from "../query-client";
 import { setupProductViewTransition } from "./view-transition";
 
+const PRODUCT_PRELOAD_TIMEOUT_MS = 250;
+
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior: (_to, _from, savedPosition) => savedPosition ?? { top: 0 },
@@ -79,14 +81,21 @@ export const router = createRouter({
           props: true,
           // The product is loaded before the navigation ends so the page renders with its image
           // already in the DOM, which the view transition needs to morph the thumbnail into it.
+          // The wait is capped so a slow request doesn't make the click look unresponsive:
+          // the page then renders its skeleton and the request continues in the background.
           beforeEnter: async (to) => {
-            try {
-              await queryClient.ensureQueryData(
+            const request = queryClient
+              .ensureQueryData(
                 productsQueries.getProductDetails(String(to.params.handle)),
-              );
-            } catch {
-              // The page displays the error itself.
-            }
+              )
+              .catch(() => undefined); // The page displays the error itself.
+
+            await Promise.race([
+              request,
+              new Promise((resolve) =>
+                setTimeout(resolve, PRODUCT_PRELOAD_TIMEOUT_MS),
+              ),
+            ]);
           },
         },
 

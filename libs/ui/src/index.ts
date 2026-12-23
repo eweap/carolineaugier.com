@@ -28,6 +28,13 @@ export { default as CANavigationMenu } from "./lib/navigation-menu/CANavigationM
 export { default as CAPage } from "./lib/page/CAPage.vue";
 export { default as CAPagination } from "./lib/pagination/CAPagination.vue";
 export { default as CAQuantityPicker } from "./lib/quantity-picker/CAQuantityPicker.vue";
+export {
+  Select as CASelect,
+  SelectContent as CASelectContent,
+  SelectItem as CASelectItem,
+  SelectTrigger as CASelectTrigger,
+  SelectValue as CASelectValue,
+} from "./lib/shadcn/select";
 export { Skeleton as CASkeleton } from "./lib/shadcn/skeleton";
 export * from "./lib/skeleton";
 export { default as CASticker } from "./lib/sticker/CASticker.vue";

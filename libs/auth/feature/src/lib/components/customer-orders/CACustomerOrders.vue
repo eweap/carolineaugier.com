@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useQuery } from "@tanstack/vue-query";
-
 import EmptyOrdersIcon from "~icons/material-symbols/receipt-long-outline";
+
 import { customerQueries } from "@carolineaugier/auth-data-access";
 import { CACard, CAEmptyCard, CASkeleton } from "@carolineaugier/ui";
 
