@@ -10,7 +10,7 @@ defineProps<{
   <div class="flex items-center justify-center">
     <Spinner
       v-if="isLoading"
-      class="size-16 text-neutral-900"
+      class="size-16 text-primary"
     />
 
     <slot v-else />

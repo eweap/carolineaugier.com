@@ -18,6 +18,7 @@ export {
   EmptyTitle as CAEmptyTitle,
 } from "./lib/shadcn/empty";
 export { default as CAEmptyCard } from "./lib/empty-card/CAEmptyCard.vue";
+export { default as CAFieldError } from "./lib/field-error/CAFieldError.vue";
 export { default as CAFooter } from "./lib/footer/CAFooter.vue";
 export { default as CAHtml } from "./lib/html/CAHtml.vue";
 export { default as CAImage } from "./lib/image/CAImage.vue";
@@ -42,5 +43,6 @@ export { default as CASticker } from "./lib/sticker/CASticker.vue";
 export { Textarea as CATextarea } from "./lib/shadcn/textarea";
 export { default as CATitle } from "./lib/title/CATitle.vue";
 export { Toaster as CAToaster, useToast } from "./lib/shadcn/sonner";
+export { default as CAThemeToggle } from "./lib/theme-toggle/CAThemeToggle.vue";
 export { default as CATopbar } from "./lib/topbar/CATopbar.vue";
 export { default as CATooltip } from "./lib/tooltip/CATooltip.vue";

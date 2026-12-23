@@ -1,15 +1,31 @@
 <script setup lang="ts">
 import { type Component } from "vue";
+import { type VariantProps, cva } from "class-variance-authority";
+import { cn } from "cn";
 
-defineProps<{
+const stickerVariants = cva(
+  "flex items-center bg-primary-foreground text-primary px-4 py-2 uppercase",
+  {
+    variants: {
+      size: {
+        default: "text-lg",
+        lg: "text-2xl",
+        xl: "text-4xl",
+      },
+    },
+    defaultVariants: { size: "default" },
+  },
+);
+
+const props = defineProps<{
   icon?: Component | null;
+  size?: VariantProps<typeof stickerVariants>["size"];
+  class?: string;
 }>();
 </script>
 
 <template>
-  <div
-    class="flex items-center bg-primary-foreground text-slate-700 px-4 py-2 text-lg uppercase"
-  >
+  <div :class="cn(stickerVariants({ size: props.size }), props.class)">
     <div class="leading-6"><slot /></div>
 
     <div

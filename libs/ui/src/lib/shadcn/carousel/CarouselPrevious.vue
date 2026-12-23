@@ -1,45 +1,49 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue";
 import { cn } from "cn";
-import ArrowBackIcon from "~icons/material-symbols/chevron-left";
+import ChevronLeftIcon from "~icons/material-symbols/chevron-left";
 
-import { Button } from "../button";
 import type { ButtonVariants } from "../button";
-import { useCarousel } from "./context";
+import { Button } from "../button";
+import type { WithClassAsProps } from "./interface";
+import { useCarousel } from "./useCarousel";
 
 const props = withDefaults(
-  defineProps<{
-    variant?: ButtonVariants["variant"];
-    size?: ButtonVariants["size"];
-    class?: HTMLAttributes["class"];
-  }>(),
+  defineProps<
+    {
+      variant?: ButtonVariants["variant"];
+      size?: ButtonVariants["size"];
+    } & WithClassAsProps
+  >(),
   {
     variant: "outline",
     size: "icon-sm",
   },
 );
 
-const { canScrollPrev, scrollPrev, orientation } = useCarousel();
+const { orientation, canScrollPrev, scrollPrev } = useCarousel();
 </script>
 
 <template>
   <Button
     data-slot="carousel-previous"
-    :variant="variant"
-    :size="size"
     :disabled="!canScrollPrev"
     :class="
       cn(
-        'absolute z-10 bg-background',
+        'absolute z-10 bg-background touch-manipulation',
         orientation === 'horizontal'
           ? 'inset-y-0 left-0 my-auto'
           : 'top-2 left-1/2 -translate-x-1/2 rotate-90',
         props.class,
       )
     "
-    aria-label="Image précédente"
+    :variant="variant"
+    :size="size"
     @click="scrollPrev"
   >
-    <ArrowBackIcon aria-hidden="true" />
+    <slot>
+      <ChevronLeftIcon class="cn-rtl-flip" />
+
+      <span class="sr-only">Image précédente</span>
+    </slot>
   </Button>
 </template>

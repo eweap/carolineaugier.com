@@ -11,7 +11,7 @@ function onChange(event: Event) {
 <template>
   <Input
     type="file"
-    class="px-0 pr-4 py-0 file:mr-3 file:h-full file:bg-primary file:px-3 file:text-sm file:font-semibold file:text-primary-foreground file:uppercase file:hover:bg-primary/90"
+    class="px-0 pr-4 py-0 file:mr-3 file:h-full file:bg-primary file:px-3 file:font-sans file:text-sm file:font-semibold file:text-primary-foreground file:uppercase file:hover:bg-primary/90"
     @change="onChange"
   />
 </template>

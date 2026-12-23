@@ -23,7 +23,7 @@ withDefaults(
   >
     <div
       v-if="prefix || $slots.prefix"
-      class="text-xl text-slate-300 select-none"
+      class="text-xl text-border select-none"
     >
       <slot name="prefix">❖</slot>
     </div>

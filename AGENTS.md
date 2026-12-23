@@ -25,3 +25,4 @@
 # Documentation du projet
 
 - Migration WooCommerce → Shopify (produits, clients, avancement, conventions de travail) : lire [docs/migration/README.md](docs/migration/README.md) avant toute reprise, et mettre à jour les documents quand une décision change. Scripts : `tools/woocommerce-to-shopify/convert-products.ts` (produits), `convert-customers.ts` (clients) et `shared.ts` (code commun).
+- Stories Storybook shadcn (nommage des composants dans les templates) : voir [docs/storybook.md](docs/storybook.md).

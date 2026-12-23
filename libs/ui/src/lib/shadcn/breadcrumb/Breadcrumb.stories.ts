@@ -10,35 +10,38 @@ import {
   BreadcrumbSeparator,
 } from ".";
 
+const components = {
+  ShadcnBreadcrumb: Breadcrumb,
+  ShadcnBreadcrumbEllipsis: BreadcrumbEllipsis,
+  ShadcnBreadcrumbItem: BreadcrumbItem,
+  ShadcnBreadcrumbLink: BreadcrumbLink,
+  ShadcnBreadcrumbList: BreadcrumbList,
+  ShadcnBreadcrumbPage: BreadcrumbPage,
+  ShadcnBreadcrumbSeparator: BreadcrumbSeparator,
+};
+
 const meta: Meta<typeof Breadcrumb> = {
   component: Breadcrumb,
   title: "Shadcn/Breadcrumb",
   render: (args) => ({
-    components: {
-      Breadcrumb,
-      BreadcrumbItem,
-      BreadcrumbLink,
-      BreadcrumbList,
-      BreadcrumbPage,
-      BreadcrumbSeparator,
-    },
+    components,
     setup: () => ({ args }),
     template: /* html */ `
-      <Breadcrumb v-bind="args">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#">Accueil</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#">Boutique</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Produit</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <ShadcnBreadcrumb v-bind="args">
+        <ShadcnBreadcrumbList>
+          <ShadcnBreadcrumbItem>
+            <ShadcnBreadcrumbLink href="#">Accueil</ShadcnBreadcrumbLink>
+          </ShadcnBreadcrumbItem>
+          <ShadcnBreadcrumbSeparator />
+          <ShadcnBreadcrumbItem>
+            <ShadcnBreadcrumbLink href="#">Boutique</ShadcnBreadcrumbLink>
+          </ShadcnBreadcrumbItem>
+          <ShadcnBreadcrumbSeparator />
+          <ShadcnBreadcrumbItem>
+            <ShadcnBreadcrumbPage>Produit</ShadcnBreadcrumbPage>
+          </ShadcnBreadcrumbItem>
+        </ShadcnBreadcrumbList>
+      </ShadcnBreadcrumb>
     `,
   }),
 };
@@ -50,36 +53,28 @@ export const Default: Story = {};
 
 export const WithEllipsis: Story = {
   render: (args) => ({
-    components: {
-      Breadcrumb,
-      BreadcrumbEllipsis,
-      BreadcrumbItem,
-      BreadcrumbLink,
-      BreadcrumbList,
-      BreadcrumbPage,
-      BreadcrumbSeparator,
-    },
+    components,
     setup: () => ({ args }),
     template: /* html */ `
-      <Breadcrumb v-bind="args">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#">Accueil</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbEllipsis />
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink href="#">Boutique</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Produit</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <ShadcnBreadcrumb v-bind="args">
+        <ShadcnBreadcrumbList>
+          <ShadcnBreadcrumbItem>
+            <ShadcnBreadcrumbLink href="#">Accueil</ShadcnBreadcrumbLink>
+          </ShadcnBreadcrumbItem>
+          <ShadcnBreadcrumbSeparator />
+          <ShadcnBreadcrumbItem>
+            <ShadcnBreadcrumbEllipsis />
+          </ShadcnBreadcrumbItem>
+          <ShadcnBreadcrumbSeparator />
+          <ShadcnBreadcrumbItem>
+            <ShadcnBreadcrumbLink href="#">Boutique</ShadcnBreadcrumbLink>
+          </ShadcnBreadcrumbItem>
+          <ShadcnBreadcrumbSeparator />
+          <ShadcnBreadcrumbItem>
+            <ShadcnBreadcrumbPage>Produit</ShadcnBreadcrumbPage>
+          </ShadcnBreadcrumbItem>
+        </ShadcnBreadcrumbList>
+      </ShadcnBreadcrumb>
     `,
   }),
 };

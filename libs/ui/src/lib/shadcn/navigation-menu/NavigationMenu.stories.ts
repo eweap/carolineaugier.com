@@ -14,50 +14,50 @@ const meta: Meta<typeof NavigationMenu> = {
   title: "Shadcn/NavigationMenu",
   render: () => ({
     components: {
-      NavigationMenu,
-      NavigationMenuContent,
-      NavigationMenuItem,
-      NavigationMenuLink,
-      NavigationMenuList,
-      NavigationMenuTrigger,
+      ShadcnNavigationMenu: NavigationMenu,
+      ShadcnNavigationMenuContent: NavigationMenuContent,
+      ShadcnNavigationMenuItem: NavigationMenuItem,
+      ShadcnNavigationMenuLink: NavigationMenuLink,
+      ShadcnNavigationMenuList: NavigationMenuList,
+      ShadcnNavigationMenuTrigger: NavigationMenuTrigger,
     },
     template: /* html */ `
-      <NavigationMenu :viewport="false">
-        <NavigationMenuList>
-          <NavigationMenuItem>
-            <NavigationMenuLink as-child>
+      <ShadcnNavigationMenu :viewport="false">
+        <ShadcnNavigationMenuList>
+          <ShadcnNavigationMenuItem>
+            <ShadcnNavigationMenuLink as-child>
               <a href="#">Accueil</a>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Boutique</NavigationMenuTrigger>
-            <NavigationMenuContent>
+            </ShadcnNavigationMenuLink>
+          </ShadcnNavigationMenuItem>
+          <ShadcnNavigationMenuItem>
+            <ShadcnNavigationMenuTrigger>Boutique</ShadcnNavigationMenuTrigger>
+            <ShadcnNavigationMenuContent>
               <ul class="grid w-48 gap-1">
                 <li>
-                  <NavigationMenuLink as-child
-                    ><a href="#">Bols</a></NavigationMenuLink
+                  <ShadcnNavigationMenuLink as-child
+                    ><a href="#">Bols</a></ShadcnNavigationMenuLink
                   >
                 </li>
                 <li>
-                  <NavigationMenuLink as-child
-                    ><a href="#">Tasses</a></NavigationMenuLink
+                  <ShadcnNavigationMenuLink as-child
+                    ><a href="#">Tasses</a></ShadcnNavigationMenuLink
                   >
                 </li>
                 <li>
-                  <NavigationMenuLink as-child
-                    ><a href="#">Vases</a></NavigationMenuLink
+                  <ShadcnNavigationMenuLink as-child
+                    ><a href="#">Vases</a></ShadcnNavigationMenuLink
                   >
                 </li>
               </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuLink as-child>
+            </ShadcnNavigationMenuContent>
+          </ShadcnNavigationMenuItem>
+          <ShadcnNavigationMenuItem>
+            <ShadcnNavigationMenuLink as-child>
               <a href="#">Contact</a>
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
+            </ShadcnNavigationMenuLink>
+          </ShadcnNavigationMenuItem>
+        </ShadcnNavigationMenuList>
+      </ShadcnNavigationMenu>
     `,
   }),
 };

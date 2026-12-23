@@ -19,7 +19,7 @@ defineProps<{
 </script>
 
 <template>
-  <Breadcrumb>
+  <Breadcrumb class="font-sans">
     <BreadcrumbList>
       <template
         v-for="(item, index) in items"

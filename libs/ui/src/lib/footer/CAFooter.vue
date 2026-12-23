@@ -16,7 +16,7 @@ defineProps<{
   <footer class="p-8 space-y-8">
     <div class="flex justify-center">
       <CANavigationMenu
-        class="text-xs"
+        class="font-sans text-xs"
         :items="items"
       />
     </div>

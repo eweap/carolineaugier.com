@@ -3,6 +3,7 @@ import { toTypedSchema } from "@vee-validate/zod";
 import { useField } from "vee-validate";
 import * as zod from "zod";
 
+import CAFieldError from "../field-error/CAFieldError.vue";
 import {
   NumberField,
   NumberFieldContent,
@@ -51,7 +52,7 @@ const { value, errorMessage } = useField(
 </script>
 
 <template>
-  <div>
+  <div class="space-y-2">
     <NumberField
       v-model="value"
       :min="1"
@@ -67,6 +68,7 @@ const { value, errorMessage } = useField(
           :id="id"
           name="quantity"
           :aria-invalid="invalid || undefined"
+          class="tabular-nums"
           :class="heightClass[size]"
         />
 
@@ -77,6 +79,9 @@ const { value, errorMessage } = useField(
       </NumberFieldContent>
     </NumberField>
 
-    <div class="error-text">{{ errorMessage }}</div>
+    <CAFieldError
+      class="text-center"
+      :message="errorMessage"
+    />
   </div>
 </template>

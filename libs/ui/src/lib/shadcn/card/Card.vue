@@ -19,7 +19,7 @@ const props = withDefaults(
     :data-size="size"
     :class="
       cn(
-        'border-primary bg-background text-card-foreground gap-6 overflow-hidden rounded-none border-2 py-6 text-base has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 group/card flex flex-col',
+        'border-primary bg-card text-card-foreground gap-6 overflow-hidden rounded-none border-2 py-6 text-base has-[>img:first-child]:pt-0 data-[size=sm]:gap-4 data-[size=sm]:py-4 group/card flex flex-col',
         props.class,
       )
     "

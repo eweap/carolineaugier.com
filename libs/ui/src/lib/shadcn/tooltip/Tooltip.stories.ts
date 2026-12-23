@@ -15,24 +15,24 @@ const meta: Meta<typeof TooltipContent> = {
   args: { side: "top" },
   render: (args) => ({
     components: {
-      Button,
-      Tooltip,
-      TooltipContent,
-      TooltipProvider,
-      TooltipTrigger,
+      ShadcnButton: Button,
+      ShadcnTooltip: Tooltip,
+      ShadcnTooltipContent: TooltipContent,
+      ShadcnTooltipProvider: TooltipProvider,
+      ShadcnTooltipTrigger: TooltipTrigger,
     },
     setup() {
       return { args };
     },
     template: /* html */ `
-      <TooltipProvider>
-        <Tooltip :default-open="true">
-          <TooltipTrigger as-child>
-            <button variant="outline">Survoler</button>
-          </TooltipTrigger>
-          <TooltipContent v-bind="args">Ajouter au panier</TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+      <ShadcnTooltipProvider>
+        <ShadcnTooltip :default-open="true">
+          <ShadcnTooltipTrigger as-child>
+            <ShadcnButton variant="outline">Survoler</ShadcnButton>
+          </ShadcnTooltipTrigger>
+          <ShadcnTooltipContent v-bind="args">Ajouter au panier</ShadcnTooltipContent>
+        </ShadcnTooltip>
+      </ShadcnTooltipProvider>
     `,
   }),
 };

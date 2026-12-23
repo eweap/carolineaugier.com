@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue";
 import { cn } from "cn";
 
-import { useCarousel } from "./context";
+import type { WithClassAsProps } from "./interface";
+import { useCarousel } from "./useCarousel";
 
-const props = defineProps<{
-  class?: HTMLAttributes["class"];
-}>();
+defineOptions({
+  inheritAttrs: false,
+});
+
+const props = defineProps<WithClassAsProps>();
 
 const { carouselRef, orientation } = useCarousel();
 </script>
@@ -25,6 +27,7 @@ const { carouselRef, orientation } = useCarousel();
           props.class,
         )
       "
+      v-bind="$attrs"
     >
       <slot />
     </div>

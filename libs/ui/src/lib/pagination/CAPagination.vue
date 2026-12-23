@@ -66,18 +66,21 @@ function updateItemsPerPage(value: unknown) {
     class="flex flex-wrap items-center justify-between gap-4"
   >
     <div class="flex items-center gap-2">
-      <span
-        id="ca-pagination-page-size"
-        class="text-sm"
+      <label
+        id="ca-pagination-page-size-label"
+        class="font-sans text-sm"
+        for="ca-pagination-page-size"
+        >Par page</label
       >
-        Par page
-      </span>
 
       <Select
         :model-value="String(itemsPerPage)"
         @update:model-value="updateItemsPerPage"
       >
-        <SelectTrigger aria-labelledby="ca-pagination-page-size">
+        <SelectTrigger
+          id="ca-pagination-page-size"
+          aria-labelledby="ca-pagination-page-size-label"
+        >
           <SelectValue />
         </SelectTrigger>
 

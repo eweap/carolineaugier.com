@@ -1,4 +1,5 @@
-<script setup lang="ts">
+<script lang="ts" setup>
+import { reactiveOmit } from "@vueuse/core";
 import { cn } from "cn";
 import type { ToasterProps } from "vue-sonner";
 import { Toaster as Sonner } from "vue-sonner";
@@ -10,9 +11,8 @@ import InfoIcon from "~icons/material-symbols/info-outline";
 import Loader2Icon from "~icons/material-symbols/progress-activity";
 import TriangleAlertIcon from "~icons/material-symbols/warning-outline";
 
-const props = withDefaults(defineProps<ToasterProps>(), {
-  position: "bottom-center",
-});
+const props = defineProps<ToasterProps>();
+const delegatedProps = reactiveOmit(props, "class", "toastOptions");
 </script>
 
 <template>
@@ -23,8 +23,20 @@ const props = withDefaults(defineProps<ToasterProps>(), {
       '--normal-text': 'var(--popover-foreground)',
       '--normal-border': 'var(--border)',
       '--border-radius': 'var(--radius)',
+      '--gray2': 'hsl(var(--popover) / 0.9)',
+      '--gray3': 'var(--border)',
+      '--gray4': 'var(--border)',
+      '--gray5': 'var(--border)',
+      '--gray12': 'var(--popover-foreground)',
     }"
-    v-bind="props"
+    :toast-options="
+      props.toastOptions ?? {
+        classes: {
+          toast: 'rounded-2xl',
+        },
+      }
+    "
+    v-bind="delegatedProps"
   >
     <template #success-icon>
       <CircleCheckIcon class="size-4" />
@@ -43,7 +55,9 @@ const props = withDefaults(defineProps<ToasterProps>(), {
     </template>
 
     <template #loading-icon>
-      <Loader2Icon class="size-4 animate-spin" />
+      <div>
+        <Loader2Icon class="size-4 animate-spin" />
+      </div>
     </template>
 
     <template #close-icon>
