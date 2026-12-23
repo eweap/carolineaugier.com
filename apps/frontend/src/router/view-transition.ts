@@ -9,7 +9,10 @@ import "./view-transition.css";
 const IMAGE_WAIT_TIMEOUT_MS = 1500;
 
 function isProductPage(route: RouteLocationNormalized) {
-  return route.name === SHOPIFY_ROUTES.ProductDetails.name;
+  return (
+    route.name === SHOPIFY_ROUTES.ProductDetails.name ||
+    route.name === SHOPIFY_ROUTES.CollectionProductDetails.name
+  );
 }
 
 // Rendering is paused while a view transition waits for the DOM update: only timers and load events progress.

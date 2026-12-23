@@ -2,27 +2,25 @@
 import { RouterLink } from "vue-router";
 
 import { Product } from "@carolineaugier/api-types";
-import { SHOPIFY_ROUTES, getPriceRange } from "@carolineaugier/common";
+import { getPriceRange } from "@carolineaugier/common";
 import { getProductImageTransitionStyle } from "@carolineaugier/products-util";
 import { CAImage } from "@carolineaugier/ui";
 
+import { useProductLocation } from "../../composables/use-product-location";
 import CAProductVariants from "../product-variants/CAProductVariants.vue";
 
 const props = defineProps<{
   product: Product;
 }>();
+
+const getProductLocation = useProductLocation();
 </script>
 
 <template>
   <div class="group grid grid-rows-subgrid row-span-4 gap-y-4">
     <RouterLink
       class="grid grid-rows-subgrid row-span-3 gap-y-4"
-      :to="{
-        name: SHOPIFY_ROUTES.ProductDetails.name,
-        params: {
-          handle: product.handle,
-        },
-      }"
+      :to="getProductLocation(product.handle)"
       :title="product.title"
     >
       <!-- Image -->

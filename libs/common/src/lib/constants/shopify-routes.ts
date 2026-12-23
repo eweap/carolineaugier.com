@@ -34,9 +34,17 @@ export const SHOPIFY_ROUTES = {
   },
 
   // Collections
+  Collections: {
+    name: "collections",
+    path: "/collections",
+  },
   CollectionDetails: {
     name: "collection-details",
     path: "/collections/:handle",
+  },
+  CollectionProductDetails: {
+    name: "collection-product-details",
+    path: "/collections/:collection/products/:handle",
   },
 
   // Products

@@ -9,8 +9,15 @@ import {
   productsQueries,
   useProductVariants,
 } from "@carolineaugier/products";
-import { CAHtml, CALazySection, CASticker, CATitle } from "@carolineaugier/ui";
+import {
+  CABreadcrumb,
+  CAHtml,
+  CALazySection,
+  CASticker,
+  CATitle,
+} from "@carolineaugier/ui";
 
+import { useBreadcrumb } from "../../router/breadcrumb";
 import ProductDetailsSkeleton from "./ProductDetailsSkeleton.vue";
 
 const props = defineProps<{
@@ -26,6 +33,8 @@ const { addToCartErrorMessage, isAddToCartPending } = storeToRefs(cartStore);
 
 const { selectedVariantId, selectedVariant, hasMultipleVariants } =
   useProductVariants(productDetails);
+
+const breadcrumbItems = useBreadcrumb();
 
 async function onAddToCart(quantity: number) {
   if (!selectedVariantId.value) {
@@ -45,7 +54,9 @@ async function onAddToCart(quantity: number) {
         v-if="productDetails"
         class="space-y-4"
       >
-        <section class="max-w-7xl mx-auto">
+        <section class="max-w-7xl mx-auto space-y-8">
+          <CABreadcrumb :items="breadcrumbItems" />
+
           <div class="grid md:grid-cols-2 gap-16">
             <CAProductGallery
               :product="productDetails"

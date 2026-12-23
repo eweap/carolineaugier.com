@@ -2,12 +2,13 @@
 import { RouterLink } from "vue-router";
 
 import { Product } from "@carolineaugier/api-types";
-import { SHOPIFY_ROUTES } from "@carolineaugier/common";
 import {
   type ProductVariant,
   getVariantColor,
 } from "@carolineaugier/products-util";
 import { CATooltip } from "@carolineaugier/ui";
+
+import { useProductLocation } from "../../composables/use-product-location";
 
 const props = defineProps<{
   product: Product;
@@ -16,6 +17,7 @@ const props = defineProps<{
 }>();
 
 const model = defineModel<string>();
+const getProductLocation = useProductLocation();
 
 function getVariantStyle(variant: ProductVariant) {
   const color = getVariantColor(variant);
@@ -27,10 +29,7 @@ function getVariantStyle(variant: ProductVariant) {
 
 function getVariantLocation(variantId: string) {
   return {
-    name: SHOPIFY_ROUTES.ProductDetails.name,
-    params: {
-      handle: props.product.handle,
-    },
+    ...getProductLocation(props.product.handle),
     // Numeric part of the Shopify GID, e.g. "49302602023171"
     query: {
       variant: variantId.split("/").pop(),

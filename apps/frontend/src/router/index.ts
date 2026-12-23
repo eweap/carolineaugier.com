@@ -7,13 +7,10 @@ import {
   useAuthStore,
 } from "@carolineaugier/auth";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
-import { productsQueries } from "@carolineaugier/products";
 
 import Layout from "../components/layout/Layout.vue";
-import { queryClient } from "../query-client";
+import { productDetailsRoute } from "./product-details-route";
 import { setupProductViewTransition } from "./view-transition";
-
-const PRODUCT_PRELOAD_TIMEOUT_MS = 250;
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -60,14 +57,6 @@ export const router = createRouter({
           meta: { requiresAuth: true },
         },
 
-        // Collections
-        {
-          path: SHOPIFY_ROUTES.CollectionDetails.path,
-          name: SHOPIFY_ROUTES.CollectionDetails.name,
-          component: () => import("../views/collections/CollectionDetails.vue"),
-          props: true,
-        },
-
         // Products
         {
           path: SHOPIFY_ROUTES.Products.path,
@@ -77,26 +66,25 @@ export const router = createRouter({
         {
           path: SHOPIFY_ROUTES.ProductDetails.path,
           name: SHOPIFY_ROUTES.ProductDetails.name,
-          component: () => import("../views/products/ProductDetails.vue"),
-          props: true,
-          // The product is loaded before the navigation ends so the page renders with its image
-          // already in the DOM, which the view transition needs to morph the thumbnail into it.
-          // The wait is capped so a slow request doesn't make the click look unresponsive:
-          // the page then renders its skeleton and the request continues in the background.
-          beforeEnter: async (to) => {
-            const request = queryClient
-              .ensureQueryData(
-                productsQueries.getProductDetails(String(to.params.handle)),
-              )
-              .catch(() => undefined); // The page displays the error itself.
+          ...productDetailsRoute,
+        },
 
-            await Promise.race([
-              request,
-              new Promise((resolve) =>
-                setTimeout(resolve, PRODUCT_PRELOAD_TIMEOUT_MS),
-              ),
-            ]);
-          },
+        // Collections
+        {
+          path: SHOPIFY_ROUTES.Collections.path,
+          name: SHOPIFY_ROUTES.Collections.name,
+          component: () => import("../views/collections/Collections.vue"),
+        },
+        {
+          path: SHOPIFY_ROUTES.CollectionDetails.path,
+          name: SHOPIFY_ROUTES.CollectionDetails.name,
+          component: () => import("../views/collections/CollectionDetails.vue"),
+          props: true,
+        },
+        {
+          path: SHOPIFY_ROUTES.CollectionProductDetails.path,
+          name: SHOPIFY_ROUTES.CollectionProductDetails.name,
+          ...productDetailsRoute,
         },
 
         // Cart

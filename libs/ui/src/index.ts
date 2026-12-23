@@ -1,4 +1,5 @@
 export { Badge as CABadge } from "./lib/shadcn/badge";
+export { default as CABreadcrumb } from "./lib/breadcrumb/CABreadcrumb.vue";
 export { default as CAButton } from "./lib/button/CAButton.vue";
 export { default as CACard } from "./lib/card/CACard.vue";
 export {
