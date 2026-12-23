@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@carolineaugier/cart-types": "workspace:*",
+    "@carolineaugier/cart-util": "workspace:*",
     "@carolineaugier/common": "workspace:*",
     "@carolineaugier/products-ui": "workspace:*",
     "@carolineaugier/ui": "workspace:*"

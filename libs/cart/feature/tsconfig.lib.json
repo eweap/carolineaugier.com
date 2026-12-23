@@ -61,6 +61,9 @@
     },
     {
       "path": "../../common/tsconfig.lib.json"
+    },
+    {
+      "path": "../../testing/tsconfig.lib.json"
     }
   ]
 }

@@ -6,6 +6,7 @@ import {
   CartBuyerIdentityUpdateDocument,
   CreateCartDocument,
   RemoveCartLinesDocument,
+  UpdateCartDiscountCodesDocument,
   UpdateCartLinesDocument,
   client,
 } from "@carolineaugier/api-data-access";
@@ -197,6 +198,48 @@ export const cartMutations = {
 
         if (!payload?.cart) {
           throw new Error("Fail to remove cart line");
+        }
+
+        return payload.cart;
+      },
+      onSuccess: async () => {
+        await queryClient.invalidateQueries({
+          queryKey: cartQueryKey.all,
+        });
+      },
+    };
+  },
+  updateCartDiscountCodes: () => {
+    const queryClient = useQueryClient();
+
+    return {
+      meta: { errorToast: false },
+      mutationFn: async ({
+        cartId,
+        discountCodes,
+      }: {
+        cartId: string;
+        discountCodes: string[];
+      }): Promise<Cart> => {
+        const { data } =
+          await client.request<Operations.UpdateCartDiscountCodesMutation>(
+            print(UpdateCartDiscountCodesDocument),
+            {
+              variables: {
+                cartId,
+                discountCodes,
+              },
+            },
+          );
+
+        const payload = data?.cartDiscountCodesUpdate;
+
+        if (payload?.userErrors.length) {
+          throw getCartMutationError(payload.userErrors);
+        }
+
+        if (!payload?.cart) {
+          throw new Error("Fail to update cart discount codes");
         }
 
         return payload.cart;

@@ -19,6 +19,7 @@ vi.mock("@carolineaugier/cart-data-access", () => ({
   cartMutations: {
     updateCartLines: () => ({}),
     removeCartLines: () => ({}),
+    updateCartDiscountCodes: () => ({}),
   },
 }));
 
@@ -27,6 +28,7 @@ function createCart(totalQuantity: number) {
     id: "gid://shopify/Cart/1",
     totalQuantity,
     lines: { nodes: [] },
+    discountCodes: [],
     cost: { totalAmount: { amount: "0.0", currencyCode: "EUR" } },
   } as unknown as Cart;
 }
@@ -50,14 +52,16 @@ describe("CACart", () => {
     const wrapper = mountCart(createCart(0));
 
     expect(wrapper.text()).toContain("Votre panier est vide.");
-    expect(wrapper.get("form button").attributes("disabled")).toBeDefined();
+    expect(
+      wrapper.get("form > div.justify-end button").attributes("disabled"),
+    ).toBeDefined();
   });
 
   it("désactive le bouton pendant la préparation du paiement", () => {
     cartStoreMock.isCheckoutPending = true;
     const wrapper = mountCart(createCart(2));
 
-    const button = wrapper.get("form button");
+    const button = wrapper.get("form > div.justify-end button");
     expect(button.text()).toBe("Préparation du paiement…");
     expect(button.attributes("disabled")).toBeDefined();
   });

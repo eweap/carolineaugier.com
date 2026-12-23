@@ -8,9 +8,16 @@ import { cartMutations } from "@carolineaugier/cart-data-access";
 import type { Cart } from "@carolineaugier/cart-types";
 import { CACartItem } from "@carolineaugier/cart-ui";
 import { getPrice } from "@carolineaugier/common";
-import { CAButton, CAEmptyCard, useToast } from "@carolineaugier/ui";
+import {
+  CAButton,
+  CACard,
+  CAEmptyCard,
+  CASticker,
+  useToast,
+} from "@carolineaugier/ui";
 
 import { useCartStore } from "../../store/cart.store";
+import CACartDiscount from "../cart-discount/CACartDiscount.vue";
 
 const props = defineProps<{
   cart?: Cart | null;
@@ -24,6 +31,10 @@ const { mutateAsync: removeCartLines } = useMutation(
 );
 const toast = useToast();
 const cartStore = useCartStore();
+
+const hasAppliedDiscount = computed(
+  () => props.cart?.discountCodes.some(({ applicable }) => applicable) ?? false,
+);
 
 const isCartEmpty = computed(
   () => !props.cart || props.cart.totalQuantity === 0,
@@ -85,12 +96,16 @@ async function onSubmit() {
     @submit.prevent="onSubmit"
   >
     <div class="divide-y">
-      <CAEmptyCard
+      <CACard
         v-if="isCartEmpty"
-        class="min-h-48 xl:min-h-96"
-        :icon="EmptyCartIcon"
-        title="Votre panier est vide"
-      />
+        class="grid place-items-center"
+      >
+        <CAEmptyCard
+          class="min-h-48 xl:min-h-96"
+          :icon="EmptyCartIcon"
+          title="Votre panier est vide"
+        />
+      </CACard>
 
       <div
         v-else
@@ -105,15 +120,37 @@ async function onSubmit() {
         />
       </div>
 
-      <!-- Total -->
       <div
         v-if="cart"
-        class="flex items-center justify-between gap-4 py-8 text-2xl font-semibold"
+        class="flex justify-between py-4"
       >
-        <div>Total:</div>
+        <!-- Discount -->
+        <CACartDiscount :cart="cart" />
 
+        <!-- Total -->
         <div>
-          {{ getPrice(cart.cost.totalAmount) }}
+          <!-- Sub-total -->
+          <div
+            v-if="hasAppliedDiscount"
+            class="flex items-center justify-end gap-4 text-lg"
+          >
+            <div>Sous-total:</div>
+
+            <div class="tabular-nums">
+              {{ getPrice(cart.cost.subtotalAmount) }}
+            </div>
+          </div>
+
+          <!-- Total -->
+          <div
+            class="flex items-center justify-end gap-4 py-8 text-2xl font-semibold"
+          >
+            <div>Total:</div>
+
+            <CASticker size="lg">
+              {{ getPrice(cart.cost.totalAmount) }}
+            </CASticker>
+          </div>
         </div>
       </div>
     </div>

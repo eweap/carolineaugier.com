@@ -3,9 +3,16 @@ fragment cartFields on Cart {
   checkoutUrl
   totalQuantity
   cost {
+    subtotalAmount {
+      ...moneyV2Fields
+    }
     totalAmount {
       ...moneyV2Fields
     }
+  }
+  discountCodes {
+    code
+    applicable
   }
   lines(first: 100) {
     nodes {
@@ -18,6 +25,16 @@ fragment cartFields on Cart {
       }
       merchandise {
         ... on ProductVariant {
+          id
+          title
+          image {
+            url
+            altText
+          }
+          selectedOptions {
+            name
+            value
+          }
           product {
             ...productFields
           }
@@ -71,6 +88,18 @@ mutation updateCartLines($cartId: ID!, $lines: [CartLineUpdateInput!]!) {
 
 mutation removeCartLines($cartId: ID!, $lineIds: [ID!]!) {
   cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
+    cart {
+      ...cartFields
+    }
+    userErrors {
+      field
+      message
+    }
+  }
+}
+
+mutation updateCartDiscountCodes($cartId: ID!, $discountCodes: [String!]!) {
+  cartDiscountCodesUpdate(cartId: $cartId, discountCodes: $discountCodes) {
     cart {
       ...cartFields
     }

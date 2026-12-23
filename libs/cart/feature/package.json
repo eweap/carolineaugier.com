@@ -25,5 +25,8 @@
     "@carolineaugier/cart-types": "workspace:*",
     "@carolineaugier/cart-util": "workspace:*",
     "@carolineaugier/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@carolineaugier/testing": "workspace:*"
   }
 }

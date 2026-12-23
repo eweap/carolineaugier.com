@@ -33,10 +33,9 @@ function onSubmit() {
   >
     <label
       for="quantity"
-      class="col-span-2 uppercase font-medium text-sm cursor-pointer"
+      class="col-span-2 font-sans uppercase font-medium text-sm cursor-pointer"
+      >Quantité :</label
     >
-      <span>Quantité :</span>
-    </label>
 
     <CAQuantityPicker
       id="quantity"
