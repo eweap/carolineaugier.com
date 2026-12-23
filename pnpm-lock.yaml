@@ -577,6 +577,10 @@ importers:
       '@carolineaugier/ui':
         specifier: workspace:*
         version: link:../../ui
+    devDependencies:
+      '@carolineaugier/testing':
+        specifier: workspace:*
+        version: link:../../testing
 
   libs/cart/types:
     dependencies:
@@ -589,6 +593,9 @@ importers:
       '@carolineaugier/cart-types':
         specifier: workspace:*
         version: link:../types
+      '@carolineaugier/cart-util':
+        specifier: workspace:*
+        version: link:../util
       '@carolineaugier/common':
         specifier: workspace:*
         version: link:../../common
@@ -603,7 +610,11 @@ importers:
         specifier: workspace:*
         version: link:../../testing
 
-  libs/cart/util: {}
+  libs/cart/util:
+    dependencies:
+      '@carolineaugier/cart-types':
+        specifier: workspace:*
+        version: link:../types
 
   libs/common:
     dependencies:

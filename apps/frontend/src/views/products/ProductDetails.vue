@@ -11,6 +11,7 @@ import {
 } from "@carolineaugier/products";
 import {
   CABreadcrumb,
+  CAFieldError,
   CAHtml,
   CALazySection,
   CASticker,
@@ -111,12 +112,7 @@ async function onAddToCart(quantity: number) {
                   @submit="onAddToCart"
                 />
 
-                <p
-                  v-if="addToCartErrorMessage"
-                  class="text-sm text-red-600"
-                >
-                  {{ addToCartErrorMessage }}
-                </p>
+                <CAFieldError :message="addToCartErrorMessage" />
               </div>
             </div>
           </div>

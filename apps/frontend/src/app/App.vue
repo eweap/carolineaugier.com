@@ -9,5 +9,8 @@ useDark({ initialValue: "light" });
 <template>
   <router-view />
 
-  <CAToaster rich-colors />
+  <CAToaster
+    position="bottom-center"
+    rich-colors
+  />
 </template>

@@ -6,7 +6,7 @@ import { menusQueries, shopDetailsQueries } from "@carolineaugier/api";
 import { CAAuthLoginButton } from "@carolineaugier/auth";
 import { CACartIcon, useCartStore } from "@carolineaugier/cart";
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
-import { CAFooter, CATopbar } from "@carolineaugier/ui";
+import { CAFooter, CAThemeToggle, CATopbar } from "@carolineaugier/ui";
 
 const { data: mainMenu } = useQuery(menusQueries.getMenu("main-menu"));
 const { data: footerMenu } = useQuery(menusQueries.getMenu("footer"));
@@ -25,8 +25,10 @@ const { cart } = storeToRefs(cartStore);
         :items="mainMenu?.items"
       >
         <template #actions>
-          <div class="flex items-center gap-8">
+          <div class="flex items-center gap-4">
             <CAAuthLoginButton />
+
+            <CAThemeToggle />
 
             <CACartIcon
               :to="{ name: SHOPIFY_ROUTES.Cart.name }"

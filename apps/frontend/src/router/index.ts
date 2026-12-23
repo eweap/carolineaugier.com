@@ -9,8 +9,8 @@ import {
 import { SHOPIFY_ROUTES } from "@carolineaugier/common";
 
 import Layout from "../components/layout/Layout.vue";
-import { useCollectionBreadcrumb } from "./use-collection-breadcrumb";
 import { productDetailsRoute } from "./product-details-route";
+import { useCollectionBreadcrumb } from "./use-collection-breadcrumb";
 import { setupProductViewTransition } from "./view-transition";
 
 export const router = createRouter({

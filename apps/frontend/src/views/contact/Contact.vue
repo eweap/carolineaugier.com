@@ -10,6 +10,7 @@ import { pagesQueries, useContact } from "@carolineaugier/api";
 import { SHOPIFY_HANDLES, getMediaImage } from "@carolineaugier/common";
 import {
   CAButton,
+  CAFieldError,
   CAHtml,
   CAInput,
   CASkeleton,
@@ -121,13 +122,7 @@ const onSubmit = handleSubmit(async (values) => {
                   :aria-invalid="!!errors.name"
                 />
 
-                <p
-                  v-if="errors.name"
-                  class="text-sm text-destructive"
-                  role="alert"
-                >
-                  {{ errors.name }}
-                </p>
+                <CAFieldError :message="errors.name" />
               </div>
 
               <!-- Phone -->
@@ -156,13 +151,7 @@ const onSubmit = handleSubmit(async (values) => {
                   :aria-invalid="!!errors.email"
                 />
 
-                <p
-                  v-if="errors.email"
-                  class="text-sm text-destructive"
-                  role="alert"
-                >
-                  {{ errors.email }}
-                </p>
+                <CAFieldError :message="errors.email" />
               </div>
 
               <!-- Message -->
@@ -176,13 +165,7 @@ const onSubmit = handleSubmit(async (values) => {
                   :aria-invalid="!!errors.body"
                 />
 
-                <p
-                  v-if="errors.body"
-                  class="text-sm text-destructive"
-                  role="alert"
-                >
-                  {{ errors.body }}
-                </p>
+                <CAFieldError :message="errors.body" />
               </div>
 
               <CAButton
@@ -203,13 +186,11 @@ const onSubmit = handleSubmit(async (values) => {
                 Merci pour votre message, nous vous répondrons dès que possible.
               </p>
 
-              <p
+              <CAFieldError
                 v-if="isError"
-                class="col-span-2 text-center text-destructive"
-                role="alert"
-              >
-                Une erreur est survenue lors de l'envoi. Veuillez réessayer.
-              </p>
+                class="col-span-2 text-center"
+                message="Une erreur est survenue lors de l'envoi. Veuillez réessayer."
+              />
             </form>
           </div>
         </section>
