@@ -45,7 +45,7 @@ defineProps<{
             },
           }"
         >
-          <figure class="relative bg-white size-full">
+          <figure class="relative bg-muted size-full">
             <CAImage
               class="aspect-square"
               :src="collection.image?.url"

@@ -23,7 +23,7 @@ function getVariantStyle(variant: ProductVariant) {
   const color = getVariantColor(variant);
 
   return color
-    ? { backgroundColor: color, "--tw-ring-color": color }
+    ? { backgroundColor: color, "--variant-color": color }
     : undefined;
 }
 
@@ -45,27 +45,27 @@ function getVariantLocation(variantId: string) {
       asLink ? 'justify-center' : 'justify-start',
     ]"
   >
-    <template
+    <CATooltip
       v-for="variant in product.variants.edges"
       :key="variant.node.id"
+      :content="variant.node.title"
     >
-      <CATooltip :content="variant.node.title">
-        <component
-          :is="asLink ? RouterLink : 'button'"
-          class="shadow-lg hover:shadow block size-6 rounded-full border border-transparent bg-neutral-200 hover:bg-neutral-400 hover:scale-115 cursor-pointer transition-all duration-100"
-          :class="{
-            'ring-2 ring-offset-2': !asLink && model === variant.node.id,
-            'bg-neutral-600 ring-neutral-600':
-              !asLink &&
-              model === variant.node.id &&
-              !getVariantColor(variant.node),
-          }"
-          :style="getVariantStyle(variant.node)"
-          :type="asLink ? undefined : 'button'"
-          :to="asLink ? getVariantLocation(variant.node.id) : undefined"
-          @click="!asLink && (model = variant.node.id)"
-        />
-      </CATooltip>
-    </template>
+      <component
+        :is="asLink ? RouterLink : 'button'"
+        class="relative after:content-[''] after:absolute after:-inset-[5px] after:rounded-full after:border-2 after:border-(--variant-color) after:opacity-0 after:scale-75 after:transition-all after:duration-100 shadow-lg hover:shadow block size-6 rounded-full border border-transparent bg-border hover:bg-muted-foreground/40 hover:scale-115 cursor-pointer transition-all duration-100"
+        :class="{
+          'after:opacity-100 after:scale-100':
+            !asLink && model === variant.node.id,
+          'bg-muted-foreground [--variant-color:var(--color-muted-foreground)]':
+            !asLink &&
+            model === variant.node.id &&
+            !getVariantColor(variant.node),
+        }"
+        :style="getVariantStyle(variant.node)"
+        :type="asLink ? undefined : 'button'"
+        :to="asLink ? getVariantLocation(variant.node.id) : undefined"
+        @click="!asLink && (model = variant.node.id)"
+      />
+    </CATooltip>
   </div>
 </template>
