@@ -23,7 +23,12 @@ export const collectionsQueries = {
             print(GetCollectionsListDocument),
           );
 
-        return data?.collections?.edges.map((edge) => edge.node) ?? [];
+        // The Storefront API cannot filter collections by metafield
+        return (
+          data?.collections?.edges
+            .map((edge) => edge.node)
+            .filter((collection) => collection.showcase?.value === "true") ?? []
+        );
       },
     }),
 

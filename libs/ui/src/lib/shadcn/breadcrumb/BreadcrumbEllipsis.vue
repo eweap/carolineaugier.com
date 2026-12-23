@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
-import MoreHorizontal from "~icons/material-symbols/more-horiz";
 import { cn } from "cn";
+import MoreHorizontal from "~icons/material-symbols/more-horiz";
 
 const props = defineProps<{
   class?: HTMLAttributes["class"];

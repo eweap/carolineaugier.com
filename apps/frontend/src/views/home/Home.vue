@@ -32,11 +32,7 @@ const { data: featuredCollection, isLoading } = useQuery(
       <section class="max-w-7xl mx-auto">
         <CACollectionsList
           :is-loading="isCollectionsLoading"
-          :collections="
-            collections?.filter(
-              (c) => c.handle !== SHOPIFY_HANDLES.collections.featured,
-            )
-          "
+          :collections="collections"
         />
       </section>
     </CALazySection>

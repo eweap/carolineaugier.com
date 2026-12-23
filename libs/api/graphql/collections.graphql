@@ -2,7 +2,10 @@ fragment collectionFields on Collection {
   id
   handle
   title
-  description
+  descriptionHtml
+  showcase: metafield(namespace: "custom", key: "showcase") {
+    value
+  }
   image {
     url
     altText

@@ -7,7 +7,8 @@ export function createCollectionMock(name = "collection") {
     id: `gid://shopify/Collection/${name}`,
     handle: name,
     title: name,
-    description: `Description of ${name}`,
+    descriptionHtml: `<p>Description of ${name}</p>`,
+    showcase: { value: "true" },
     image: {
       url: `https://placehold.co/400x600?text=${name}`,
       altText: `${name} Image`,

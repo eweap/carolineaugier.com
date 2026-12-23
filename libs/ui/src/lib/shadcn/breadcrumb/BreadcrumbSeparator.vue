@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue";
-import ChevronRight from "~icons/material-symbols/chevron-right";
 import { cn } from "cn";
+import ChevronRight from "~icons/material-symbols/chevron-right";
 
 const props = defineProps<{
   class?: HTMLAttributes["class"];

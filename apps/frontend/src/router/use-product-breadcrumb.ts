@@ -14,7 +14,9 @@ export function useProductBreadcrumb(route: RouteLocationNormalizedLoaded) {
   const router = useRouter();
 
   function collectionHandle() {
-    return route.params.collection ? String(route.params.collection) : undefined;
+    return route.params.collection
+      ? String(route.params.collection)
+      : undefined;
   }
 
   const { data: product } = useQuery(
@@ -33,8 +35,14 @@ export function useProductBreadcrumb(route: RouteLocationNormalizedLoaded) {
       return [{ label: "Boutique", to: SHOPIFY_ROUTES.Products.path }];
     }
 
+    const collectionsLink = {
+      label: "Collections",
+      to: SHOPIFY_ROUTES.Collections.path,
+    };
+
     return collection.value
       ? [
+          collectionsLink,
           {
             label: collection.value.title,
             to: router.resolve({
@@ -43,7 +51,7 @@ export function useProductBreadcrumb(route: RouteLocationNormalizedLoaded) {
             }).path,
           },
         ]
-      : [];
+      : [collectionsLink];
   }
 
   return () => [
