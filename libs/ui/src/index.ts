@@ -34,3 +34,4 @@ export { Textarea as CATextarea } from "./lib/shadcn/textarea";
 export { default as CATitle } from "./lib/title/CATitle.vue";
 export { Toaster as CAToaster, useToast } from "./lib/shadcn/sonner";
 export { default as CATopbar } from "./lib/topbar/CATopbar.vue";
+export { default as CATooltip } from "./lib/tooltip/CATooltip.vue";

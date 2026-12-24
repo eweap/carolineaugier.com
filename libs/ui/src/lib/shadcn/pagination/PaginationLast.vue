@@ -1,23 +1,28 @@
 <script setup lang="ts">
-import type { PaginationLastProps } from 'reka-ui'
+import type { HTMLAttributes } from "vue";
+import { reactiveOmit } from "@vueuse/core";
+import { cn } from "cn";
+import type { PaginationLastProps } from "reka-ui";
+import { PaginationLast, useForwardProps } from "reka-ui";
+import ChevronsRightIcon from "~icons/lucide/chevrons-right";
 
-import type { HTMLAttributes } from 'vue'
-import type { ButtonVariants } from '../button'
-import ChevronsRightIcon from '~icons/lucide/chevrons-right'
-import { reactiveOmit } from '@vueuse/core'
-import { cn } from 'cn'
-import { PaginationLast, useForwardProps } from 'reka-ui'
-import { buttonVariants } from '../button'
+import type { ButtonVariants } from "../button";
+import { buttonVariants } from "../button";
 
-const props = withDefaults(defineProps<PaginationLastProps & {
-  size?: ButtonVariants['size']
-  class?: HTMLAttributes['class']
-}>(), {
-  size: 'icon',
-})
+const props = withDefaults(
+  defineProps<
+    PaginationLastProps & {
+      size?: ButtonVariants["size"];
+      class?: HTMLAttributes["class"];
+    }
+  >(),
+  {
+    size: "icon",
+  },
+);
 
-const delegatedProps = reactiveOmit(props, 'class', 'size')
-const forwarded = useForwardProps(delegatedProps)
+const delegatedProps = reactiveOmit(props, "class", "size");
+const forwarded = useForwardProps(delegatedProps);
 </script>
 
 <template>

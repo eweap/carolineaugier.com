@@ -42,7 +42,7 @@ const buttonSizeClass = {
 
 const { value, errorMessage } = useField(
   "quantity",
-  toTypedSchema(zod.number("Invalid").min(1, { message: "Minimum is 1" })),
+  toTypedSchema(zod.number("Invalide").min(1, { message: "Minimum is 1" })),
   {
     initialValue: props.modelValue,
     syncVModel: true,

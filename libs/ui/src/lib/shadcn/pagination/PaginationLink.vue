@@ -1,18 +1,22 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from 'vue'
-import type { ButtonVariants } from '../button'
-import { cn } from 'cn'
-import { buttonVariants } from '../button'
+import type { HTMLAttributes } from "vue";
+import { cn } from "cn";
 
-const props = withDefaults(defineProps<{
-  href?: string
-  size?: ButtonVariants['size']
-  isActive?: boolean
-  class?: HTMLAttributes['class']
-}>(), {
-  size: 'icon',
-  isActive: false,
-})
+import type { ButtonVariants } from "../button";
+import { buttonVariants } from "../button";
+
+const props = withDefaults(
+  defineProps<{
+    href?: string;
+    size?: ButtonVariants["size"];
+    isActive?: boolean;
+    class?: HTMLAttributes["class"];
+  }>(),
+  {
+    size: "icon",
+    isActive: false,
+  },
+);
 </script>
 
 <template>
@@ -21,14 +25,16 @@ const props = withDefaults(defineProps<{
     data-slot="pagination-link"
     :data-active="isActive ? '' : undefined"
     :aria-current="isActive ? 'page' : undefined"
-    :class="cn(
-      buttonVariants({
-        variant: isActive ? 'outline' : 'ghost',
-        size,
-      }),
-      '',
-      props.class,
-    )"
+    :class="
+      cn(
+        buttonVariants({
+          variant: isActive ? 'outline' : 'ghost',
+          size,
+        }),
+        '',
+        props.class,
+      )
+    "
   >
     <slot />
   </a>

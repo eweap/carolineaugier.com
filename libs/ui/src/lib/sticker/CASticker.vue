@@ -8,17 +8,17 @@ defineProps<{
 
 <template>
   <div
-    class="flex items-center gap-2 bg-primary-foreground text-primary px-4 py-2 text-lg uppercase"
+    class="flex items-center bg-primary-foreground text-primary px-4 py-2 text-lg uppercase"
   >
     <div class="leading-6"><slot /></div>
 
     <div
       v-if="icon"
-      class="hidden group-hover:block"
+      class="ml-0 max-w-0 -translate-x-2 overflow-hidden opacity-0 transition-all duration-150 ease-out group-hover:ml-2 group-hover:max-w-4 group-hover:translate-x-0 group-hover:opacity-100"
     >
       <component
         :is="icon"
-        class="size-6"
+        class="size-4"
       />
     </div>
   </div>

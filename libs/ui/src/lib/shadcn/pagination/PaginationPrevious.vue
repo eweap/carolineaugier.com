@@ -1,23 +1,28 @@
 <script setup lang="ts">
-import type { PaginationPrevProps } from 'reka-ui'
+import type { HTMLAttributes } from "vue";
+import { reactiveOmit } from "@vueuse/core";
+import { cn } from "cn";
+import type { PaginationPrevProps } from "reka-ui";
+import { PaginationPrev, useForwardProps } from "reka-ui";
+import ChevronLeftIcon from "~icons/lucide/chevron-left";
 
-import type { HTMLAttributes } from 'vue'
-import type { ButtonVariants } from '../button'
-import ChevronLeftIcon from '~icons/lucide/chevron-left'
-import { reactiveOmit } from '@vueuse/core'
-import { cn } from 'cn'
-import { PaginationPrev, useForwardProps } from 'reka-ui'
-import { buttonVariants } from '../button'
+import type { ButtonVariants } from "../button";
+import { buttonVariants } from "../button";
 
-const props = withDefaults(defineProps<PaginationPrevProps & {
-  size?: ButtonVariants['size']
-  class?: HTMLAttributes['class']
-}>(), {
-  size: 'default',
-})
+const props = withDefaults(
+  defineProps<
+    PaginationPrevProps & {
+      size?: ButtonVariants["size"];
+      class?: HTMLAttributes["class"];
+    }
+  >(),
+  {
+    size: "default",
+  },
+);
 
-const delegatedProps = reactiveOmit(props, 'class', 'size')
-const forwarded = useForwardProps(delegatedProps)
+const delegatedProps = reactiveOmit(props, "class", "size");
+const forwarded = useForwardProps(delegatedProps);
 </script>
 
 <template>
@@ -28,8 +33,9 @@ const forwarded = useForwardProps(delegatedProps)
   >
     <slot>
       <ChevronLeftIcon
-data-icon="inline-start"
-class="cn-rtl-flip" />
+        data-icon="inline-start"
+        class="cn-rtl-flip"
+      />
 
       <span>Précédent</span>
     </slot>

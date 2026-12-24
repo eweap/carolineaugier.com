@@ -135,6 +135,5 @@ function updateItemsPerPage(value: unknown) {
         </PaginationLast>
       </PaginationContent>
     </Pagination>
-
   </div>
 </template>

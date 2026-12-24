@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ImgHTMLAttributes, ref, watch } from "vue";
-import Skeleton from "../shadcn/skeleton/Skeleton.vue";
 import BrokenImageIcon from "~icons/material-symbols/broken-image-outline";
+
+import Skeleton from "../shadcn/skeleton/Skeleton.vue";
 
 const props = withDefaults(
   defineProps<{
@@ -40,7 +41,7 @@ watch(
 
     <img
       v-if="src"
-      class="size-full object-cover transition-[transform,opacity] duration-700"
+      class="size-full object-cover transition-all duration-700"
       :class="{
         'group-hover:scale-105': animate,
         'opacity-0': !loaded,

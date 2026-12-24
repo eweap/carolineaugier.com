@@ -1,33 +1,42 @@
 <script setup lang="ts">
-import type { PaginationListItemProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
-import type { ButtonVariants } from '../button'
-import { reactiveOmit } from '@vueuse/core'
-import { cn } from 'cn'
-import { PaginationListItem } from 'reka-ui'
-import { buttonVariants } from '../button'
+import type { HTMLAttributes } from "vue";
+import { reactiveOmit } from "@vueuse/core";
+import { cn } from "cn";
+import type { PaginationListItemProps } from "reka-ui";
+import { PaginationListItem } from "reka-ui";
 
-const props = withDefaults(defineProps<PaginationListItemProps & {
-  size?: ButtonVariants['size']
-  class?: HTMLAttributes['class']
-  isActive?: boolean
-}>(), {
-  size: 'icon',
-})
+import type { ButtonVariants } from "../button";
+import { buttonVariants } from "../button";
 
-const delegatedProps = reactiveOmit(props, 'class', 'size', 'isActive')
+const props = withDefaults(
+  defineProps<
+    PaginationListItemProps & {
+      size?: ButtonVariants["size"];
+      class?: HTMLAttributes["class"];
+      isActive?: boolean;
+    }
+  >(),
+  {
+    size: "icon",
+  },
+);
+
+const delegatedProps = reactiveOmit(props, "class", "size", "isActive");
 </script>
 
 <template>
   <PaginationListItem
     data-slot="pagination-item"
     v-bind="delegatedProps"
-    :class="cn(
-      buttonVariants({
-        variant: isActive ? 'outline' : 'ghost',
-        size,
-      }),
-      props.class)"
+    :class="
+      cn(
+        buttonVariants({
+          variant: isActive ? 'outline' : 'ghost',
+          size,
+        }),
+        props.class,
+      )
+    "
   >
     <slot />
   </PaginationListItem>
