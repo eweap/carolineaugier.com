@@ -57,6 +57,14 @@ export const router = createRouter({
           component: CAAuthAccountPage,
           meta: { requiresAuth: true },
         },
+        {
+          path: SHOPIFY_ROUTES.AuthAccountTab.path,
+          name: SHOPIFY_ROUTES.AuthAccountTab.name,
+          redirect: (to) => ({
+            name: SHOPIFY_ROUTES.AuthAccount.name,
+            query: { ...to.query, tab: to.params["tab"] },
+          }),
+        },
 
         // Products
         {

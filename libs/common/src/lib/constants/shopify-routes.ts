@@ -22,7 +22,7 @@ export const SHOPIFY_ROUTES = {
   // Auth
   AuthLogin: {
     name: "auth-login",
-    path: "/connexion",
+    path: "/login",
   },
   AuthCallback: {
     name: "auth-callback",
@@ -30,7 +30,11 @@ export const SHOPIFY_ROUTES = {
   },
   AuthAccount: {
     name: "auth-account",
-    path: "/compte",
+    path: "/account",
+  },
+  AuthAccountTab: {
+    name: "auth-account-tab",
+    path: "/account/:tab(profile|orders|addresses)",
   },
 
   // Collections

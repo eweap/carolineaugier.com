@@ -128,9 +128,8 @@ const onSubmit = handleSubmit(async (values) => {
           type="submit"
           :icon-start="SaveIcon"
           :disabled="isSaving"
+          >Enregistrer</CAButton
         >
-          Enregistrer
-        </CAButton>
 
         <CAButton
           type="button"
@@ -138,9 +137,8 @@ const onSubmit = handleSubmit(async (values) => {
           :icon-start="CloseIcon"
           :disabled="isSaving"
           @click="isEditing = false"
+          >Annuler</CAButton
         >
-          Annuler
-        </CAButton>
       </div>
     </form>
 

@@ -83,7 +83,7 @@ describe("buildLogoutUrl", () => {
 
 describe("sanitizeReturnTo", () => {
   it.each([
-    ["/compte", "/compte"],
+    ["/account", "/account"],
     ["https://evil.test", "/"],
     ["//evil.test", "/"],
     ["/\\evil.test", "/"],

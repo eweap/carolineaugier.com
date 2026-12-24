@@ -111,7 +111,7 @@ function stubShopify(
 }
 
 async function startTransaction(storage: Storage) {
-  const authorizeUrl = await beginLogin(config, "/compte", storage, () => NOW);
+  const authorizeUrl = await beginLogin(config, "/account", storage, () => NOW);
   const transaction = JSON.parse(
     storage.getItem(OAUTH_TRANSACTION_KEY) ?? "{}",
   ) as { state: string; nonce: string; codeVerifier: string };
@@ -175,7 +175,7 @@ describe("completeLogin", () => {
       () => NOW,
     );
 
-    expect(result.returnTo).toBe("/compte");
+    expect(result.returnTo).toBe("/account");
     expect(result.tokens.refresh_token).toBe("refresh-1");
     expect(tokenRequests[0].get("grant_type")).toBe("authorization_code");
     expect(tokenRequests[0].get("code_verifier")).toBe(
