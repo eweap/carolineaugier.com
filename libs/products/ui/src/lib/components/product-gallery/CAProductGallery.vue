@@ -18,21 +18,35 @@ type GalleryImage = GalleryProduct["featuredImage"];
 
 const props = defineProps<{
   product: GalleryProduct;
+  variantImage?: GalleryImage | null;
 }>();
 
-// Image displayed in full size, defaults to the featured image
+// Image displayed in full size, defaults to the variant image then the featured image
 const selectedImage = ref<GalleryImage>();
 
-const galleryImages = computed(() =>
-  props.product.images.edges.map((edge) => edge.node),
-);
+// Shared photos only: images that belong to a variant are excluded, the selected variant's one is added first
+const galleryImages = computed(() => {
+  const images = props.product.images.edges.map((edge) => edge.node);
+  const variantUrls = new Set(
+    props.product.variants.edges.flatMap(({ node }) =>
+      node.image ? [node.image.url] : [],
+    ),
+  );
+  const sharedImages = images.filter((image) => !variantUrls.has(image.url));
+  const gallery = props.variantImage
+    ? [props.variantImage, ...sharedImages]
+    : sharedImages;
+
+  return gallery.length > 0 ? gallery : images;
+});
 
 const displayedImage = computed(
-  () => selectedImage.value ?? props.product.featuredImage,
+  () =>
+    selectedImage.value ?? props.variantImage ?? props.product.featuredImage,
 );
 
 watch(
-  () => props.product.id,
+  () => [props.product.id, props.variantImage?.url],
   () => {
     selectedImage.value = undefined;
   },

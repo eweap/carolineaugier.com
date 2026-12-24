@@ -29,6 +29,42 @@ describe("CAProductGallery", () => {
     );
   });
 
+  it("shows the variant image first and hides other variants' images", () => {
+    const variantNode = (url: string) => ({
+      ...PRODUCT.variants.edges[0].node,
+      image: { url, altText: null },
+    });
+    const wrapper = mount(CAProductGallery, {
+      props: {
+        product: {
+          ...product,
+          variants: {
+            edges: [
+              { node: variantNode("https://example.com/1.jpg") },
+              { node: variantNode("https://example.com/v2.jpg") },
+            ],
+          },
+          images: {
+            edges: [
+              ...product.images.edges,
+              { node: { url: "https://example.com/v2.jpg", altText: null } },
+            ],
+          },
+        },
+        variantImage: { url: "https://example.com/1.jpg", altText: null },
+      },
+    });
+
+    const thumbs = wrapper.findAll("button[aria-label^='Afficher']");
+    expect(thumbs).toHaveLength(2);
+    expect(thumbs[0].find("img").attributes("src")).toBe(
+      "https://example.com/1.jpg",
+    );
+    expect(thumbs[1].find("img").attributes("src")).toBe(
+      "https://example.com/2.jpg",
+    );
+  });
+
   it("replaces the displayed image when a thumbnail is clicked", async () => {
     const wrapper = mount(CAProductGallery, { props: { product } });
 

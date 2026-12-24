@@ -2,11 +2,12 @@
 import { RouterLink } from "vue-router";
 
 import { Product } from "@carolineaugier/api-types";
-import { SHOPIFY_ROUTES, getPrice } from "@carolineaugier/common";
+import { SHOPIFY_ROUTES } from "@carolineaugier/common";
 import {
   type ProductVariant,
   getVariantColor,
 } from "@carolineaugier/products-util";
+import { CATooltip } from "@carolineaugier/ui";
 
 const props = defineProps<{
   product: Product;
@@ -49,22 +50,23 @@ function getVariantLocation(variantId: string) {
       v-for="variant in product.variants.edges"
       :key="variant.node.id"
     >
-      <component
-        :is="asLink ? RouterLink : 'button'"
-        class="block size-6 rounded-full border border-transparent bg-neutral-200 hover:bg-neutral-400 hover:scale-115 cursor-pointer transition duration-100"
-        :class="{
-          'ring-2 ring-offset-2': !asLink && model === variant.node.id,
-          'bg-neutral-600 ring-neutral-600':
-            !asLink &&
-            model === variant.node.id &&
-            !getVariantColor(variant.node),
-        }"
-        :style="getVariantStyle(variant.node)"
-        :type="asLink ? undefined : 'button'"
-        :to="asLink ? getVariantLocation(variant.node.id) : undefined"
-        :title="`${variant.node.title} - ${getPrice(variant.node.price)}`"
-        @click="!asLink && (model = variant.node.id)"
-      />
+      <CATooltip :content="variant.node.title">
+        <component
+          :is="asLink ? RouterLink : 'button'"
+          class="shadow-lg hover:shadow block size-6 rounded-full border border-transparent bg-neutral-200 hover:bg-neutral-400 hover:scale-115 cursor-pointer transition-all duration-100"
+          :class="{
+            'ring-2 ring-offset-2': !asLink && model === variant.node.id,
+            'bg-neutral-600 ring-neutral-600':
+              !asLink &&
+              model === variant.node.id &&
+              !getVariantColor(variant.node),
+          }"
+          :style="getVariantStyle(variant.node)"
+          :type="asLink ? undefined : 'button'"
+          :to="asLink ? getVariantLocation(variant.node.id) : undefined"
+          @click="!asLink && (model = variant.node.id)"
+        />
+      </CATooltip>
     </template>
   </div>
 </template>

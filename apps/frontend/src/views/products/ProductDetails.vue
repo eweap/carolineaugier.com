@@ -9,7 +9,13 @@ import {
   productsQueries,
   useProductVariants,
 } from "@carolineaugier/products";
-import { CAHtml, CALazySection, CASkeleton, CATitle } from "@carolineaugier/ui";
+import {
+  CAHtml,
+  CALazySection,
+  CASkeleton,
+  CASticker,
+  CATitle,
+} from "@carolineaugier/ui";
 
 const props = defineProps<{
   handle: string;
@@ -45,26 +51,31 @@ async function onAddToCart(quantity: number) {
       >
         <section class="max-w-7xl mx-auto">
           <div class="grid md:grid-cols-2 gap-8">
-            <CAProductGallery :product="productDetails" />
+            <CAProductGallery
+              :product="productDetails"
+              :variant-image="selectedVariant?.image"
+            />
 
             <!-- Informations -->
             <div class="space-y-8">
               <!-- Title -->
-              <CATitle>{{ productDetails.title }}</CATitle>
+              <CATitle :prefix="false">{{ productDetails.title }}</CATitle>
 
               <hr />
 
               <!-- Variants -->
               <div
                 v-if="hasMultipleVariants"
-                class="space-y-2"
+                class="space-y-4"
               >
                 <CATitle heading="h2">
-                  <span>Variantes:</span>
+                  <div class="flex items-center gap-2">
+                    <span>Variantes:</span>
 
-                  <span class="text-foreground">{{
-                    selectedVariant?.title
-                  }}</span>
+                    <CASticker class="text-foreground">{{
+                      selectedVariant?.title
+                    }}</CASticker>
+                  </div>
                 </CATitle>
 
                 <CAProductVariants

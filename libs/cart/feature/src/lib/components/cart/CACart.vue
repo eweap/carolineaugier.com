@@ -2,12 +2,13 @@
 import { computed } from "vue";
 import { useMutation } from "@tanstack/vue-query";
 import CheckoutIcon from "~icons/material-symbols/shopping-cart-checkout-outline";
+import EmptyCartIcon from "~icons/material-symbols/shopping-cart-outline";
 
 import { cartMutations } from "@carolineaugier/cart-data-access";
 import type { Cart } from "@carolineaugier/cart-types";
 import { CACartItem } from "@carolineaugier/cart-ui";
 import { getPrice } from "@carolineaugier/common";
-import { CAButton, useToast } from "@carolineaugier/ui";
+import { CAButton, CAEmptyCard, useToast } from "@carolineaugier/ui";
 
 import { useCartStore } from "../../store/cart.store";
 
@@ -83,7 +84,17 @@ async function onSubmit() {
     @submit.prevent="onSubmit"
   >
     <div class="divide-y">
-      <div class="divide-y divide-dashed">
+      <CAEmptyCard
+        v-if="isCartEmpty"
+        class="min-h-48 xl:min-h-96"
+        :icon="EmptyCartIcon"
+        title="Votre panier est vide"
+      />
+
+      <div
+        v-else
+        class="divide-y divide-dashed"
+      >
         <CACartItem
           v-for="cartItem in cart.lines.nodes ?? []"
           :key="cartItem.id"
@@ -105,20 +116,14 @@ async function onSubmit() {
       </div>
     </div>
 
-    <p
-      v-if="isCartEmpty"
-      class="text-center"
-    >
-      Votre panier est vide.
-    </p>
-
-    <CAButton
-      class="mx-auto"
-      size="lg"
-      :disabled="isCartEmpty || cartStore.isCheckoutPending"
-      :icon-start="CheckoutIcon"
-      :is-loading="cartStore.isCheckoutPending"
-      >{{ checkoutLabel }}</CAButton
-    >
+    <div class="flex justify-end">
+      <CAButton
+        size="lg"
+        :disabled="isCartEmpty || cartStore.isCheckoutPending"
+        :icon-start="CheckoutIcon"
+        :is-loading="cartStore.isCheckoutPending"
+        >{{ checkoutLabel }}</CAButton
+      >
+    </div>
   </form>
 </template>

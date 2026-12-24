@@ -33,7 +33,7 @@ const props = defineProps<{
 
       <div class="product-card__details flex flex-1 flex-col gap-4">
         <!-- Title -->
-        <div class="uppercase font-light leading-tight">
+        <div class="uppercase font-light leading-tight hover:underline">
           {{ product.title }}
         </div>
 

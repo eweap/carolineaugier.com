@@ -39,9 +39,11 @@ const pageImage = computed(
         </section>
 
         <!-- Image -->
-        <div class="group flex items-center h-96 overflow-hidden">
+        <div
+          v-if="pageImage?.url"
+          class="group flex items-center h-96 overflow-hidden"
+        >
           <img
-            v-if="pageImage?.url"
             class="transition-transform duration-700 group-hover:scale-105"
             :src="pageImage.url"
             :alt="pageImage.altText ?? page.title"
