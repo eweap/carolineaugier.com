@@ -41,8 +41,15 @@ export { Skeleton as CASkeleton } from "./lib/shadcn/skeleton";
 export * from "./lib/skeleton";
 export { default as CASticker } from "./lib/sticker/CASticker.vue";
 export { Textarea as CATextarea } from "./lib/shadcn/textarea";
+export {
+  Tabs as CATabs,
+  TabsContent as CATabsContent,
+  TabsList as CATabsList,
+  TabsTrigger as CATabsTrigger,
+} from "./lib/shadcn/tabs";
 export { default as CATitle } from "./lib/title/CATitle.vue";
 export { Toaster as CAToaster, useToast } from "./lib/shadcn/sonner";
+export { useQueryTab } from "./lib/composables/use-query-tab";
 export { default as CAThemeToggle } from "./lib/theme-toggle/CAThemeToggle.vue";
 export { default as CATopbar } from "./lib/topbar/CATopbar.vue";
 export { default as CATooltip } from "./lib/tooltip/CATooltip.vue";
