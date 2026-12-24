@@ -4,6 +4,7 @@ import { storeToRefs } from "pinia";
 
 import { CAAddToCart, useCartStore } from "@carolineaugier/cart";
 import {
+  CAProductDetailsPrice,
   CAProductGallery,
   CAProductVariants,
   productsQueries,
@@ -25,6 +26,8 @@ const props = defineProps<{
   handle: string;
 }>();
 
+const breadcrumbItems = useBreadcrumb();
+
 const { data: productDetails, isLoading } = useQuery(
   productsQueries.getProductDetails(() => props.handle),
 );
@@ -34,8 +37,6 @@ const { addToCartErrorMessage, isAddToCartPending } = storeToRefs(cartStore);
 
 const { selectedVariantId, selectedVariant, hasMultipleVariants } =
   useProductVariants(productDetails);
-
-const breadcrumbItems = useBreadcrumb();
 
 async function onAddToCart(quantity: number) {
   if (!selectedVariantId.value) {
@@ -59,16 +60,23 @@ async function onAddToCart(quantity: number) {
           <CABreadcrumb :items="breadcrumbItems" />
 
           <div class="grid md:grid-cols-2 gap-16">
+            <!-- Images -->
             <CAProductGallery
               :product="productDetails"
               :variant-image="selectedVariant?.image"
             />
 
-            <!-- Informations -->
+            <!-- Details -->
             <div class="space-y-8">
-              <header>
+              <header class="space-y-2">
                 <!-- Title -->
                 <CATitle :prefix="false">{{ productDetails.title }}</CATitle>
+
+                <!-- Price -->
+                <CAProductDetailsPrice
+                  v-if="selectedVariant"
+                  :variant="selectedVariant"
+                />
               </header>
 
               <hr />

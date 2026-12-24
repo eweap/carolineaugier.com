@@ -19,10 +19,13 @@ fragment productFields on Product {
           url
           altText
         }
-        color: metafield(namespace: "custom", key: "apercu") {
+        color: metafield(namespace: "custom", key: "couleur") {
           value
         }
         price {
+          ...moneyV2Fields
+        }
+        compareAtPrice {
           ...moneyV2Fields
         }
       }

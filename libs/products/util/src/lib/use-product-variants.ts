@@ -3,6 +3,8 @@ import { useRoute, useRouter } from "vue-router";
 
 import { Product } from "@carolineaugier/api-types";
 
+import { getVariantNumericId } from "./get-variant-numeric-id";
+
 /**
  * Keeps track of the selected variant of a product and whether it has several variants.
  * The variant can be provided in the URL as its numeric id (e.g. `?variant=49302602023171`),
@@ -25,7 +27,7 @@ export function useProductVariants(product: Ref<Product | null | undefined>) {
   );
 
   watch(selectedVariantId, (variantId) => {
-    const numericId = variantId?.split("/").pop();
+    const numericId = variantId && getVariantNumericId(variantId);
 
     if (!numericId || route.query.variant === numericId) {
       return;

@@ -9,6 +9,8 @@ import { CASkeleton } from "@carolineaugier/ui";
     <div class="space-y-8">
       <CASkeleton class="h-10 w-3/4" />
 
+      <CASkeleton class="h-8 w-1/4 ml-auto" />
+
       <CASkeleton class="h-6 w-1/2" />
 
       <CASkeleton class="h-32 w-full" />

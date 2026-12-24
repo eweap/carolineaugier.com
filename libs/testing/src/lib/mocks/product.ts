@@ -28,6 +28,7 @@ export function createProductMock(name = "product") {
             title: "First title",
             image: null,
             color: { value: "#c0392b" },
+            compareAtPrice: null,
             price: {
               amount: "10.0",
               currencyCode: CurrencyCode.Eur,
@@ -40,6 +41,7 @@ export function createProductMock(name = "product") {
             title: "Second title",
             image: null,
             color: { value: "#2980b9" },
+            compareAtPrice: null,
             price: {
               amount: "5.0",
               currencyCode: CurrencyCode.Eur,

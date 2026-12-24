@@ -13,6 +13,7 @@ export function createCartItemMock(name = "cart-item") {
         amount: "20.0",
         currencyCode: CurrencyCode.Eur,
       },
+      compareAtAmountPerQuantity: null,
     },
     merchandise: {
       id: `gid://shopify/ProductVariant/${name}`,

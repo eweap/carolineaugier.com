@@ -18,11 +18,11 @@ const props = defineProps<{
   handle: string;
 }>();
 
+const breadcrumbItems = useBreadcrumb();
+
 const { data: collectionDetails, isLoading } = useQuery(
   collectionsQueries.getCollectionDetails(() => props.handle),
 );
-
-const breadcrumbItems = useBreadcrumb();
 
 const products = computed(
   () => collectionDetails.value?.products.edges.map((e) => e.node) ?? [],

@@ -5,7 +5,11 @@ import DeleteIcon from "~icons/material-symbols/delete-outline";
 
 import type { CartItem } from "@carolineaugier/cart-types";
 import { getCartItemColor, getCartItemImage } from "@carolineaugier/cart-util";
-import { SHOPIFY_ROUTES, getPrice } from "@carolineaugier/common";
+import {
+  SHOPIFY_ROUTES,
+  getCompareAtTotal,
+  getPrice,
+} from "@carolineaugier/common";
 import { CAButton, CAImage, CAQuantityPicker } from "@carolineaugier/ui";
 
 const props = defineProps<{
@@ -16,6 +20,14 @@ const emit = defineEmits<{
   updateQuantity: [lineId: string, quantity: number];
   remove: [lineId: string];
 }>();
+
+const compareAtTotal = computed(() =>
+  getCompareAtTotal(
+    props.item.cost.compareAtAmountPerQuantity,
+    props.item.quantity,
+    props.item.cost.totalAmount,
+  ),
+);
 
 const QUANTITY_DEBOUNCE_MS = 500;
 
@@ -131,7 +143,14 @@ function onRemove() {
     <div
       class="col-span-2 text-right text-lg tabular-nums md:col-span-1 md:w-32"
     >
-      {{ getPrice(item.cost.totalAmount) }}
+      <s
+        v-if="compareAtTotal"
+        class="block text-sm text-muted-foreground"
+        aria-label="Prix avant réduction"
+        >{{ compareAtTotal }}</s
+      >
+
+      <span>{{ getPrice(item.cost.totalAmount) }}</span>
     </div>
   </div>
 </template>

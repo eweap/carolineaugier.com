@@ -22,6 +22,9 @@ fragment cartFields on Cart {
         totalAmount {
           ...moneyV2Fields
         }
+        compareAtAmountPerQuantity {
+          ...moneyV2Fields
+        }
       }
       merchandise {
         ... on ProductVariant {

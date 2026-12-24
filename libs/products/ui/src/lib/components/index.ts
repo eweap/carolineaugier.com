@@ -2,6 +2,8 @@ export { default as CACollectionFeatured } from "./collection-featured/CACollect
 export { default as CACollectionsList } from "./collections-list/CACollectionsList.vue";
 export { default as CACollectionsShowcase } from "./collections-showcase/CACollectionsShowcase.vue";
 export { default as CAProductCard } from "./product-card/CAProductCard.vue";
+export { default as CAProductCardPrice } from "./product-card-price/CAProductCardPrice.vue";
+export { default as CAProductDetailsPrice } from "./product-details-price/CAProductDetailsPrice.vue";
 export { default as CAProductGallery } from "./product-gallery/CAProductGallery.vue";
 export { default as CAProductImage } from "./product-image/CAProductImage.vue";
 export { default as CAProductVariants } from "./product-variants/CAProductVariants.vue";
