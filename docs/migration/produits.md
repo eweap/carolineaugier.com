@@ -29,24 +29,24 @@ Contexte, outil et décisions de mapping stables pour les produits de l'ancien s
 
 ## Décisions de mapping
 
-| Sujet | Décision |
-|---|---|
-| Catégories | Converties en **tags** (feuille de la hiérarchie). Les tags `Type de pièce` et `Aucune catégorie` sont supprimés. Les étiquettes WooCommerce sont ajoutées aux tags. |
-| Type de produit | Première sous-catégorie de `Type de pièce` ou `Décoration`. Pour l'atelier, `Atelier modelage`. |
-| Catégorie Shopify (taxonomie) | Laissée vide, volontairement. |
-| Collections | À créer à la main dans Shopify, en collections **automatiques** basées sur les tags (liste ci-dessous). |
-| Options | Une seule option par produit. `Couleurs` et `Coloris` sont normalisés en `Couleur` ; `Taille` et `Format` sont conservés. Produit simple : option `Title` = `Default Title`. |
-| Prix manquants (13 variations) | Prix le plus fréquent des autres variations du même produit (à défaut, le prix du parent). |
-| Variations non publiées (5, « Tasse à café - Collection Imparfaite ») | **Ignorées** : Shopify ne permet pas de mettre une seule variante en brouillon. |
-| Produits non publiés | Importés en `draft`, avec `Published` = `FALSE`. Aucun cas à ce jour hors variations. |
-| Stock | **Aucun suivi** par défaut (colonne `Variant Inventory Tracker` vide), donc « Stock non suivi » dans Shopify. |
-| Poids | Les valeurs inférieures à 10 sont des kg dans l'export (ex. `0.5`). Elles sont converties en grammes dans `Variant Grams` (500) avec `Variant Weight Unit` = `kg`. Les autres restent en grammes. Le poids du parent sert de repli. |
-| Images | Images du parent d'abord, puis les images de variation absentes de la galerie. L'image de variation est renseignée dans `Variant Image`. Le texte alternatif est le nom du produit. |
-| Description | La description du produit, sinon la description courte. Les `\n` littéraux sont retirés. Le texte brut est converti en paragraphes `<p>` ; le HTML existant est conservé. |
-| Fournisseur | `Caroline Augier` (constante `VENDOR`). |
-| Expédition | Variante avec expédition requise, sauf la catégorie `Atelier modelage` (constante `NO_SHIPPING_CATEGORIES`). |
-| Taxes | `Variant Taxable` = `TRUE` partout (la TVA est « none » dans l'export). |
-| Handle | Slug du nom du produit, sans accents ; suffixe `-2`, `-3`… en cas de doublon. |
+| Sujet                                                                 | Décision                                                                                                                                                                                                                            |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catégories                                                            | Converties en **tags** (feuille de la hiérarchie). Les tags `Type de pièce` et `Aucune catégorie` sont supprimés. Les étiquettes WooCommerce sont ajoutées aux tags.                                                                |
+| Type de produit                                                       | Première sous-catégorie de `Type de pièce` ou `Décoration`. Pour l'atelier, `Atelier modelage`.                                                                                                                                     |
+| Catégorie Shopify (taxonomie)                                         | Laissée vide, volontairement.                                                                                                                                                                                                       |
+| Collections                                                           | À créer à la main dans Shopify, en collections **automatiques** basées sur les tags (liste ci-dessous).                                                                                                                             |
+| Options                                                               | Une seule option par produit. `Couleurs` et `Coloris` sont normalisés en `Couleur` ; `Taille` et `Format` sont conservés. Produit simple : option `Title` = `Default Title`.                                                        |
+| Prix manquants (13 variations)                                        | Prix le plus fréquent des autres variations du même produit (à défaut, le prix du parent).                                                                                                                                          |
+| Variations non publiées (5, « Tasse à café - Collection Imparfaite ») | **Ignorées** : Shopify ne permet pas de mettre une seule variante en brouillon.                                                                                                                                                     |
+| Produits non publiés                                                  | Importés en `draft`, avec `Published` = `FALSE`. Aucun cas à ce jour hors variations.                                                                                                                                               |
+| Stock                                                                 | **Aucun suivi** par défaut (colonne `Variant Inventory Tracker` vide), donc « Stock non suivi » dans Shopify.                                                                                                                       |
+| Poids                                                                 | Les valeurs inférieures à 10 sont des kg dans l'export (ex. `0.5`). Elles sont converties en grammes dans `Variant Grams` (500) avec `Variant Weight Unit` = `kg`. Les autres restent en grammes. Le poids du parent sert de repli. |
+| Images                                                                | Images du parent d'abord, puis les images de variation absentes de la galerie. L'image de variation est renseignée dans `Variant Image`. Le texte alternatif est le nom du produit.                                                 |
+| Description                                                           | La description du produit, sinon la description courte. Les `\n` littéraux sont retirés. Le texte brut est converti en paragraphes `<p>` ; le HTML existant est conservé.                                                           |
+| Fournisseur                                                           | `Caroline Augier` (constante `VENDOR`).                                                                                                                                                                                             |
+| Expédition                                                            | Variante avec expédition requise, sauf la catégorie `Atelier modelage` (constante `NO_SHIPPING_CATEGORIES`).                                                                                                                        |
+| Taxes                                                                 | `Variant Taxable` = `TRUE` partout (la TVA est « none » dans l'export).                                                                                                                                                             |
+| Handle                                                                | Slug du nom du produit, sans accents ; suffixe `-2`, `-3`… en cas de doublon.                                                                                                                                                       |
 
 ### Pourquoi le stock n'est pas suivi
 

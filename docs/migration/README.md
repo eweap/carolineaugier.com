@@ -2,10 +2,10 @@
 
 Point d'entrée de la documentation de migration de l'ancien site WordPress/WooCommerce (`carolineaugier.com`) vers Shopify. À lire avant toute reprise du travail.
 
-| Fichier | Contenu |
-|---|---|
-| [produits.md](./produits.md) | Outil, décisions de mapping et procédure d'import des produits |
-| [clients.md](./clients.md) | Migration des clients : analyse des exports, décisions validées et plan (script à écrire) |
+| Fichier                      | Contenu                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------- |
+| [produits.md](./produits.md) | Outil, décisions de mapping et procédure d'import des produits                            |
+| [clients.md](./clients.md)   | Migration des clients : analyse des exports, décisions validées et plan (script à écrire) |
 
 ## Conventions de travail avec l'utilisateur
 
